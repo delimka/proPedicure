@@ -46,10 +46,20 @@ export function SiteHeader() {
       )}
     >
       <div className="container flex h-[4.75rem] items-center justify-between gap-4">
-        <Link to="/" aria-label={siteConfig.name} className="rounded-full">
+        <a
+          href="/"
+          aria-label={siteConfig.name}
+          className="rounded-full"
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "instant" });
+            window.location.assign("/");
+          }}
+        >
           <BrandLogo className="hidden sm:inline-flex" />
           <BrandLogo compact className="sm:hidden" />
-        </Link>
+        </a>
 
         <nav aria-label={t("nav.main")} className="hidden items-center gap-1 lg:flex">
           {links.map((l) =>
