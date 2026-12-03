@@ -111,28 +111,41 @@ export function SiteHeader() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="lg:hidden"
+                className="h-16 w-16 shrink-0 flex-col gap-1 rounded-2xl text-primary hover:bg-transparent lg:hidden [&_svg]:size-7"
                 aria-label={t("nav.openMenu")}
               >
-                <Menu className="size-5" />
+                <Menu aria-hidden="true" />
+                <span className="text-sm font-medium leading-none">{t("nav.menu")}</span>
               </Button>
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="flex w-[88vw] max-w-sm flex-col gap-0 bg-background p-0"
+              className="flex w-[88vw] max-w-sm flex-col gap-0 overflow-y-auto bg-background p-0"
               onCloseAutoFocus={(event) => {
                 if (!menuNavigation.current) return;
                 event.preventDefault();
                 menuNavigation.current = false;
               }}
             >
-              <SheetHeader className="border-b p-5 text-left">
+              <SheetHeader className="p-5 pb-3 text-left">
                 <SheetTitle asChild>
                   <span>
-                    <BrandLogo />
+                    <BrandLogo compact />
                   </span>
                 </SheetTitle>
               </SheetHeader>
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3 border-b px-5 pb-4">
+                <a
+                  href={siteConfig.phone.href}
+                  className="inline-flex items-center gap-2 text-sm font-medium"
+                >
+                  <Phone className="size-4 text-primary" /> {siteConfig.phone.display}
+                </a>
+                <div className="ml-auto flex items-center">
+                  <LanguageSwitcher />
+                  <ThemeToggle />
+                </div>
+              </div>
               <nav aria-label={t("nav.main")} className="flex flex-col p-3">
                 {links.map((l) => (
                   <Link
@@ -177,18 +190,6 @@ export function SiteHeader() {
                     {t("nav.book")}
                   </Link>
                 </Button>
-                <div className="flex items-center justify-between">
-                  <a
-                    href={siteConfig.phone.href}
-                    className="inline-flex items-center gap-2 text-sm font-medium"
-                  >
-                    <Phone className="size-4 text-primary" /> {siteConfig.phone.display}
-                  </a>
-                  <div className="flex items-center">
-                    <LanguageSwitcher />
-                    <ThemeToggle />
-                  </div>
-                </div>
                 {user ? (
                   <Button variant="outline" className="w-full" onClick={() => void signOut()}>
                     {t("nav.signOut")}

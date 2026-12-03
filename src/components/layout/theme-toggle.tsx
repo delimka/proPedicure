@@ -11,11 +11,12 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
+      className="h-11 w-11 [&_svg]:size-6"
       aria-label={isDark ? t("nav.lightMode") : t("nav.darkMode")}
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >
-      <Sun className="hidden dark:block" />
-      <Moon className="dark:hidden" />
+      <Sun aria-hidden="true" className="hidden dark:block" />
+      <Moon aria-hidden="true" className="dark:hidden" />
     </Button>
   );
 }

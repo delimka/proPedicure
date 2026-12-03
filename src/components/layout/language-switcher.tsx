@@ -33,10 +33,10 @@ export function LanguageSwitcher() {
         <Button
           variant="ghost"
           size="sm"
-          className="h-10 gap-1.5 px-3"
+          className="h-11 gap-1.5 px-3 [&_svg]:size-6"
           aria-label={t("nav.language")}
         >
-          <Globe />
+          <Globe aria-hidden="true" />
           <span className="text-xs font-bold tracking-wider">{active.toUpperCase()}</span>
         </Button>
       </DropdownMenuTrigger>

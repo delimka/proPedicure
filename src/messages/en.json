@@ -24,6 +24,7 @@
     "language": "Language",
     "darkMode": "Dark theme",
     "lightMode": "Light theme",
+    "menu": "Menu",
     "openMenu": "Open menu"
   },
   "hero": {

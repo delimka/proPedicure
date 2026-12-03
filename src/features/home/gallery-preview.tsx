@@ -38,7 +38,14 @@ export function GalleryPreview() {
 
   const scrollBy = (direction: 1 | -1) => {
     const el = track.current;
-    if (el) el.scrollBy({ left: direction * el.clientWidth * 0.9, behavior: "smooth" });
+    if (el) {
+      el.scrollBy({
+        left: direction * el.clientWidth * 0.9,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    }
   };
 
   if (!isLoading && photos.length === 0) return null;
@@ -56,33 +63,11 @@ export function GalleryPreview() {
             title={t("galleryPreview.title")}
             description={t("galleryPreview.description")}
           />
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="icon"
-              className="hidden sm:inline-flex"
-              onClick={() => scrollBy(-1)}
-              disabled={atStart}
-              aria-label={t("gallery.previous")}
-            >
-              <ChevronLeft />
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              className="hidden sm:inline-flex"
-              onClick={() => scrollBy(1)}
-              disabled={atEnd}
-              aria-label={t("gallery.next")}
-            >
-              <ChevronRight />
-            </Button>
-            <Button asChild variant="outline" size="lg" className="sm:ml-2">
-              <Link to="/gallery">
-                {t("galleryPreview.cta")} <ArrowRight />
-              </Link>
-            </Button>
-          </div>
+          <Button asChild variant="outline" size="lg" className="shrink-0">
+            <Link to="/gallery">
+              {t("galleryPreview.cta")} <ArrowRight />
+            </Link>
+          </Button>
         </div>
 
         <div
@@ -113,14 +98,41 @@ export function GalleryPreview() {
               ))}
         </div>
 
-        {!atStart || !atEnd ? (
-          <div className="mt-6 h-1 overflow-hidden rounded-full bg-border">
+        <div className="mt-6 flex items-center gap-4 sm:gap-6">
+          {!atStart || !atEnd ? (
             <div
-              className="h-full rounded-full bg-primary transition-[margin] duration-150"
-              style={{ width: `${progress.size * 100}%`, marginLeft: `${progress.start * 100}%` }}
-            />
+              className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-border"
+              aria-hidden="true"
+            >
+              <div
+                className="h-full rounded-full bg-primary transition-[margin] duration-150"
+                style={{ width: `${progress.size * 100}%`, marginLeft: `${progress.start * 100}%` }}
+              />
+            </div>
+          ) : null}
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            <Button
+              variant="outline"
+              size="icon"
+              className="size-12 [&_svg]:size-5"
+              onClick={() => scrollBy(-1)}
+              disabled={isLoading || atStart}
+              aria-label={t("gallery.previous")}
+            >
+              <ChevronLeft aria-hidden="true" />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              className="size-12 [&_svg]:size-5"
+              onClick={() => scrollBy(1)}
+              disabled={isLoading || atEnd}
+              aria-label={t("gallery.next")}
+            >
+              <ChevronRight aria-hidden="true" />
+            </Button>
           </div>
-        ) : null}
+        </div>
       </div>
 
       <PhotoLightbox photos={photos} index={open} onIndexChange={setOpen} />
