@@ -2,6 +2,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tansta
 import type { Tables } from "@/lib/database.types";
 import { env } from "@/lib/env";
 import { supabase } from "@/lib/supabase";
+import { compressImage } from "./compress-image";
 
 export type Photo = Tables<"gallery">;
 
@@ -54,7 +55,7 @@ export function useLatestPhotos(limit: number) {
 }
 
 const ALLOWED = ["image/jpeg", "image/png", "image/webp"];
-export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 
 export function validateUpload(file: File): "type" | "size" | null {
   if (!ALLOWED.includes(file.type)) return "type";
@@ -67,11 +68,11 @@ export function useUploadPhotos() {
   return useMutation({
     mutationFn: async (files: File[]) => {
       for (const file of files) {
-        const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
+        const { blob, ext, type } = await compressImage(file);
         const path = `${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.${ext}`;
         const upload = await supabase.storage
           .from(BUCKET)
-          .upload(path, file, { contentType: file.type, cacheControl: "31536000" });
+          .upload(path, blob, { contentType: type, cacheControl: "31536000" });
         if (upload.error) throw upload.error;
         const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
         const insert = await supabase

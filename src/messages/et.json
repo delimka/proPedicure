@@ -313,7 +313,7 @@
     },
     "gallery": {
       "drop": "Lohista fotod siia või klõpsa valimiseks",
-      "limits": "JPG, PNG või WebP, kuni 10 MB",
+      "limits": "JPG, PNG või WebP, kuni 25 MB",
       "uploading": "Laadin üles…",
       "uploaded_one": "{{count}} foto üles laaditud.",
       "uploaded_other": "{{count}} fotot üles laaditud.",

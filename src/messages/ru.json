@@ -317,7 +317,7 @@
     },
     "gallery": {
       "drop": "Перетащите фото сюда или нажмите, чтобы выбрать",
-      "limits": "JPG, PNG или WebP, до 10 МБ",
+      "limits": "JPG, PNG или WebP, до 25 МБ",
       "uploading": "Загрузка…",
       "uploaded_one": "Загружено {{count}} фото.",
       "uploaded_few": "Загружено {{count}} фото.",

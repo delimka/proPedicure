@@ -313,7 +313,7 @@
     },
     "gallery": {
       "drop": "Drop photos here or click to choose",
-      "limits": "JPG, PNG or WebP, up to 10 MB each",
+      "limits": "JPG, PNG or WebP, up to 25 MB each",
       "uploading": "Uploading…",
       "uploaded_one": "{{count}} photo uploaded.",
       "uploaded_other": "{{count}} photos uploaded.",
