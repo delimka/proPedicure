@@ -7,14 +7,19 @@ import { seo } from "./vite.seo";
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const vercelHost = env.VERCEL_PROJECT_PRODUCTION_URL;
-  const siteUrl = (env.VITE_SITE_URL || (vercelHost ? `https://${vercelHost}` : "")).replace(
+  const pick = (name: string) => env[`VITE_${name}`] || env[name] || "";
+  const siteUrl = (pick("SITE_URL") || (vercelHost ? `https://${vercelHost}` : "")).replace(
     /\/$/,
     "",
   );
 
   return {
     plugins: [react(), seo(siteUrl)],
-    define: { "import.meta.env.VITE_SITE_URL": JSON.stringify(siteUrl) },
+    define: {
+      "import.meta.env.VITE_SITE_URL": JSON.stringify(siteUrl),
+      "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(pick("SUPABASE_URL")),
+      "import.meta.env.VITE_SUPABASE_ANON_KEY": JSON.stringify(pick("SUPABASE_ANON_KEY")),
+    },
     resolve: {
       alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
     },
