@@ -8,25 +8,81 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { useLocale } from "@/hooks/use-locale-path";
 
 function HashScroller() {
-  const { hash, pathname } = useLocation();
+  const { hash, pathname, key } = useLocation();
   useEffect(() => {
     if (!hash) return;
-    const id = decodeURIComponent(hash.slice(1));
+    let id: string;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      return;
+    }
+    window.scrollTo({ top: window.scrollY, left: window.scrollX, behavior: "instant" });
     revealAllSections();
-    const started = performance.now();
     let frame = 0;
-    const scrollWhenReady = () => {
-      const target = document.getElementById(id);
-      const pending = document.querySelector("[data-deferred]");
-      if (target && (!pending || performance.now() - started > 2000)) {
-        target.scrollIntoView({ behavior: "smooth" });
-      } else if (performance.now() - started < 2500) {
-        frame = requestAnimationFrame(scrollWhenReady);
-      }
+    let done = false;
+    let previousTop = Number.NaN;
+    let stableFrames = 0;
+    const schedule = () => {
+      if (!frame && !done) frame = requestAnimationFrame(scrollWhenReady);
     };
-    frame = requestAnimationFrame(scrollWhenReady);
-    return () => cancelAnimationFrame(frame);
-  }, [hash, pathname]);
+    const scrollWhenReady = () => {
+      frame = 0;
+      const target = document.getElementById(id);
+      const pendingBeforeTarget =
+        target &&
+        [...document.querySelectorAll('[data-deferred], [aria-busy="true"]')].some(
+          (pending) =>
+            pending === target ||
+            Boolean(pending.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING),
+        );
+      if (
+        !target ||
+        pendingBeforeTarget ||
+        document.querySelector("[data-scroll-locked]") ||
+        document.fonts.status === "loading"
+      ) {
+        previousTop = Number.NaN;
+        stableFrames = 0;
+        return;
+      }
+
+      const top = target.getBoundingClientRect().top + window.scrollY;
+      stableFrames = Math.abs(top - previousTop) < 0.5 ? stableFrames + 1 : 0;
+      previousTop = top;
+      if (stableFrames < 2) return schedule();
+
+      done = true;
+      observer.disconnect();
+      resizeObserver.disconnect();
+      target.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+        block: "start",
+      });
+    };
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-scroll-locked", "data-deferred", "aria-busy"],
+    });
+    const resizeObserver = new ResizeObserver(schedule);
+    resizeObserver.observe(document.getElementById("main") ?? document.body);
+    document.fonts.addEventListener("loadingdone", schedule);
+    document.fonts.addEventListener("loadingerror", schedule);
+    schedule();
+    return () => {
+      done = true;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      resizeObserver.disconnect();
+      document.fonts.removeEventListener("loadingdone", schedule);
+      document.fonts.removeEventListener("loadingerror", schedule);
+    };
+  }, [hash, pathname, key]);
   return null;
 }
 

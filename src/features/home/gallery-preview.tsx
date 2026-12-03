@@ -47,7 +47,7 @@ export function GalleryPreview() {
   const atEnd = progress.start + progress.size >= 0.999;
 
   return (
-    <section className="section overflow-hidden">
+    <section className="section overflow-hidden" aria-busy={isLoading}>
       <div className="container">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading

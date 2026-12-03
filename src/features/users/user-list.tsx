@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Search } from "lucide-react";
 import { DataTable } from "@/components/data-display/data-table";
 import { Input } from "@/components/ui/input";
+import { displayIdentifier, isPhoneLoginEmail } from "@/features/auth/identifier";
 import { useDebounce } from "@/hooks/use-debounce";
 import type { Tables } from "@/lib/database.types";
 import { formatDateTime } from "@/lib/format";
@@ -29,23 +30,33 @@ export function UserList() {
       {
         id: "email",
         header: t("auth.email"),
-        cell: ({ row }) => (
-          <a href={`mailto:${row.original.email}`} className="hover:underline">
-            {row.original.email}
-          </a>
-        ),
-      },
-      {
-        id: "phone",
-        header: t("auth.phone"),
         cell: ({ row }) =>
-          row.original.phone ? (
-            <a href={`tel:${row.original.phone}`} className="whitespace-nowrap hover:underline">
-              {row.original.phone}
+          row.original.email && !isPhoneLoginEmail(row.original.email) ? (
+            <a href={`mailto:${row.original.email}`} className="hover:underline">
+              {row.original.email}
             </a>
           ) : (
             "—"
           ),
+      },
+      {
+        id: "phone",
+        header: t("auth.phone"),
+        cell: ({ row }) => {
+          const phone =
+            row.original.phone ||
+            (isPhoneLoginEmail(row.original.email) ? displayIdentifier(row.original.email) : "");
+          return phone ? (
+            <a
+              href={`tel:${phone.replace(/\s/g, "")}`}
+              className="whitespace-nowrap hover:underline"
+            >
+              {phone}
+            </a>
+          ) : (
+            "—"
+          );
+        },
       },
       {
         id: "created",

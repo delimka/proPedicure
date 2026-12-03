@@ -1,5 +1,6 @@
 {
   "common": {
+    "loading": "Загрузка…",
     "cancel": "Отмена",
     "delete": "Удалить",
     "save": "Сохранить",
@@ -18,7 +19,7 @@
     "book": "Записаться",
     "signIn": "Войти",
     "signOut": "Выйти",
-    "account": "Аккаунт",
+    "account": "Профиль",
     "myBookings": "Мои записи",
     "language": "Язык",
     "darkMode": "Тёмная тема",

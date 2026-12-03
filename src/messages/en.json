@@ -1,5 +1,6 @@
 {
   "common": {
+    "loading": "Loading…",
     "cancel": "Cancel",
     "delete": "Delete",
     "save": "Save",

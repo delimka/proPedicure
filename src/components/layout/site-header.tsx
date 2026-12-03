@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Link, NavLink } from "@/components/navigation/localized-link";
 import { useTranslation } from "react-i18next";
@@ -24,6 +24,12 @@ export function SiteHeader() {
   const home = localize("/");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuNavigation = useRef(false);
+
+  const closeMenuForNavigation = () => {
+    menuNavigation.current = true;
+    setOpen(false);
+  };
 
   useEffect(() => setOpen(false), [location.pathname, location.hash]);
 
@@ -114,6 +120,11 @@ export function SiteHeader() {
             <SheetContent
               side="right"
               className="flex w-[88vw] max-w-sm flex-col gap-0 bg-background p-0"
+              onCloseAutoFocus={(event) => {
+                if (!menuNavigation.current) return;
+                event.preventDefault();
+                menuNavigation.current = false;
+              }}
             >
               <SheetHeader className="border-b p-5 text-left">
                 <SheetTitle asChild>
@@ -127,6 +138,7 @@ export function SiteHeader() {
                   <Link
                     key={l.to}
                     to={l.to}
+                    onClick={closeMenuForNavigation}
                     className="rounded-xl px-4 py-3 font-serif text-2xl font-medium hover:bg-secondary"
                   >
                     {l.label}
@@ -135,6 +147,7 @@ export function SiteHeader() {
                 {user ? (
                   <Link
                     to="/booking"
+                    onClick={closeMenuForNavigation}
                     className="rounded-xl px-4 py-3 font-serif text-2xl font-medium hover:bg-secondary"
                   >
                     {t("nav.myBookings")}
@@ -148,6 +161,7 @@ export function SiteHeader() {
                         <Link
                           key={l.to}
                           to={l.to}
+                          onClick={closeMenuForNavigation}
                           className="rounded-lg px-2 py-2 text-sm hover:bg-secondary"
                         >
                           {t(l.labelKey)}
@@ -159,7 +173,9 @@ export function SiteHeader() {
               </nav>
               <div className="mt-auto space-y-3 border-t p-5">
                 <Button asChild size="lg" className="w-full">
-                  <Link to="/booking">{t("nav.book")}</Link>
+                  <Link to="/booking" onClick={closeMenuForNavigation}>
+                    {t("nav.book")}
+                  </Link>
                 </Button>
                 <div className="flex items-center justify-between">
                   <a
@@ -179,7 +195,9 @@ export function SiteHeader() {
                   </Button>
                 ) : (
                   <Button asChild variant="outline" className="w-full">
-                    <Link to="/login">{t("nav.signIn")}</Link>
+                    <Link to="/login" onClick={closeMenuForNavigation}>
+                      {t("nav.signIn")}
+                    </Link>
                   </Button>
                 )}
               </div>

@@ -1,5 +1,6 @@
 {
   "common": {
+    "loading": "Laadimine…",
     "cancel": "Tühista",
     "delete": "Kustuta",
     "save": "Salvesta",

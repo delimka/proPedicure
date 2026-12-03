@@ -15,7 +15,7 @@ export function PriceListSection() {
   const groups = groupByCategory(data ?? []);
 
   return (
-    <section id="prices" className="section bg-muted/50">
+    <section id="prices" className="section bg-muted/50" aria-busy={isLoading}>
       <div className="container">
         <SectionHeading
           eyebrow={t("prices.eyebrow")}

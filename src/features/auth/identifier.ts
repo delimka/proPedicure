@@ -21,3 +21,19 @@ export function toLoginEmail(identifier: string): string | null {
   if (isPhoneIdentifier(v)) return `${phoneDigits(v)}@${PHONE_LOGIN_DOMAIN}`;
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? v.toLowerCase() : null;
 }
+
+export function isPhoneLoginEmail(email: string | null | undefined): boolean {
+  return email?.toLowerCase().endsWith(`@${PHONE_LOGIN_DOMAIN}`) ?? false;
+}
+
+export function displayIdentifier(email: string | null | undefined): string {
+  if (!email) return "";
+  if (!isPhoneLoginEmail(email)) return email;
+  const digits = email.slice(0, -`@${PHONE_LOGIN_DOMAIN}`.length);
+  if (!/^\d+$/.test(digits)) return "";
+  if (!digits.startsWith(ESTONIA_CODE)) return `+${digits}`;
+  const local = digits.slice(ESTONIA_CODE.length);
+  if (local.length !== 7 && local.length !== 8) return `+${digits}`;
+  const split = local.length === 8 ? 4 : 3;
+  return `+${ESTONIA_CODE} ${local.slice(0, split)} ${local.slice(split)}`;
+}

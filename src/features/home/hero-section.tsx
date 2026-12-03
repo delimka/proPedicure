@@ -1,27 +1,28 @@
+import type { CSSProperties } from "react";
 import { Link } from "@/components/navigation/localized-link";
 import { useTranslation } from "react-i18next";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CalendarCheck, HeartPulse, ShieldCheck, Sparkles } from "lucide-react";
 import heroPhoto from "@/assets/photos/hero-pedicure.webp";
 import { CallOrMessage } from "@/components/contact/call-or-message";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { Button } from "@/components/ui/button";
-import { skipEntrance } from "@/lib/prerendered";
+import { HeroFootDrawing } from "./hero-foot-drawing";
+import { HeroHeadline } from "./hero-headline";
+import "./hero-entrance.css";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const prerenderedAnimation =
+  typeof document === "undefined"
+    ? undefined
+    : document.querySelector(".hero-title-underline path")?.getAnimations()[0];
+const entranceTime =
+  typeof prerenderedAnimation?.startTime === "number" &&
+  typeof document.timeline.currentTime === "number"
+    ? document.timeline.currentTime - prerenderedAnimation.startTime
+    : prerenderedAnimation?.currentTime;
+const entranceOffset = typeof entranceTime === "number" ? Math.max(0, entranceTime) / 1000 : 0;
 
 export function HeroSection() {
   const { t } = useTranslation();
-  const reduce = useReducedMotion() || skipEntrance;
-  const fade = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 18 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.8, delay, ease },
-        };
-
   const highlights = [
     { icon: HeartPulse, label: t("hero.highlights.diabetic") },
     { icon: Sparkles, label: t("hero.highlights.nails") },
@@ -29,28 +30,21 @@ export function HeroSection() {
   ];
 
   return (
-    <section className="hero-wash relative -mt-[4.75rem] overflow-hidden pt-[4.75rem]">
-      <div className="container grid items-center gap-14 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
+    <section
+      className="hero-opening hero-wash relative -mt-[4.75rem] overflow-hidden pt-[4.75rem]"
+      style={{ "--hero-offset": `${entranceOffset}s` } as CSSProperties}
+    >
+      <div className="container relative grid items-center gap-14 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
         <div className="max-w-2xl">
-          <h1>
-            <motion.span {...fade(0)} className="eyebrow mb-5 block font-sans tracking-[0.22em]">
-              {t("hero.eyebrow")}
-            </motion.span>
-            <motion.span
-              {...fade(0.08)}
-              className="block text-5xl font-semibold leading-[0.98] sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
-            >
-              {t("hero.titleLead")}{" "}
-              <em className="font-medium text-primary">{t("hero.titleAccent")}</em>
-            </motion.span>
-          </h1>
-          <motion.p
-            {...fade(0.16)}
-            className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
-          >
+          <div className="eyebrow mb-5 flex items-center gap-3 font-sans tracking-[0.22em]">
+            <HeroFootDrawing className="h-14 w-11 shrink-0 text-primary" />
+            <span>{t("hero.eyebrow")}</span>
+          </div>
+          <HeroHeadline lead={t("hero.titleLead")} accent={t("hero.titleAccent")} />
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             {t("hero.subtitle")}
-          </motion.p>
-          <motion.div {...fade(0.24)} className="mt-9 flex flex-wrap gap-3">
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild size="lg">
               <Link to="/booking">
                 {t("hero.primaryCta")} <ArrowRight />
@@ -59,11 +53,9 @@ export function HeroSection() {
             <Button asChild size="lg" variant="outline">
               <Link to="/#prices">{t("hero.secondaryCta")}</Link>
             </Button>
-          </motion.div>
-          <motion.div {...fade(0.28)}>
-            <CallOrMessage className="mt-5" />
-          </motion.div>
-          <motion.ul {...fade(0.32)} className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
+          </div>
+          <CallOrMessage className="mt-5" />
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
             {highlights.map(({ icon: Icon, label }) => (
               <li
                 key={label}
@@ -72,15 +64,10 @@ export function HeroSection() {
                 <Icon className="size-4 text-primary" /> {label}
               </li>
             ))}
-          </motion.ul>
+          </ul>
         </div>
 
-        <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.1, ease }}
-          className="relative mx-auto w-full max-w-md lg:max-w-none"
-        >
+        <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="arch relative aspect-[4/5] overflow-hidden border-[10px] border-card bg-muted shadow-lift">
             <img
               src={heroPhoto}
@@ -105,7 +92,7 @@ export function HeroSection() {
           <div className="absolute -right-3 top-8 grid size-24 place-items-center rounded-full bg-primary text-primary-foreground shadow-lift ring-8 ring-background sm:-right-6 sm:size-28">
             <BrandMark weight="bold" className="size-14 sm:size-16" />
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
