@@ -199,7 +199,9 @@
       "invalidIdentifier": "Sisestage e-post või telefoninumber.",
       "wrongCredentials": "Vale kasutajanimi või parool."
     },
-    "emailOrPhone": "E-post või telefon"
+    "emailOrPhone": "E-post või telefon",
+    "showPassword": "Näita parooli",
+    "hidePassword": "Peida parool"
   },
   "booking": {
     "eyebrow": "Veebibroneering",

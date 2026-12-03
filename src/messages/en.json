@@ -199,7 +199,9 @@
       "invalidIdentifier": "Enter an e-mail or a phone number.",
       "wrongCredentials": "Wrong login or password."
     },
-    "emailOrPhone": "E-mail or phone"
+    "emailOrPhone": "E-mail or phone",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "booking": {
     "eyebrow": "Online booking",

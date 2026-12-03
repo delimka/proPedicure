@@ -6,6 +6,7 @@ import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { supabase } from "@/lib/supabase";
 import { loginSchema, type LoginValues } from "./auth-schemas";
 import { FormField } from "./form-field";
@@ -65,9 +66,8 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
         />
       </FormField>
       <FormField id="login-password" label={t("auth.password")} error={errors.password?.message}>
-        <Input
+        <PasswordInput
           id="login-password"
-          type="password"
           autoComplete="current-password"
           {...register("password")}
         />

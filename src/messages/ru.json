@@ -199,7 +199,9 @@
       "invalidIdentifier": "Введите e-mail или номер телефона.",
       "wrongCredentials": "Неверный логин или пароль."
     },
-    "emailOrPhone": "E-mail или телефон"
+    "emailOrPhone": "E-mail или телефон",
+    "showPassword": "Показать пароль",
+    "hidePassword": "Скрыть пароль"
   },
   "booking": {
     "eyebrow": "Онлайн-запись",

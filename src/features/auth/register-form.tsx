@@ -6,6 +6,7 @@ import { Loader2, MailCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { supabase } from "@/lib/supabase";
 import { registerSchema, type RegisterValues } from "./auth-schemas";
 import { FormField } from "./form-field";
@@ -111,21 +112,15 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField id="reg-password" label={t("auth.password")} error={errors.password?.message}>
-          <Input
-            id="reg-password"
-            type="password"
-            autoComplete="new-password"
-            {...register("password")}
-          />
+          <PasswordInput id="reg-password" autoComplete="new-password" {...register("password")} />
         </FormField>
         <FormField
           id="reg-confirm"
           label={t("auth.confirmPassword")}
           error={errors.confirmPassword?.message}
         >
-          <Input
+          <PasswordInput
             id="reg-confirm"
-            type="password"
             autoComplete="new-password"
             {...register("confirmPassword")}
           />

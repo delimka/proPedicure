@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { supabase } from "@/lib/supabase";
 import { newPasswordSchema, type NewPasswordValues } from "./auth-schemas";
 import { FormField } from "./form-field";
@@ -31,21 +31,15 @@ export function UpdatePasswordForm({ onSuccess }: { onSuccess: () => void }) {
   return (
     <form onSubmit={onSubmit} className="grid gap-4" noValidate>
       <FormField id="new-password" label={t("auth.newPassword")} error={errors.password?.message}>
-        <Input
-          id="new-password"
-          type="password"
-          autoComplete="new-password"
-          {...register("password")}
-        />
+        <PasswordInput id="new-password" autoComplete="new-password" {...register("password")} />
       </FormField>
       <FormField
         id="new-password-confirm"
         label={t("auth.confirmPassword")}
         error={errors.confirmPassword?.message}
       >
-        <Input
+        <PasswordInput
           id="new-password-confirm"
-          type="password"
           autoComplete="new-password"
           {...register("confirmPassword")}
         />
