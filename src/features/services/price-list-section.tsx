@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/components/navigation/localized-link";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Clock } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";

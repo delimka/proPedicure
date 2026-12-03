@@ -67,7 +67,8 @@
         "title": "Fungal nails",
         "text": "Cleaning and care of affected nails, with advice for home care between visits."
       }
-    }
+    },
+    "all": "All services"
   },
   "about": {
     "eyebrow": "About",
@@ -354,5 +355,300 @@
     "title": "Manicure too",
     "text": "Besides pedicure, I also do manicures. Call or message me on WhatsApp to ask about a free time and the price.",
     "imageAlt": "Manicure at Keila Terved Jalad"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Do I need an account to book?",
+        "a": "No. Pick a service and a free time online and confirm, no account or sign-up needed. You can also book by phone or WhatsApp."
+      },
+      {
+        "q": "What is the difference between a pedicure and a medical pedicure?",
+        "a": "A classic pedicure is about neat-looking, comfortable feet. A medical pedicure focuses on foot problems: ingrown nails, nail fungus, corns, calluses and diabetic foot care."
+      },
+      {
+        "q": "Where are you located?",
+        "a": "In Keila Ilukeskus, Keskväljak 10, 76607 Keila. Clients also come from Paldiski, Saue, Laagri and the Harku and Lääne-Harju parishes."
+      },
+      {
+        "q": "How long does a visit take?",
+        "a": "From 15 minutes to an hour and a half, depending on the treatment. Each service shows its duration in the price list, and the booking form adds up the total time for you."
+      },
+      {
+        "q": "How do I cancel a booking?",
+        "a": "Your upcoming bookings are listed under “My bookings” on the booking page, where you can also cancel them. Or simply call or send a WhatsApp message."
+      },
+      {
+        "q": "Do you also do manicures?",
+        "a": "Yes, besides pedicures you can get a manicure too. Ask about free times and prices by phone or WhatsApp."
+      }
+    ]
+  },
+  "servicePages": {
+    "hubEyebrow": "Services",
+    "hubTitle": "Pedicure and foot care in Keila",
+    "hubDescription": "From a classic pedicure to medical foot care. Pick a topic to see what the treatment includes.",
+    "hubMetaTitle": "Services: pedicure and medical pedicure in Keila",
+    "hubMetaDescription": "Pedicure, medical pedicure, diabetic foot care, ingrown nails, nail fungus, corns and calluses. Keila Ilukeskus, Keskväljak 10.",
+    "home": "Home",
+    "readMore": "Read more",
+    "stepsTitle": "How the treatment works",
+    "faqTitle": "Frequently asked questions",
+    "pricesTitle": "Prices",
+    "allPrices": "Full price list",
+    "related": "See also",
+    "ctaTitle": "Book a visit",
+    "ctaText": "Pick a time that suits you online. If you'd like advice first, call or send a WhatsApp message.",
+    "medicalNote": "The information on this page does not replace medical advice.",
+    "items": {
+      "classic": {
+        "name": "Pedicure",
+        "title": "Pedicure in Keila",
+        "metaTitle": "Pedicure in Keila: classic pedicure and gel polish",
+        "metaDescription": "Classic pedicure in Keila Ilukeskus: nail trimming and shaping, cuticle and heel care, gel polish if you like. Book online or call.",
+        "intro": "A classic pedicure leaves your feet clean, soft and well cared for. It works as regular care and as a treat before a holiday or a special occasion.",
+        "sections": [
+          {
+            "title": "What a pedicure includes",
+            "text": "Nails are trimmed and shaped, cuticles are tidied and rough, hard skin is removed from the heels. A caring cream finishes the treatment. If you like, your nails can get gel polish that stays neat for several weeks."
+          },
+          {
+            "title": "How often to have a pedicure",
+            "text": "For most people every 4–6 weeks is enough. If your heels tend to crack or the skin thickens quickly, you may need care more often. We'll talk it through at your visit."
+          },
+          {
+            "title": "Pedicure or medical pedicure?",
+            "text": "If your feet have no particular problems, a classic pedicure is the right choice. If you have an ingrown nail, nail fungus, corns, diabetes or sensitive skin, choose a medical pedicure, which focuses on foot health."
+          }
+        ],
+        "steps": [
+          "We look at the condition of your feet and nails together.",
+          "Nails are trimmed and shaped and cuticles tidied.",
+          "Hard skin is removed from the heels and cream applied.",
+          "Gel polish if you like."
+        ],
+        "faq": [
+          {
+            "q": "How long does a pedicure take?",
+            "a": "A classic pedicure takes about an hour. Gel polish adds roughly 45 minutes. You'll see the exact time and price when booking."
+          },
+          {
+            "q": "Is a pedicure for men too?",
+            "a": "Of course. A pedicure is foot care, not only beauty. It suits anyone who wants clean, comfortable feet."
+          },
+          {
+            "q": "Do I need to prepare?",
+            "a": "No. If there is old polish on your nails, we'll remove it during the visit."
+          }
+        ]
+      },
+      "medical": {
+        "name": "Medical pedicure",
+        "title": "Medical pedicure in Keila",
+        "metaTitle": "Medical pedicure in Keila: foot health and care",
+        "metaDescription": "Medical pedicure in Keila Ilukeskus: thickened and ingrown nails, corns, calluses, cracked heels, and sensitive or diabetic feet.",
+        "intro": "A medical pedicure focuses on foot health. It helps when nails are thickened or ingrown, corns and calluses form, or heels crack. The aim is to make walking comfortable again and keep the problem from coming back.",
+        "sections": [
+          {
+            "title": "Who a medical pedicure is for",
+            "text": "It suits you if you have thickened or misshapen nails, an ingrown nail, nail fungus, corns, calluses or cracked heels. It is also for people whose feet need especially careful handling, for example with diabetes or sensitive skin, and for older people who find it hard to look after their own feet."
+          },
+          {
+            "title": "How it differs from a regular pedicure",
+            "text": "First your feet and nails are checked, then the treatment is tailored to your concern. The focus is on relieving and preventing the problem, not only on looks. At the end you get advice on caring for your feet at home."
+          },
+          {
+            "title": "Hygiene first",
+            "text": "Cleanliness matters most in foot care. Every client gets clean, disinfected instruments."
+          }
+        ],
+        "steps": [
+          "We talk about what bothers you and look at your feet.",
+          "Thickened nails are cleaned and thinned, the skin around them cared for.",
+          "Corns, calluses and hard skin are removed.",
+          "You get advice on home care."
+        ],
+        "faq": [
+          {
+            "q": "Does a medical pedicure hurt?",
+            "a": "It is done gently and usually isn't painful. If a spot is sensitive, just say so: we work calmly and pause when needed."
+          },
+          {
+            "q": "How often should I have a medical pedicure?",
+            "a": "It depends on the problem. Every 4–8 weeks is often enough. With an ingrown nail or nail fungus you may need more frequent visits at first."
+          },
+          {
+            "q": "Do I need a doctor's referral?",
+            "a": "No referral is needed. But if you have an open wound, inflammation or severe pain on your foot, see a doctor first."
+          }
+        ]
+      },
+      "diabetic": {
+        "name": "Diabetic foot",
+        "title": "Diabetic foot care in Keila",
+        "metaTitle": "Diabetic foot care in Keila: a careful pedicure",
+        "metaDescription": "Diabetic foot care and pedicure in Keila Ilukeskus: careful nail and skin care, removal of corns and hard skin, advice for home care.",
+        "intro": "With diabetes, feeling and blood flow in the feet can decrease, and small injuries heal more slowly. That's why the feet need regular and especially careful care.",
+        "sections": [
+          {
+            "title": "Why a diabetic foot needs special care",
+            "text": "When feeling is reduced, a small blister, corn or ingrown nail may not hurt and can easily go unnoticed. Regular care helps spot changes early and keeps skin and nails in good shape."
+          },
+          {
+            "title": "How the treatment works",
+            "text": "The work is calm and gentle: nails are carefully trimmed and thinned, hard skin and corns are removed without damaging the skin. The whole foot is checked, and if I notice anything a doctor should look at, I'll tell you right away."
+          },
+          {
+            "title": "Care at home",
+            "text": "Check your feet every day, wear comfortable shoes and keep the skin moisturised, but not between the toes. At your visit you'll get advice for your own feet."
+          }
+        ],
+        "steps": [
+          "We talk about your health and how sensitive your feet are.",
+          "Feet and nails are checked thoroughly.",
+          "Nails and skin are cared for gently, avoiding injury.",
+          "You get advice for home care."
+        ],
+        "faq": [
+          {
+            "q": "How often should someone with diabetes have a pedicure?",
+            "a": "Care every 4–6 weeks is usually recommended. We'll find the right rhythm together based on the condition of your feet."
+          },
+          {
+            "q": "What should I bring?",
+            "a": "Nothing special. It helps to know which medicines you take and whether your doctor has advised anything about your feet."
+          },
+          {
+            "q": "When should I see a doctor straight away?",
+            "a": "If you have a wound that won't heal, redness, swelling, warmth or a change in colour, see a doctor right away. A pedicure does not replace medical care."
+          }
+        ]
+      },
+      "ingrown": {
+        "name": "Ingrown nail",
+        "title": "Ingrown toenail care in Keila",
+        "metaTitle": "Ingrown toenail in Keila: pain relief and care",
+        "metaDescription": "Ingrown toenail care in Keila Ilukeskus: correct nail trimming, relief from pressure and pain, and advice to keep the nail from growing in again.",
+        "intro": "An ingrown nail forms when the edge of the nail starts growing into the skin. It most often affects the big toe. The toe becomes painful, red and can swell. The sooner it's dealt with, the easier it is to help.",
+        "sections": [
+          {
+            "title": "Why nails grow in",
+            "text": "The most common causes are nails cut too short or too round, tight shoes, the shape of the nail and pressure when walking. Sometimes an injury or a thickened nail is the reason."
+          },
+          {
+            "title": "How the treatment helps",
+            "text": "The ingrown edge is gently removed, the nail is cut and shaped correctly and the area around it is cleaned. This relieves pressure and pain and helps the nail grow in the right direction."
+          },
+          {
+            "title": "How to keep it from coming back",
+            "text": "Cut toenails straight across, not rounded, and not too short. Wear shoes that don't squeeze your toes. If the nail still tends to grow in, regular care helps."
+          }
+        ],
+        "steps": [
+          "We check the toe and how deep the nail has grown in.",
+          "The ingrown edge is gently removed.",
+          "The nail is cut and shaped correctly, the area cleaned.",
+          "You get advice to keep the nail from growing in again."
+        ],
+        "faq": [
+          {
+            "q": "Is ingrown nail treatment painful?",
+            "a": "An inflamed toe is sensitive, but we work carefully. Most clients feel relief straight after the treatment."
+          },
+          {
+            "q": "Can the nail grow in again?",
+            "a": "It can, especially if the cause, such as tight shoes or wrong cutting, stays the same. Regular care and good habits help prevent it."
+          },
+          {
+            "q": "When do I need a doctor?",
+            "a": "If there is pus, strong swelling or spreading pain, or if you have diabetes and the toe is inflamed, see a doctor first."
+          }
+        ]
+      },
+      "fungal": {
+        "name": "Nail fungus",
+        "title": "Fungal nail care in Keila",
+        "metaTitle": "Nail fungus: fungal nail care in Keila",
+        "metaDescription": "Care for fungal nails in Keila Ilukeskus: cleaning and thinning thickened, damaged nails, and advice for home care.",
+        "intro": "Nail fungus makes nails thick, yellowish or brown and brittle. The nail can start to crumble and press inside your shoe. The treatment makes nails thinner and cleaner and helps home treatment work better.",
+        "sections": [
+          {
+            "title": "How to recognise nail fungus",
+            "text": "Typical signs are discolouration, thickening, a crumbling edge and the nail lifting from the nail bed. A doctor makes the diagnosis. Antifungal treatment is prescribed by a doctor or recommended by a pharmacist."
+          },
+          {
+            "title": "What the treatment gives you",
+            "text": "Damaged parts of the nail are removed and the thickened nail is thinned. The nail no longer presses in your shoe and medicine reaches it better. A thin, clean nail is also more comfortable and looks better."
+          },
+          {
+            "title": "Treatment takes time",
+            "text": "A healthy nail has to grow out, and for toenails that takes several months. Regular care every few weeks helps the process along and keeps the fungus from spreading to other nails."
+          }
+        ],
+        "steps": [
+          "We look at your nails and talk about how long the problem has lasted.",
+          "Damaged parts are removed and thickened nails thinned.",
+          "The area around the nails is cleaned.",
+          "You get advice on home care and cleaning your shoes."
+        ],
+        "faq": [
+          {
+            "q": "Will the treatment cure nail fungus?",
+            "a": "The treatment alone doesn't cure fungus, but it clears the way for home treatment and keeps the nails in order. The best results come from combining care with treatment from a doctor or pharmacist."
+          },
+          {
+            "q": "How often should I come?",
+            "a": "Usually every 4–6 weeks at first, until a healthy nail has grown out."
+          },
+          {
+            "q": "Can fungal nails have gel polish?",
+            "a": "It isn't recommended, because polish makes it harder to watch and treat the nail. Well-kept, thinned nails look neat without polish too."
+          }
+        ]
+      },
+      "callus": {
+        "name": "Corns and calluses",
+        "title": "Corns, calluses and cracked heels",
+        "metaTitle": "Corn and callus removal in Keila",
+        "metaDescription": "Removal of corns, calluses and hard skin in Keila Ilukeskus, cracked heel care, paraffin treatment and a hydrating mask. Book online.",
+        "intro": "Hard skin, calluses and corns form where the foot takes the most pressure and friction when you walk. They make every step uncomfortable and heels can crack. Treatment makes the skin soft again and walking comfortable.",
+        "sections": [
+          {
+            "title": "Callus or corn?",
+            "text": "A callus is a wider patch of thickened skin, usually on the heel or the ball of the foot. A corn is smaller and deeper, with a hard core, and hurts when pressed. Both are the skin's way of protecting itself from pressure."
+          },
+          {
+            "title": "How the treatment helps",
+            "text": "Hard skin and calluses are removed layer by layer, and the core is taken out of a corn. Cracked heels are cared for and you get tips on moisturising at home. To finish, you can choose a paraffin treatment or a hydrating mask."
+          },
+          {
+            "title": "Prevention",
+            "text": "Wear shoes that fit, use heel cream regularly and come for care before the skin gets too thick. That way painful cracks and corns don't form."
+          }
+        ],
+        "steps": [
+          "We look at where the skin thickens and why.",
+          "Hard skin, calluses and corns are removed.",
+          "Cracked heels are cared for.",
+          "A paraffin treatment or hydrating mask if you like."
+        ],
+        "faq": [
+          {
+            "q": "Does corn removal hurt?",
+            "a": "No. It is done carefully, and most people feel relief straight away because the pressure is gone."
+          },
+          {
+            "q": "Why does a corn come back?",
+            "a": "If pressure on the same spot continues, for example from tight shoes or the way you stand, a corn can form again. We'll talk about what you can change."
+          },
+          {
+            "q": "What is a paraffin treatment?",
+            "a": "Your feet are wrapped in warm paraffin that softens and moisturises the skin. It's a pleasant finish after hard skin removal and especially good for dry skin."
+          }
+        ]
+      }
+    }
   }
 }

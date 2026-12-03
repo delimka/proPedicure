@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/components/navigation/localized-link";
 import { useTranslation } from "react-i18next";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CalendarCheck, HeartPulse, ShieldCheck, Sparkles } from "lucide-react";
@@ -6,12 +6,13 @@ import heroPhoto from "@/assets/photos/hero-pedicure.webp";
 import { CallOrMessage } from "@/components/contact/call-or-message";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { Button } from "@/components/ui/button";
+import { skipEntrance } from "@/lib/prerendered";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function HeroSection() {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion() || skipEntrance;
   const fade = (delay: number) =>
     reduce
       ? {}

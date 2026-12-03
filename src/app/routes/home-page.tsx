@@ -2,6 +2,8 @@ import { lazy } from "react";
 import { DeferredSection } from "@/components/layout/deferred-section";
 import { useSeo } from "@/hooks/use-seo";
 import { HeroSection } from "@/features/home/hero-section";
+import { useFaqItems } from "@/features/services/service-content";
+import { faqJsonLd } from "@/lib/seo-head";
 
 const ServicesSection = lazy(() =>
   import("@/features/home/services-section").then((m) => ({ default: m.ServicesSection })),
@@ -21,12 +23,15 @@ const PriceListSection = lazy(() =>
 const GalleryPreview = lazy(() =>
   import("@/features/home/gallery-preview").then((m) => ({ default: m.GalleryPreview })),
 );
+const FaqSection = lazy(() =>
+  import("@/features/home/faq-section").then((m) => ({ default: m.FaqSection })),
+);
 const ContactSection = lazy(() =>
   import("@/features/home/contact-section").then((m) => ({ default: m.ContactSection })),
 );
 
 export default function HomePage() {
-  useSeo();
+  useSeo({ jsonLd: [faqJsonLd(useFaqItems("faq.items"))] });
   return (
     <>
       <HeroSection />
@@ -47,6 +52,9 @@ export default function HomePage() {
       </DeferredSection>
       <DeferredSection minHeight="40rem">
         <GalleryPreview />
+      </DeferredSection>
+      <DeferredSection id="faq" minHeight="40rem">
+        <FaqSection />
       </DeferredSection>
       <DeferredSection id="contact" minHeight="60rem">
         <ContactSection />

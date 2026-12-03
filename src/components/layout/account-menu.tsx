@@ -1,4 +1,5 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useLocalizedNavigate } from "@/hooks/use-locale-path";
+import { Link } from "@/components/navigation/localized-link";
 import { useTranslation } from "react-i18next";
 import { CalendarCheck, LayoutDashboard, LogOut, UserRound } from "lucide-react";
 import { toast } from "sonner";
@@ -18,7 +19,7 @@ import { adminLinks } from "@/lib/site-config";
 export function AccountMenu() {
   const { user, isAdmin, signOut } = useAuth();
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useLocalizedNavigate();
 
   if (!user) {
     return (

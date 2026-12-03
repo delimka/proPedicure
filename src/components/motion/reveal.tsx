@@ -8,7 +8,15 @@ interface RevealProps {
   as?: "div" | "li" | "section";
 }
 
-export function Reveal({ children, className, delay = 0, as = "div" }: RevealProps) {
+export function Reveal(props: RevealProps) {
+  if (import.meta.env.SSR) {
+    const Tag = props.as ?? "div";
+    return <Tag className={props.className}>{props.children}</Tag>;
+  }
+  return <ClientReveal {...props} />;
+}
+
+function ClientReveal({ children, className, delay = 0, as = "div" }: RevealProps) {
   const reduce = useReducedMotion();
   const Component = motion[as];
   return (

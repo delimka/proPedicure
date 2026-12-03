@@ -7,7 +7,7 @@ interface DeferredSectionProps {
   children: ReactNode;
 }
 
-export function DeferredSection({ id, minHeight, children }: DeferredSectionProps) {
+function ClientDeferredSection({ id, minHeight, children }: DeferredSectionProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const forced = useSyncExternalStore(subscribeToReveal, isAllRevealed);
@@ -30,4 +30,10 @@ export function DeferredSection({ id, minHeight, children }: DeferredSectionProp
   );
   if (!visible) return placeholder;
   return <Suspense fallback={placeholder}>{children}</Suspense>;
+}
+
+// prerendered html gets every section so crawlers see the whole page
+export function DeferredSection(props: DeferredSectionProps) {
+  if (import.meta.env.SSR) return <Suspense fallback={null}>{props.children}</Suspense>;
+  return <ClientDeferredSection {...props} />;
 }

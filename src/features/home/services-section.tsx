@@ -1,10 +1,20 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/components/navigation/localized-link";
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, Droplets, Footprints, HeartPulse, Scissors, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Droplets,
+  Footprints,
+  HeartPulse,
+  Scissors,
+  Sparkles,
+} from "lucide-react";
 import sagePedicure from "@/assets/photos/pedicure-sage.webp";
 import heelCare from "@/assets/photos/heel-care.webp";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/layout/section-heading";
+import { Button } from "@/components/ui/button";
+import { SERVICES_HUB_PATH, servicePath, SERVICE_PAGES } from "@/features/services/service-pages";
 
 const items = [
   { key: "classic", icon: Sparkles, span: "lg:col-span-3", image: sagePedicure, focus: "50% 62%" },
@@ -29,7 +39,7 @@ export function ServicesSection() {
           {items.map(({ key, icon: Icon, span, ...rest }, index) => (
             <Reveal as="li" key={key} delay={index * 0.07} className={span}>
               <Link
-                to="/booking"
+                to={servicePath(SERVICE_PAGES.find((p) => p.key === key)!)}
                 className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border bg-card p-7 shadow-soft transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift"
               >
                 {"image" in rest ? (
@@ -53,13 +63,20 @@ export function ServicesSection() {
                   {t(`services.items.${key}.text`)}
                 </p>
                 <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                  {t("services.book")}
+                  {t("servicePages.readMore")}
                   <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
               </Link>
             </Reveal>
           ))}
         </ul>
+        <div className="mt-10 flex justify-center">
+          <Button asChild variant="outline" size="lg">
+            <Link to={SERVICES_HUB_PATH}>
+              {t("services.all")} <ArrowRight />
+            </Link>
+          </Button>
+        </div>
       </div>
     </section>
   );

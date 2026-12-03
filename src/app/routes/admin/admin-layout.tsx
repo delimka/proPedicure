@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { Outlet } from "react-router-dom";
+import { NavLink } from "@/components/navigation/localized-link";
 import { useTranslation } from "react-i18next";
 import { PageLoader } from "@/components/feedback/page-loader";
 import { useSeo } from "@/hooks/use-seo";

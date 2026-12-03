@@ -11,6 +11,7 @@ I first built it quickly to get the studio online. Later I rebuilt it properly a
 **For clients**
 
 - Browse services and prices in Estonian (default), English, and Russian.
+- Read a page for each treatment (pedicure, medical pedicure, diabetic foot, ingrown nails, nail fungus, corns and calluses) with what happens at the visit, prices and common questions.
 - Book online in three steps: pick treatments, pick a free date and time, leave a name and phone number. **No registration needed.**
 - The booking is remembered on that device, so the client can see it and cancel it later.
 - Occupied times update live. Two people can never book the same slot, because the database enforces it.
@@ -44,13 +45,16 @@ The folders follow the same layout as my other projects. Each feature owns its o
 
 ```
 src/
-  app/           entry point, providers, router, global styles
+  app/           entry point, providers, routes, global styles,
+                 entry-server.tsx for prerendering
     routes/      one file per page (+ admin/)
   features/      booking, services, gallery, auth, users, home
                  (each has api.ts with React Query hooks + its components)
   components/    shared UI: layout, brand, feedback, ui (shadcn)
   lib/           supabase client, env, formatting, DB types, site config
   i18n/ messages/  i18next setup + et/en/ru translations
+scripts/
+  prerender.mjs  writes a static html file for every public page
 supabase/
   migrations/    the whole database: tables, RLS, triggers, RPC functions
   seed.sql       starting price list
@@ -62,7 +66,7 @@ supabase/
 - **Booking rules live in the database, not only in the UI.** A trigger checks opening hours, past dates, how far ahead a client can book, and that the services exist. It also limits each client to two upcoming visits. A unique index stops double-booking even if two people press the button at the same moment.
 - **Guests get no table access at all.** Guest bookings go through a few `SECURITY DEFINER` functions. Creating a booking returns a secret token that is stored in the browser, and only that token can read or cancel the booking. Other people's names and phone numbers are never exposed. The calendar only learns which times are taken.
 - **Phone sign-in without paying for SMS.** The admin types a phone number, and the app maps it to an internal `<digits>@phone.invalid` login for Supabase password auth.
-- **SEO built in.** Each page and language has its own title, description, and canonical link. `?lng=ru` and `?lng=en` give search engines separate language versions. The build also generates `sitemap.xml` and `robots.txt`, plus LocalBusiness structured data with the price list, so Google can show the studio as a local business.
+- **Prerendered pages for SEO.** After the normal Vite build, a second SSR build renders every public page in every language (`/`, `/ru/...`, `/en/...`) to static HTML with its own title, description, canonical and hreflang links. Search engines get the full text without running JavaScript, and visitors see the page before the bundle loads. Current prices are fetched from Supabase at build time. The build also writes `sitemap.xml` and `robots.txt`, and each page carries structured data: LocalBusiness with the price list, Service and BreadcrumbList on treatment pages, FAQPage where there are questions.
 - **It works without a backend.** If no Supabase keys are set, the site runs in demo mode with the default price list. That makes it easy to look around after cloning.
 
 ## Running it locally
@@ -92,7 +96,7 @@ That's enough to see the site in demo mode. To make booking and the admin panel 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | dev server |
-| `npm run build` | type-check + production build |
+| `npm run build` | type-check, production build, then prerender the public pages |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript only |
 | `npm test` | unit tests (Vitest) |
@@ -102,6 +106,6 @@ That's enough to see the site in demo mode. To make booking and the admin panel 
 
 The site is a static Vite build hosted on Vercel; every push to `main` deploys.
 
-1. Import the repo in Vercel (framework: Vite) and add the environment variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and, once there is a custom domain, `VITE_SITE_URL`.
+1. Import the repo in Vercel (framework: Vite) and add the environment variables `SUPABASE_URL`, `SUPABASE_ANON_KEY` and, once there is a custom domain, `SITE_URL` (the `VITE_` prefixed names work too).
 2. In Supabase → Authentication → URL Configuration set **Site URL** to the production address and add `https://<domain>/**` to the redirect URLs.
 3. Free Supabase projects pause after a week without traffic. `.github/workflows/keep-supabase-awake.yml` pings the database every two days; add `SUPABASE_URL` and `SUPABASE_ANON_KEY` as GitHub Actions secrets for it.

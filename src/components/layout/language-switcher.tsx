@@ -1,3 +1,4 @@
+import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Check, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,11 +8,24 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { currentLanguage, languages } from "@/i18n/languages";
+import { languages } from "@/i18n/languages";
+import { rememberLanguage } from "@/i18n/preference";
+import { useLocale } from "@/hooks/use-locale-path";
+import { switchLanguage } from "@/lib/paths";
 
 export function LanguageSwitcher() {
   const { i18n, t } = useTranslation();
-  const active = currentLanguage(i18n.resolvedLanguage);
+  const active = useLocale();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const select = (code: (typeof languages)[number]["code"]) => {
+    rememberLanguage(code);
+    void i18n.changeLanguage(code);
+    navigate(`${switchLanguage(location.pathname, code)}${location.search}${location.hash}`, {
+      preventScrollReset: true,
+    });
+  };
 
   return (
     <DropdownMenu>
@@ -30,7 +44,7 @@ export function LanguageSwitcher() {
         {languages.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
-            onSelect={() => void i18n.changeLanguage(lang.code)}
+            onSelect={() => select(lang.code)}
             className="justify-between"
           >
             <span>{lang.label}</span>

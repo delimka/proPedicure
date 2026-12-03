@@ -1,9 +1,11 @@
 import { Suspense, useEffect } from "react";
 import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { PageLoader } from "@/components/feedback/page-loader";
 import { revealAllSections } from "@/components/layout/deferred-sections";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { useLocale } from "@/hooks/use-locale-path";
 
 function HashScroller() {
   const { hash, pathname } = useLocation();
@@ -28,6 +30,15 @@ function HashScroller() {
   return null;
 }
 
+function LanguageSync() {
+  const lang = useLocale();
+  const { i18n } = useTranslation();
+  useEffect(() => {
+    if (i18n.language !== lang) void i18n.changeLanguage(lang);
+  }, [i18n, lang]);
+  return null;
+}
+
 export function SiteLayout() {
   return (
     <div className="flex min-h-svh flex-col">
@@ -44,8 +55,13 @@ export function SiteLayout() {
         </Suspense>
       </main>
       <SiteFooter />
-      <ScrollRestoration getKey={(location) => location.pathname} />
-      <HashScroller />
+      {import.meta.env.SSR ? null : (
+        <>
+          <ScrollRestoration getKey={(location) => location.pathname} />
+          <HashScroller />
+          <LanguageSync />
+        </>
+      )}
     </div>
   );
 }

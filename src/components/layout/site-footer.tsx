@@ -1,7 +1,9 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/components/navigation/localized-link";
 import { useTranslation } from "react-i18next";
 import { Facebook, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BrandEmblem } from "@/components/brand/brand-emblem";
+import { useServiceContent } from "@/features/services/service-content";
+import { SERVICE_PAGES, servicePath } from "@/features/services/service-pages";
 import { homeSections, siteConfig } from "@/lib/site-config";
 
 const heading = "mb-4 text-xs font-semibold uppercase tracking-[0.22em] opacity-70";
@@ -9,6 +11,7 @@ const divider = "border-t border-primary-foreground/15 pt-8 dark:border-border m
 
 export function SiteFooter() {
   const { t } = useTranslation();
+  const content = useServiceContent();
   const year = new Date().getFullYear();
 
   const contacts = [
@@ -20,7 +23,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-auto bg-primary text-primary-foreground dark:bg-card dark:text-card-foreground">
-      <div className="container grid gap-8 py-12 md:grid-cols-[1.3fr_1fr_1fr] md:gap-12 md:py-16">
+      <div className="container grid gap-8 py-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr] md:gap-12 md:py-16">
         <div className="flex flex-col items-center gap-5 text-center md:items-start md:text-left">
           <BrandEmblem tone="light" className="w-32 md:w-36" />
           <p className="max-w-xs text-sm leading-relaxed opacity-80">{t("footer.about")}</p>
@@ -65,6 +68,22 @@ export function SiteFooter() {
                 {t("nav.book")}
               </Link>
             </li>
+          </ul>
+        </nav>
+
+        <nav className={divider} aria-label={t("nav.services")}>
+          <p className={heading}>{t("nav.services")}</p>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm md:grid-cols-1 md:gap-y-2.5">
+            {SERVICE_PAGES.map((page) => (
+              <li key={page.key}>
+                <Link
+                  to={servicePath(page)}
+                  className="opacity-85 transition-opacity hover:opacity-100 hover:underline"
+                >
+                  {content(page.key).name}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 

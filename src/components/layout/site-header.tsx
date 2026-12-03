@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { Link, NavLink } from "@/components/navigation/localized-link";
 import { useTranslation } from "react-i18next";
 import { Menu, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useAuth } from "@/features/auth/auth-context";
+import { SERVICES_HUB_PATH } from "@/features/services/service-pages";
+import { useLocalePath } from "@/hooks/use-locale-path";
 import { adminLinks, homeSections, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { AccountMenu } from "./account-menu";
@@ -16,6 +19,8 @@ export function SiteHeader() {
   const { t } = useTranslation();
   const { user, isAdmin, signOut } = useAuth();
   const location = useLocation();
+  const localize = useLocalePath();
+  const home = localize("/");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -29,7 +34,10 @@ export function SiteHeader() {
   }, []);
 
   const links = [
-    ...homeSections.map((s) => ({ to: `/#${s.id}`, label: t(s.labelKey) })),
+    ...homeSections.map((s) => ({
+      to: s.id === "services" ? SERVICES_HUB_PATH : `/#${s.id}`,
+      label: t(s.labelKey),
+    })),
     { to: "/gallery", label: t("nav.gallery") },
   ];
 
@@ -47,14 +55,14 @@ export function SiteHeader() {
     >
       <div className="container flex h-[4.75rem] items-center justify-between gap-4">
         <a
-          href="/"
+          href={home}
           aria-label={siteConfig.name}
           className="rounded-full"
           onClick={(e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "instant" });
-            window.location.assign("/");
+            window.location.assign(home);
           }}
         >
           <BrandLogo className="hidden sm:inline-flex" />

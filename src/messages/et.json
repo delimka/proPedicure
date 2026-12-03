@@ -67,7 +67,8 @@
         "title": "Küüneseen",
         "text": "Kahjustatud küünte puhastus ja hooldus ning nõuanded koduseks hoolduseks."
       }
-    }
+    },
+    "all": "Kõik teenused"
   },
   "about": {
     "eyebrow": "Minust",
@@ -354,5 +355,300 @@
     "title": "Teen ka maniküüri",
     "text": "Lisaks pediküürile saab minu juures teha ka maniküüri. Vaba aja ja hinna kohta küsi julgelt telefoni või WhatsAppi teel.",
     "imageAlt": "Maniküür Keila Terved Jalad stuudios"
+  },
+  "faq": {
+    "eyebrow": "KKK",
+    "title": "Korduma kippuvad küsimused",
+    "items": [
+      {
+        "q": "Kas broneerimiseks on vaja kontot?",
+        "a": "Ei. Vali veebis teenus ja vaba aeg ning kinnita – kontot ega registreerumist pole vaja. Aja saab panna ka telefoni või WhatsAppi teel."
+      },
+      {
+        "q": "Mis vahe on pediküüril ja meditsiinilisel pediküüril?",
+        "a": "Klassikaline pediküür on hoolitsetud välimuse ja mugavuse jaoks. Meditsiiniline pediküür keskendub jalgade muredele: sissekasvanud küüntele, küüneseenele, konnasilmadele, kallustele ja diabeetilisele jalale."
+      },
+      {
+        "q": "Kus te asute?",
+        "a": "Keila Ilukeskuses, aadressil Keskväljak 10, 76607 Keila. Kliente tuleb ka Paldiskist, Sauelt, Laagrist ning Harku ja Lääne-Harju vallast."
+      },
+      {
+        "q": "Kui kaua visiit kestab?",
+        "a": "Sõltuvalt hooldusest 15 minutist poolteise tunnini. Iga teenuse kestus on näha hinnakirjas ja broneerides arvutatakse koguaeg automaatselt."
+      },
+      {
+        "q": "Kuidas broneeringut tühistada?",
+        "a": "Tulevased broneeringud on näha broneerimislehel jaotises „Minu broneeringud”, kust saab neid ka tühistada. Võid ka lihtsalt helistada või kirjutada WhatsAppi."
+      },
+      {
+        "q": "Kas teete ka maniküüri?",
+        "a": "Jah, lisaks pediküürile saab teha ka maniküüri. Vaba aja ja hinna kohta küsi telefoni või WhatsAppi teel."
+      }
+    ]
+  },
+  "servicePages": {
+    "hubEyebrow": "Teenused",
+    "hubTitle": "Pediküür ja jalaravi Keilas",
+    "hubDescription": "Klassikalisest pediküürist meditsiinilise jalahoolduseni. Vali teema ja loe, mida hooldus sisaldab.",
+    "hubMetaTitle": "Teenused: pediküür ja meditsiiniline pediküür Keilas",
+    "hubMetaDescription": "Pediküür, meditsiiniline pediküür, diabeetilise jala hooldus, sissekasvanud küüs, küüneseen, konnasilmad ja kallused. Keila Ilukeskus, Keskväljak 10.",
+    "home": "Avaleht",
+    "readMore": "Loe lähemalt",
+    "stepsTitle": "Kuidas hooldus käib",
+    "faqTitle": "Korduma kippuvad küsimused",
+    "pricesTitle": "Hinnad",
+    "allPrices": "Kogu hinnakiri",
+    "related": "Vaata ka",
+    "ctaTitle": "Broneeri aeg",
+    "ctaText": "Vali sobiv aeg veebis. Kui soovid enne nõu küsida, helista või kirjuta WhatsAppi.",
+    "medicalNote": "Selle lehe info ei asenda arsti nõuannet.",
+    "items": {
+      "classic": {
+        "name": "Pediküür",
+        "title": "Pediküür Keilas",
+        "metaTitle": "Pediküür Keilas: klassikaline pediküür ja geellakk",
+        "metaDescription": "Klassikaline pediküür Keila Ilukeskuses: küünte lõikamine ja vormimine, küünenahkade ja kandade hooldus, soovi korral geellakk. Broneeri aeg veebis või helista.",
+        "intro": "Klassikaline pediküür on hooldus, mille järel jalad on puhtad, pehmed ja hoolitsetud. See sobib nii regulaarseks hoolduseks kui ka enne puhkust või pidulikku sündmust.",
+        "sections": [
+          {
+            "title": "Mida pediküür sisaldab",
+            "text": "Küüned lõigatakse ja vormitakse, küünenahad hooldatakse ning kandadelt eemaldatakse kare ja kõva nahk. Lõpuks kantakse nahale hooldav kreem. Soovi korral saab küüntele geellaki, mis püsib ilusana mitu nädalat."
+          },
+          {
+            "title": "Kui tihti pediküüri teha",
+            "text": "Enamasti piisab pediküürist iga 4–6 nädala järel. Kui kannad kipuvad lõhenema või nahk pakseneb kiiresti, võib vaja minna tihedamat hooldust. Arutame selle visiidil koos läbi."
+          },
+          {
+            "title": "Pediküür või meditsiiniline pediküür?",
+            "text": "Kui jalgadel pole erilisi muresid, sobib klassikaline pediküür. Kui sul on sissekasvanud küüs, küüneseen, konnasilmad, diabeet või tundlik nahk, vali meditsiiniline pediküür, mis keskendub jalgade tervisele."
+          }
+        ],
+        "steps": [
+          "Vaatame koos üle jalgade ja küünte seisundi.",
+          "Lõikame ja vormime küüned ning hooldame küünenahad.",
+          "Eemaldame kandadelt kõva naha ja kanname peale kreemi.",
+          "Soovi korral kanname küüntele geellaki."
+        ],
+        "faq": [
+          {
+            "q": "Kui kaua pediküür kestab?",
+            "a": "Klassikaline pediküür kestab umbes tund. Geellakiga lisandub umbes 45 minutit. Täpse kestuse ja hinna näed broneerimisel."
+          },
+          {
+            "q": "Kas pediküür sobib ka meestele?",
+            "a": "Muidugi. Pediküür on jalgade hooldus, mitte ainult ilu. See sobib kõigile, kes tahavad, et jalad oleksid puhtad ja mugavad."
+          },
+          {
+            "q": "Kas pean enne pediküüri midagi tegema?",
+            "a": "Ei pea. Kui küüntel on vana lakk, eemaldame selle kohapeal."
+          }
+        ]
+      },
+      "medical": {
+        "name": "Meditsiiniline pediküür",
+        "title": "Meditsiiniline pediküür Keilas",
+        "metaTitle": "Meditsiiniline pediküür Keilas: jalgade tervis ja hooldus",
+        "metaDescription": "Meditsiiniline pediküür Keila Ilukeskuses: paksenenud ja sissekasvanud küüned, konnasilmad, kallused, lõhenenud kannad ning tundlikud ja diabeetilised jalad.",
+        "intro": "Meditsiiniline pediküür keskendub jalgade tervisele. See aitab, kui küüned on paksenenud või kasvavad sisse, nahale tekivad konnasilmad ja kallused või kannad lõhenevad. Eesmärk on, et kõndimine oleks taas mugav ja mure ei korduks.",
+        "sections": [
+          {
+            "title": "Kellele meditsiiniline pediküür sobib",
+            "text": "Hooldus sobib, kui sul on paksenenud või deformeerunud küüned, sissekasvanud küüs, küüneseen, konnasilmad, kallused või lõhenenud kannad. Samuti neile, kelle jalad vajavad eriti ettevaatlikku hoolt, näiteks diabeedi või tundliku naha korral, ning eakatele, kellel on endal raske jalgu hooldada."
+          },
+          {
+            "title": "Mille poolest see erineb tavalisest pediküürist",
+            "text": "Kõigepealt vaadatakse üle jalgade ja küünte seisund ning hooldus kohandatakse just sinu murele. Rõhk on probleemi leevendamisel ja ennetamisel, mitte ainult välimusel. Visiidi lõpus saad nõuandeid, kuidas jalgu kodus hooldada."
+          },
+          {
+            "title": "Hügieen ennekõike",
+            "text": "Jalahoolduses on puhtus esmatähtis. Iga kliendi jaoks kasutatakse puhtaid ja desinfitseeritud töövahendeid."
+          }
+        ],
+        "steps": [
+          "Räägime, mis sind vaevab, ja vaatame jalad üle.",
+          "Puhastame ja õhendame paksenenud küüned ning hooldame küünte ümbruse.",
+          "Eemaldame konnasilmad, kallused ja kõva naha.",
+          "Anname nõuandeid koduseks hoolduseks."
+        ],
+        "faq": [
+          {
+            "q": "Kas meditsiiniline pediküür on valus?",
+            "a": "Hooldus tehakse ettevaatlikult ja üldjuhul ei ole see valus. Kui mõni koht on tundlik, ütle julgelt. Töötame rahulikult ja vajadusel teeme pausi."
+          },
+          {
+            "q": "Kui tihti peaks meditsiinilist pediküüri tegema?",
+            "a": "Sõltub murest. Sageli piisab hooldusest iga 4–8 nädala järel. Sissekasvanud küüne või küüneseene puhul võib alguses vaja minna tihedamaid visiite."
+          },
+          {
+            "q": "Kas vajan arsti saatekirja?",
+            "a": "Ei, saatekirja pole vaja. Kui aga jalal on lahtine haav, põletik või tugev valu, pöördu esmalt arsti poole."
+          }
+        ]
+      },
+      "diabetic": {
+        "name": "Diabeetiline jalg",
+        "title": "Diabeetilise jala hooldus Keilas",
+        "metaTitle": "Diabeetilise jala hooldus Keilas: ettevaatlik pediküür",
+        "metaDescription": "Diabeetilise jala hooldus ja pediküür Keila Ilukeskuses: küünte ja naha ettevaatlik hooldus, konnasilmade ja kõva naha eemaldamine, nõuanded koduseks hoolduseks.",
+        "intro": "Diabeedi korral võib jalgade tundlikkus ja verevarustus väheneda ning väikesed vigastused paranevad aeglasemalt. Seepärast vajavad jalad regulaarset ja eriti ettevaatlikku hoolt.",
+        "sections": [
+          {
+            "title": "Miks diabeetiline jalg vajab erilist hoolt",
+            "text": "Kui jalgade tundlikkus on vähenenud, ei pruugi väike hõõrdumine, konnasilm või sissekasvanud küüs valutada ja see jääb kergesti märkamata. Regulaarne hooldus aitab muutusi varakult näha ning hoida naha ja küüned korras."
+          },
+          {
+            "title": "Kuidas hooldus käib",
+            "text": "Töö käib rahulikult ja õrnalt: küüned lõigatakse ja õhendatakse ettevaatlikult, kõva nahk ja konnasilmad eemaldatakse nahka vigastamata. Hoolduse käigus vaadatakse üle kogu jalg ja kui märkan midagi, millega tasuks arsti juurde minna, ütlen seda kohe."
+          },
+          {
+            "title": "Kodune hooldus",
+            "text": "Vaata jalad iga päev üle, kanna mugavaid jalanõusid ja hoia nahk kreemiga niisutatud, kuid mitte varvaste vahelt. Visiidil saad soovitused just oma jalgade jaoks."
+          }
+        ],
+        "steps": [
+          "Räägime sinu tervisest ja jalgade tundlikkusest.",
+          "Vaatame jalad ja küüned põhjalikult üle.",
+          "Hooldame küüned ja naha õrnalt, vigastusi vältides.",
+          "Saad nõuandeid koduseks hoolduseks."
+        ],
+        "faq": [
+          {
+            "q": "Kui tihti peaks diabeetik pediküüris käima?",
+            "a": "Tavaliselt soovitatakse hooldust iga 4–6 nädala järel. Täpse sageduse leiame koos, arvestades sinu jalgade seisundit."
+          },
+          {
+            "q": "Mida visiidile kaasa võtta?",
+            "a": "Eraldi midagi vaja pole. Hea on teada, milliseid ravimeid kasutad ja kas arst on jalgade kohta midagi soovitanud."
+          },
+          {
+            "q": "Millal minna kohe arsti juurde?",
+            "a": "Kui jalal on haav, mis ei parane, punetus, turse, soojus või värvimuutus, pöördu kohe arsti poole. Pediküür ei asenda arstiabi."
+          }
+        ]
+      },
+      "ingrown": {
+        "name": "Sissekasvanud küüs",
+        "title": "Sissekasvanud küüs: hooldus Keilas",
+        "metaTitle": "Sissekasvanud küüs Keilas: valu leevendamine ja hooldus",
+        "metaDescription": "Sissekasvanud varbaküüne hooldus Keila Ilukeskuses: küüne õige lõikamine, surve ja valu leevendamine ning nõuanded, et küüs ei kasvaks uuesti sisse.",
+        "intro": "Sissekasvanud küüs tekib, kui küüne serv hakkab kasvama naha sisse. Kõige sagedamini juhtub see suure varbaga. Varvas muutub valulikuks, punetab ja võib paistetada. Mida varem sellega tegeleda, seda lihtsam on aidata.",
+        "sections": [
+          {
+            "title": "Miks küüs sisse kasvab",
+            "text": "Levinumad põhjused on liiga lühikeseks või ümaraks lõigatud küüned, kitsad jalanõud, küüne kuju ja surve kõndimisel. Vahel on põhjuseks ka vigastus või paksenenud küüs."
+          },
+          {
+            "title": "Kuidas hooldus aitab",
+            "text": "Sissekasvanud küüneserv eemaldatakse õrnalt, küüs lõigatakse ja vormitakse õigesti ning küüne ümbrus puhastatakse. See vähendab survet ja valu ning aitab küünel edasi kasvada õiges suunas."
+          },
+          {
+            "title": "Kuidas kordumist vältida",
+            "text": "Lõika varbaküüned otse, mitte ümaraks, ja mitte liiga lühikeseks. Kanna jalanõusid, mis ei suru varbaid kokku. Kui küüs kipub ikka sisse kasvama, aitab regulaarne hooldus."
+          }
+        ],
+        "steps": [
+          "Vaatame varba üle ja hindame, kui sügavale küüs on kasvanud.",
+          "Eemaldame sissekasvanud küüneserva õrnalt.",
+          "Lõikame ja vormime küüne õigesti ning puhastame ümbruse.",
+          "Anname nõuandeid, et küüs ei kasvaks uuesti sisse."
+        ],
+        "faq": [
+          {
+            "q": "Kas sissekasvanud küüne hooldus on valus?",
+            "a": "Põletikuline varvas on tundlik, kuid töötame ettevaatlikult. Enamik kliente tunneb pärast hooldust kohe kergendust."
+          },
+          {
+            "q": "Kas küüs võib uuesti sisse kasvada?",
+            "a": "Võib, eriti kui põhjus, näiteks kitsad kingad või vale lõikamine, jääb samaks. Regulaarne hooldus ja õiged harjumused aitavad kordumist vältida."
+          },
+          {
+            "q": "Millal on vaja arsti?",
+            "a": "Kui varbas on mäda, tugev turse või valu levib, või kui sul on diabeet ja varvas on põletikus, pöördu kõigepealt arsti poole."
+          }
+        ]
+      },
+      "fungal": {
+        "name": "Küüneseen",
+        "title": "Küüneseene hooldus Keilas",
+        "metaTitle": "Küüneseen: seenhaigete küünte hooldus Keilas",
+        "metaDescription": "Seenhaigete küünte hooldus Keila Ilukeskuses: paksenenud ja kahjustatud küünte puhastamine ja õhendamine ning nõuanded koduseks hoolduseks.",
+        "intro": "Küüneseen muudab küüned paksuks, kollakaks või pruuniks ja hapraks. Küüs võib hakata murenema ja kingas survet tekitama. Hooldus muudab küüned õhemaks ja puhtamaks ning aitab kodusel ravil paremini mõjuda.",
+        "sections": [
+          {
+            "title": "Kuidas küüneseent ära tunda",
+            "text": "Tüüpilised märgid on küüne värvimuutus, paksenemine, murenev serv ja küüne eraldumine küünealusest. Kindla diagnoosi paneb arst. Seenevastase ravi määrab arst või soovitab apteeker."
+          },
+          {
+            "title": "Mida hooldus annab",
+            "text": "Kahjustatud küüneosad eemaldatakse ja paksenenud küüs õhendatakse. Nii ei suru küüs enam kingas ning ravim jõuab paremini küüneni. Õhuke ja puhas küüs on ka mugavam ja ilusam."
+          },
+          {
+            "title": "Ravi võtab aega",
+            "text": "Terve küüs peab välja kasvama ja varbaküünte puhul võtab see mitu kuud. Regulaarne hooldus iga paari nädala järel aitab protsessil paremini kulgeda ja hoiab ära seene leviku teistele küüntele."
+          }
+        ],
+        "steps": [
+          "Vaatame küüned üle ja räägime, kui kaua mure on kestnud.",
+          "Eemaldame kahjustatud küüneosad ja õhendame paksenenud küüned.",
+          "Puhastame küünte ümbruse.",
+          "Anname nõuandeid koduseks hoolduseks ja jalanõude puhastamiseks."
+        ],
+        "faq": [
+          {
+            "q": "Kas küüneseen läheb hooldusega üle?",
+            "a": "Hooldus üksi seent ei ravi, kuid teeb kodusele ravile tee vabaks ja hoiab küüned korras. Parim tulemus tuleb hoolduse ja arsti või apteekri soovitatud ravi koosmõjul."
+          },
+          {
+            "q": "Kui tihti peaks hoolduses käima?",
+            "a": "Alguses tavaliselt iga 4–6 nädala järel, kuni terve küüs on välja kasvanud."
+          },
+          {
+            "q": "Kas seenhaigetele küüntele võib teha geellakki?",
+            "a": "Seda ei soovitata, sest lakk takistab küüne jälgimist ja ravi. Hoolitsetud ja õhendatud küüned näevad ka ilma lakita kenad välja."
+          }
+        ]
+      },
+      "callus": {
+        "name": "Konnasilmad ja kallused",
+        "title": "Konnasilmad, kallused ja lõhenenud kannad",
+        "metaTitle": "Konnasilmade ja kõva naha eemaldamine Keilas",
+        "metaDescription": "Konnasilmade, kalluste ja kõva naha eemaldamine Keila Ilukeskuses, lõhenenud kandade hooldus, parafiinihooldus ja niisutav mask. Broneeri aeg veebis.",
+        "intro": "Kõva nahk, kallused ja konnasilmad tekivad seal, kus jalg saab kõndides kõige rohkem survet ja hõõrdumist. Need muudavad sammud ebamugavaks ja kannad võivad lõheneda. Hooldusega saab naha taas pehmeks ja kõndimise mugavaks.",
+        "sections": [
+          {
+            "title": "Kallus või konnasilm?",
+            "text": "Kallus on laiem paksenenud naha ala, tavaliselt kannal või päkal. Konnasilm on väiksem ja sügavam, kõva tuumaga, ning valutab survestamisel. Mõlemad on naha kaitsereaktsioon survele."
+          },
+          {
+            "title": "Kuidas hooldus aitab",
+            "text": "Kõva nahk ja kallused eemaldatakse kihthaaval, konnasilmalt eemaldatakse tuum. Lõhenenud kannad hooldatakse ja saad soovitusi, kuidas nahka kodus niisutada. Lõpetuseks võib valida parafiinihoolduse või niisutava maski."
+          },
+          {
+            "title": "Ennetamine",
+            "text": "Kanna sobivaid jalanõusid, kasuta kodus regulaarselt kannakreemi ja tule hooldusesse enne, kui nahk liiga paksuks muutub. Nii ei teki valusaid lõhesid ega konnasilmi."
+          }
+        ],
+        "steps": [
+          "Vaatame üle, kus nahk pakseneb ja miks.",
+          "Eemaldame kõva naha, kallused ja konnasilmad.",
+          "Hooldame lõhenenud kannad.",
+          "Soovi korral parafiinihooldus või niisutav mask."
+        ],
+        "faq": [
+          {
+            "q": "Kas konnasilma eemaldamine on valus?",
+            "a": "Ei. Eemaldamine tehakse ettevaatlikult ja enamasti tunned kohe kergendust, sest surve kaob."
+          },
+          {
+            "q": "Miks konnasilm tagasi tuleb?",
+            "a": "Kui surve samas kohas jätkub, näiteks kitsaste kingade või jala asendi tõttu, võib konnasilm uuesti tekkida. Räägime visiidil, mida saab muuta."
+          },
+          {
+            "q": "Mis on parafiinihooldus?",
+            "a": "Jalad kaetakse sooja parafiiniga, mis pehmendab ja niisutab nahka. See on mõnus lõpetus pärast kõva naha eemaldamist ja sobib eriti kuivale nahale."
+          }
+        ]
+      }
+    }
   }
 }

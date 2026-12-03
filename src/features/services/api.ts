@@ -11,7 +11,7 @@ export const serviceKeys = {
   list: (scope: "public" | "admin") => [...serviceKeys.all, scope] as const,
 };
 
-async function fetchServices(includeInactive: boolean): Promise<Service[]> {
+export async function fetchServices(includeInactive: boolean): Promise<Service[]> {
   let query = supabase.from("services").select("*");
   if (!includeInactive) query = query.eq("is_active", true);
   const { data, error } = await query;
@@ -20,11 +20,22 @@ async function fetchServices(includeInactive: boolean): Promise<Service[]> {
   return sortServices((data ?? []).map((s) => ({ ...s, price: Number(s.price) })));
 }
 
+declare global {
+  interface Window {
+    __SERVICES__?: Service[];
+  }
+}
+
+// prices baked into the prerendered page, shown until the fresh list arrives
+const prerendered = typeof window === "undefined" ? undefined : window.__SERVICES__;
+
 export function useServices() {
   return useQuery({
     queryKey: serviceKeys.list("public"),
     queryFn: () =>
       env.isBackendConfigured ? fetchServices(false) : Promise.resolve(DEFAULT_SERVICES),
+    initialData: prerendered,
+    initialDataUpdatedAt: 0,
     staleTime: 5 * 60_000,
   });
 }

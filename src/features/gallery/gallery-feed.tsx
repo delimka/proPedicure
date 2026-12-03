@@ -11,7 +11,7 @@ import { PhotoLightbox } from "./photo-lightbox";
 
 export function GalleryFeed() {
   const { t } = useTranslation();
-  const { data, isLoading, isError, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } =
+  const { data, isPending, isError, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } =
     useGalleryFeed();
   const [selected, setSelected] = useState<number | null>(null);
   const sentinel = useRef<HTMLDivElement>(null);
@@ -32,7 +32,7 @@ export function GalleryFeed() {
 
   if (!env.isBackendConfigured) return <BackendNotice />;
 
-  if (isLoading) {
+  if (isPending) {
     return (
       <div className="columns-2 gap-4 md:columns-3 lg:columns-4">
         {Array.from({ length: GALLERY_PAGE_SIZE }).map((_, i) => (

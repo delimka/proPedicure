@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
+import { useLocalePath, useLocalizedNavigate } from "@/hooks/use-locale-path";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { BrandEmblem } from "@/components/brand/brand-emblem";
@@ -16,7 +17,8 @@ type Tab = "login" | "register";
 
 export function AuthScreen() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useLocalizedNavigate();
+  const localize = useLocalePath();
   const [params] = useSearchParams();
   const { user, loading, isPasswordRecovery, clearPasswordRecovery } = useAuth();
   const [tab, setTab] = useState<Tab>(params.get("tab") === "register" ? "register" : "login");
@@ -27,7 +29,7 @@ export function AuthScreen() {
   }, [params]);
 
   if (loading) return <PageLoader />;
-  if (user && !isPasswordRecovery) return <Navigate to={next} replace />;
+  if (user && !isPasswordRecovery) return <Navigate to={localize(next)} replace />;
 
   const title = isPasswordRecovery
     ? t("auth.resetTitle")

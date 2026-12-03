@@ -1,8 +1,11 @@
 import type { Plugin } from "vite";
+import et from "./src/messages/et.json";
+import { languages } from "./src/i18n/languages";
 import { DEFAULT_SERVICES } from "./src/features/services/catalog";
+import { PUBLIC_PATHS } from "./src/features/services/service-pages";
+import { localizePath } from "./src/lib/paths";
+import { alternates, buildHead, pageUrl, serializeJsonLd } from "./src/lib/seo-head";
 
-const PAGES = ["/", "/booking", "/gallery"];
-const LANGUAGES = ["et", "en", "ru"] as const;
 const PHONE = "+37258503977";
 const FACEBOOK = "https://www.facebook.com/keila.terved.jalad/";
 
@@ -17,8 +20,6 @@ const AREA_SERVED = [
   ["AdministrativeArea", "Saue vald"],
   ["AdministrativeArea", "Harju maakond"],
 ] as const;
-
-const localized = (url: string, lang: string) => (lang === "et" ? url : `${url}?lng=${lang}`);
 
 function structuredData(site: string) {
   const prices = DEFAULT_SERVICES.map((s) => s.price);
@@ -80,7 +81,7 @@ function structuredData(site: string) {
         "@id": `${site}/#website`,
         url: `${site}/`,
         name: "Keila Terved Jalad",
-        inLanguage: [...LANGUAGES],
+        inLanguage: languages.map((l) => l.code),
         publisher: { "@id": `${site}/#business` },
       },
     ],
@@ -89,22 +90,19 @@ function structuredData(site: string) {
 
 function sitemap(site: string) {
   const today = new Date().toISOString().slice(0, 10);
-  const urls = PAGES.flatMap((page) =>
-    LANGUAGES.map((lang) => {
-      const alternates = LANGUAGES.map(
-        (alt) =>
-          `    <xhtml:link rel="alternate" hreflang="${alt}" href="${localized(site + page, alt)}"/>`,
-      ).join("\n");
-      return [
+  const urls = PUBLIC_PATHS.flatMap((path) =>
+    languages.map(({ code }) =>
+      [
         "  <url>",
-        `    <loc>${localized(site + page, lang).replace("&", "&amp;")}</loc>`,
+        `    <loc>${pageUrl(site, localizePath(path, code))}</loc>`,
         `    <lastmod>${today}</lastmod>`,
-        `    <priority>${page === "/" ? "1.0" : "0.8"}</priority>`,
-        alternates,
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${site + page}"/>`,
+        `    <priority>${path === "/" ? "1.0" : "0.8"}</priority>`,
+        ...alternates(site, path).map(
+          (a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}"/>`,
+        ),
         "  </url>",
-      ].join("\n");
-    }),
+      ].join("\n"),
+    ),
   );
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -115,24 +113,41 @@ function sitemap(site: string) {
   ].join("\n");
 }
 
+function robots(site: string) {
+  const privatePaths = ["/admin", "/login"].flatMap((path) =>
+    languages.map((l) => `Disallow: ${localizePath(path, l.code)}`),
+  );
+  const lines = ["User-agent: *", "Allow: /", ...privatePaths, ""];
+  if (site) lines.push(`Sitemap: ${site}/sitemap.xml`, "");
+  return lines.join("\n");
+}
+
 export function seo(siteUrl: string): Plugin {
   const site = siteUrl.replace(/\/$/, "");
   return {
     name: "seo",
-    transformIndexHtml(html) {
-      const json = JSON.stringify(structuredData(site)).replace(/</g, "\u003c");
-      return html
+    transformIndexHtml(html, ctx) {
+      const out = html
         .replaceAll("%SITE_URL%", site)
-        .replace("<!-- structured-data -->", `<script type="application/ld+json">${json}</script>`);
+        .replace(
+          "<!-- structured-data -->",
+          `<script type="application/ld+json">${serializeJsonLd(structuredData(site))}</script>`,
+        );
+      // in a build the prerender step fills the head of every page
+      if (!ctx.server) return out;
+      const meta = {
+        title: et.seo.home.title,
+        description: et.seo.home.description,
+        pathname: "/",
+      };
+      return out.replace("<!--app-head-->", buildHead(meta, site));
     },
     generateBundle() {
       if (!site)
         this.warn(
           "VITE_SITE_URL is not set: canonical links stay relative and no sitemap is generated.",
         );
-      const robots = ["User-agent: *", "Allow: /", "Disallow: /admin", "Disallow: /login", ""];
-      if (site) robots.push(`Sitemap: ${site}/sitemap.xml`, "");
-      this.emitFile({ type: "asset", fileName: "robots.txt", source: robots.join("\n") });
+      this.emitFile({ type: "asset", fileName: "robots.txt", source: robots(site) });
       if (site) this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap(site) });
     },
   };
