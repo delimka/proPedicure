@@ -1,4 +1,4 @@
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -16,10 +16,23 @@ const servicesScript = services
   ? `<script>window.__SERVICES__=${JSON.stringify(services).replace(/</g, "\\u003c")}</script>`
   : "";
 
+// fetch the main fonts with the html so text is not drawn first in a fallback font
+const assets = await readdir(join(dist, "assets"));
+const fontPreloads = (lang) =>
+  ["manrope", "cormorant-garamond"]
+    .map((family) => `${family}-${lang === "ru" ? "cyrillic" : "latin"}-wght-normal-`)
+    .map((prefix) => assets.find((name) => name.startsWith(prefix) && name.endsWith(".woff2")))
+    .filter(Boolean)
+    .map(
+      (file) =>
+        `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`,
+    )
+    .join("\n    ");
+
 function page(head, html, lang) {
   return template
     .replace('<html lang="et">', `<html lang="${lang}">`)
-    .replace("<!--app-head-->", () => `${head}\n    ${servicesScript}`)
+    .replace("<!--app-head-->", () => `${fontPreloads(lang)}\n    ${head}\n    ${servicesScript}`)
     .replace("<!--app-html-->", () => html);
 }
 

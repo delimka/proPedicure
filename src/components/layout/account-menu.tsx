@@ -16,7 +16,16 @@ import { useAuth } from "@/features/auth/auth-context";
 import { displayName } from "@/features/auth/roles";
 import { adminLinks } from "@/lib/site-config";
 
+// fixed width so the header does not shift while the session is checked
 export function AccountMenu() {
+  return (
+    <div className="flex w-10 justify-end xl:w-[6.75rem]">
+      <AccountMenuContent />
+    </div>
+  );
+}
+
+function AccountMenuContent() {
   const { user, isAdmin, signOut } = useAuth();
   const { t } = useTranslation();
   const navigate = useLocalizedNavigate();

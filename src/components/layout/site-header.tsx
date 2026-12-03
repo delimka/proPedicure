@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Link, NavLink } from "@/components/navigation/localized-link";
 import { useTranslation } from "react-i18next";
 import { Menu, Phone } from "lucide-react";
@@ -19,6 +19,7 @@ export function SiteHeader() {
   const { t } = useTranslation();
   const { user, isAdmin, signOut } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
   const localize = useLocalePath();
   const home = localize("/");
   const [open, setOpen] = useState(false);
@@ -62,7 +63,7 @@ export function SiteHeader() {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "instant" });
-            window.location.assign(home);
+            if (location.pathname !== home || location.hash || location.search) navigate(home);
           }}
         >
           <BrandLogo className="hidden sm:inline-flex" />
