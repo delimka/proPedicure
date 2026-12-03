@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CalendarCheck, HeartPulse, ShieldCheck, Sparkles } from "lucide-react";
-import heroPhoto from "@/assets/photos/pedicure-sage.webp";
+import heroPhoto from "@/assets/photos/hero-pedicure.webp";
 import { CallOrMessage } from "@/components/contact/call-or-message";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { Button } from "@/components/ui/button";
@@ -84,8 +84,8 @@ export function HeroSection() {
             <img
               src={heroPhoto}
               alt={t("hero.imageAlt")}
-              width={1000}
-              height={1500}
+              width={819}
+              height={1024}
               className="size-full object-cover"
               {...{ fetchpriority: "high" }}
             />

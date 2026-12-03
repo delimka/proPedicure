@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Droplets, Footprints, HeartPulse, Scissors, Sparkles } from "lucide-react";
-import hardwarePedicure from "@/assets/photos/hardware-pedicure.webp";
+import sagePedicure from "@/assets/photos/pedicure-sage.webp";
 import heelCare from "@/assets/photos/heel-care.webp";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/layout/section-heading";
 
 const items = [
-  { key: "classic", icon: Sparkles, span: "lg:col-span-3", image: hardwarePedicure },
-  { key: "medical", icon: Footprints, span: "lg:col-span-3", image: heelCare },
+  { key: "classic", icon: Sparkles, span: "lg:col-span-3", image: sagePedicure, focus: "50% 62%" },
+  { key: "medical", icon: Footprints, span: "lg:col-span-3", image: heelCare, focus: "50% 50%" },
   { key: "diabetic", icon: HeartPulse, span: "lg:col-span-2" },
   { key: "ingrown", icon: Scissors, span: "lg:col-span-2" },
   { key: "fungal", icon: Droplets, span: "sm:col-span-2 lg:col-span-2" },
@@ -36,6 +36,7 @@ export function ServicesSection() {
                   <div className="-mx-7 -mt-7 mb-7 aspect-[16/9] overflow-hidden">
                     <img
                       src={rest.image}
+                      style={{ objectPosition: rest.focus }}
                       alt={t(`services.items.${key}.title`)}
                       loading="lazy"
                       decoding="async"
