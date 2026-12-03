@@ -7,10 +7,16 @@ import { normalizeTime, toDateKey } from "./schedule";
 
 export type Booking = Tables<"bookings">;
 type BookingInsert = Database["public"]["Tables"]["bookings"]["Insert"];
+type GuestBookingArgs = Database["public"]["Functions"]["create_guest_booking"]["Args"];
+
+export type BookingSummary = Pick<Booking, "id" | "date" | "time" | "service_ids"> & {
+  guest_token?: string | null;
+};
 
 export const bookingKeys = {
   all: ["bookings"] as const,
   mine: (userId: string) => [...bookingKeys.all, "mine", userId] as const,
+  guest: (tokens: string[]) => [...bookingKeys.all, "guest", tokens] as const,
   slots: (dateKey: string) => [...bookingKeys.all, "slots", dateKey] as const,
   admin: (params: AdminBookingParams) => [...bookingKeys.all, "admin", params] as const,
 };
@@ -33,7 +39,6 @@ export function useMyBookings() {
   });
 }
 
-/** Occupied times for one day across all clients (no personal data — see booked_slots()). */
 export function useBookedSlots(dateKey: string) {
   return useQuery({
     queryKey: bookingKeys.slots(dateKey),
@@ -41,7 +46,10 @@ export function useBookedSlots(dateKey: string) {
     staleTime: 20_000,
     refetchInterval: 60_000,
     queryFn: async () => {
-      const { data, error } = await supabase.rpc("booked_slots", { p_from: dateKey, p_to: dateKey });
+      const { data, error } = await supabase.rpc("booked_slots", {
+        p_from: dateKey,
+        p_to: dateKey,
+      });
       if (error) throw error;
       return new Set((data ?? []).map((row) => normalizeTime(row.time)));
     },
@@ -55,6 +63,63 @@ export function useCreateBooking() {
       const { data, error } = await supabase.from("bookings").insert(values).select().single();
       if (error) throw error;
       return data;
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: bookingKeys.all }),
+  });
+}
+
+const GUEST_TOKENS_KEY = "guest-bookings";
+const MAX_GUEST_TOKENS = 20;
+
+export function readGuestTokens(): string[] {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(GUEST_TOKENS_KEY) ?? "[]");
+    return Array.isArray(parsed) ? parsed.filter((t): t is string => typeof t === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeGuestTokens(tokens: string[]) {
+  localStorage.setItem(GUEST_TOKENS_KEY, JSON.stringify(tokens.slice(-MAX_GUEST_TOKENS)));
+}
+
+export function useGuestBookings(enabled: boolean) {
+  const tokens = readGuestTokens();
+  return useQuery({
+    queryKey: bookingKeys.guest(tokens),
+    enabled: env.isBackendConfigured && enabled && tokens.length > 0,
+    queryFn: async (): Promise<BookingSummary[]> => {
+      const { data, error } = await supabase.rpc("guest_bookings", { p_tokens: tokens });
+      if (error) throw error;
+      const rows = data ?? [];
+      const alive = new Set(rows.map((r) => r.guest_token));
+      if (alive.size !== tokens.length) writeGuestTokens(tokens.filter((t) => alive.has(t)));
+      return rows;
+    },
+  });
+}
+
+export function useCreateGuestBooking() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (args: GuestBookingArgs) => {
+      const { data, error } = await supabase.rpc("create_guest_booking", args);
+      if (error) throw error;
+      writeGuestTokens([...readGuestTokens(), data]);
+      return data;
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: bookingKeys.all }),
+  });
+}
+
+export function useCancelGuestBooking() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (token: string) => {
+      const { error } = await supabase.rpc("cancel_guest_booking", { p_token: token });
+      if (error) throw error;
+      writeGuestTokens(readGuestTokens().filter((t) => t !== token));
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: bookingKeys.all }),
   });
@@ -78,7 +143,6 @@ export interface AdminBookingParams {
   pageSize: number;
 }
 
-/** Characters that would break PostgREST's `or=(...)` syntax. */
 function sanitizeSearch(value: string): string {
   return value.replace(/[,()%*\\]/g, " ").trim();
 }
@@ -91,7 +155,8 @@ export function useAdminBookings(params: AdminBookingParams) {
       const from = params.page * params.pageSize;
       let query = supabase.from("bookings").select("*", { count: "exact" });
       const term = sanitizeSearch(params.search);
-      if (term) query = query.or(`name.ilike.%${term}%,email.ilike.%${term}%,phone.ilike.%${term}%`);
+      if (term)
+        query = query.or(`name.ilike.%${term}%,email.ilike.%${term}%,phone.ilike.%${term}%`);
       if (params.upcomingOnly) {
         query = query.gte("date", toDateKey(new Date())).order("date").order("time");
       } else {

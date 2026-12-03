@@ -45,24 +45,45 @@ export function ServicesAdmin() {
       ) : (
         groupByCategory(services.data ?? []).map((group) => (
           <section key={group.category}>
-            <h2 className="mb-3 text-2xl font-semibold">{t(`prices.categories.${group.category}`)}</h2>
+            <h2 className="mb-3 text-2xl font-semibold">
+              {t(`prices.categories.${group.category}`)}
+            </h2>
             <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-soft">
               {group.services.map((s) => (
-                <li key={s.id} className={cn("flex items-center gap-4 px-5 py-4", !s.is_active && "opacity-60")}>
+                <li
+                  key={s.id}
+                  className={cn("flex items-center gap-4 px-5 py-4", !s.is_active && "opacity-60")}
+                >
                   <div className="min-w-0 flex-1">
                     <p className="font-medium">
                       {localizedServiceName(s, i18n.language)}{" "}
-                      {!s.is_active ? <Badge variant="outline">{t("admin.services.hidden")}</Badge> : null}
+                      {!s.is_active ? (
+                        <Badge variant="outline">{t("admin.services.hidden")}</Badge>
+                      ) : null}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {s.duration_minutes} {t("common.minutes")} · ET: {s.name_et} · EN: {s.name_en} · RU: {s.name_ru}
+                      {s.duration_minutes} {t("common.minutes")} · ET: {s.name_et} · EN: {s.name_en}{" "}
+                      · RU: {s.name_ru}
                     </p>
                   </div>
-                  <span className="font-serif text-xl font-semibold lining-nums tabular-nums">{formatPrice(s.price, i18n.language)}</span>
-                  <Button variant="ghost" size="icon" onClick={() => openEditor(s)} aria-label={t("admin.services.edit")}>
+                  <span className="font-serif text-xl font-semibold lining-nums tabular-nums">
+                    {formatPrice(s.price, i18n.language)}
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => openEditor(s)}
+                    aria-label={t("admin.services.edit")}
+                  >
                     <Pencil />
                   </Button>
-                  <Button variant="ghost" size="icon" className="hover:text-destructive" onClick={() => setToDelete(s)} aria-label={t("common.delete")}>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="hover:text-destructive"
+                    onClick={() => setToDelete(s)}
+                    aria-label={t("common.delete")}
+                  >
                     <Trash2 />
                   </Button>
                 </li>

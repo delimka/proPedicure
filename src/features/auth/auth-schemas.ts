@@ -1,8 +1,11 @@
 import { z } from "zod";
+import { toLoginEmail } from "./identifier";
 
-/** Schemas return translation keys as messages; forms translate them at render time. */
 export const loginSchema = z.object({
-  email: z.string().trim().email("auth.errors.invalidEmail"),
+  identifier: z
+    .string()
+    .trim()
+    .refine((v) => toLoginEmail(v) !== null, "auth.errors.invalidIdentifier"),
   password: z.string().min(1, "auth.errors.required"),
 });
 

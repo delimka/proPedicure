@@ -21,7 +21,11 @@ export function UserList() {
 
   const columns = useMemo<ColumnDef<Profile, unknown>[]>(
     () => [
-      { id: "name", header: t("auth.fullName"), cell: ({ row }) => <span className="font-medium">{row.original.full_name || "—"}</span> },
+      {
+        id: "name",
+        header: t("auth.fullName"),
+        cell: ({ row }) => <span className="font-medium">{row.original.full_name || "—"}</span>,
+      },
       {
         id: "email",
         header: t("auth.email"),
@@ -46,7 +50,11 @@ export function UserList() {
       {
         id: "created",
         header: t("admin.users.registered"),
-        cell: ({ row }) => <span className="whitespace-nowrap text-xs text-muted-foreground">{formatDateTime(row.original.created_at, i18n.language)}</span>,
+        cell: ({ row }) => (
+          <span className="whitespace-nowrap text-xs text-muted-foreground">
+            {formatDateTime(row.original.created_at, i18n.language)}
+          </span>
+        ),
       },
     ],
     [t, i18n.language],

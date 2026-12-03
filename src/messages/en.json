@@ -26,7 +26,7 @@
     "openMenu": "Open menu"
   },
   "hero": {
-    "eyebrow": "Medical pedicure · Keila",
+    "eyebrow": "Pedicure & medical pedicure · Keila",
     "titleLead": "Healthy feet,",
     "titleAccent": "gentle care.",
     "subtitle": "Professional foot care focused on prevention and treatment — for diabetic feet, ingrown and fungal nails, and everyday comfort.",
@@ -47,6 +47,10 @@
     "description": "Treatments tailored to your needs — whether you live with diabetes, struggle with nail problems or simply want expert care.",
     "book": "Book",
     "items": {
+      "classic": {
+        "title": "Pedicure",
+        "text": "Classic pedicure: nail trimming and shaping, cuticle and heel care. Neat, comfortable, good-looking feet."
+      },
       "medical": {
         "title": "Medical pedicure",
         "text": "Thorough, hygienic care of nails and skin that keeps feet healthy and comfortable."
@@ -81,9 +85,18 @@
     "eyebrow": "How it works",
     "title": "Three simple steps",
     "steps": {
-      "choose": { "title": "Choose", "text": "Pick the services you need and see the price straight away." },
-      "confirm": { "title": "Book", "text": "Choose a free date and time and confirm in a minute." },
-      "visit": { "title": "Visit", "text": "Come in at your time — your booking is saved in your account." }
+      "choose": {
+        "title": "Choose",
+        "text": "Pick the services you need and see the price straight away."
+      },
+      "confirm": {
+        "title": "Book",
+        "text": "Choose a free date and time and confirm in a minute."
+      },
+      "visit": {
+        "title": "Visit",
+        "text": "Come in at your time — no account or registration needed."
+      }
     }
   },
   "prices": {
@@ -112,10 +125,10 @@
   "gallery": {
     "eyebrow": "Gallery",
     "title": "Our work",
-    "description": "Real examples of medical pedicure treatments and their results.",
+    "description": "Real examples of pedicure and medical pedicure treatments and their results.",
     "empty": "No photos yet.",
     "loadError": "Photos could not be loaded.",
-    "photoAlt": "Treatment photo {{n}}",
+    "photoAlt": "Pedicure and foot care work {{n}}, Keila Terved Jalad",
     "open": "Open photo {{n}}",
     "viewer": "Photo viewer",
     "previous": "Previous photo",
@@ -131,7 +144,7 @@
     "cta": "Book online"
   },
   "footer": {
-    "about": "Specialised foot care focused on medical pedicure, hygiene and long-term foot health.",
+    "about": "Pedicure and medical pedicure in Keila: well-groomed feet, hygiene and long-term foot health.",
     "explore": "Explore",
     "contact": "Contact",
     "madeBy": "Made by"
@@ -139,7 +152,7 @@
   "auth": {
     "eyebrow": "Account",
     "welcomeBack": "Welcome back",
-    "loginSubtitle": "Sign in to book and manage your visits.",
+    "loginSubtitle": "Sign in to see your visit history and manage bookings.",
     "registerSubtitle": "It takes a minute — then you can book online.",
     "resetTitle": "New password",
     "resetSubtitle": "Enter your new password twice.",
@@ -172,8 +185,11 @@
       "passwordTooShort": "At least 8 characters.",
       "passwordsMismatch": "Passwords do not match.",
       "enterEmailForReset": "Enter your e-mail first, then press “Forgot password?”.",
-      "codeInvalid": "The code is incorrect or expired."
-    }
+      "codeInvalid": "The code is incorrect or expired.",
+      "invalidIdentifier": "Enter an e-mail or a phone number.",
+      "wrongCredentials": "Wrong login or password."
+    },
+    "emailOrPhone": "E-mail or phone"
   },
   "booking": {
     "eyebrow": "Online booking",
@@ -197,8 +213,6 @@
     },
     "comment": "Comment",
     "commentHint": "Optional: anything the specialist should know.",
-    "signInPrompt": "Sign in or create an account to confirm your booking. Your selection is kept.",
-    "signInToBook": "Sign in to book",
     "summary": "Your booking",
     "date": "Date",
     "time": "Time",
@@ -230,7 +244,11 @@
       "services": "One of the selected services is no longer available.",
       "hours": "Please choose a time within opening hours.",
       "generic": "The booking could not be saved. Please try again."
-    }
+    },
+    "emailOptional": "E-mail (optional)",
+    "emailHint": "Only if you want a reply by e-mail.",
+    "guestNote": "No account needed — we will confirm by phone if anything changes.",
+    "haveAccount": "Have an account? Sign in"
   },
   "admin": {
     "eyebrow": "Studio",
@@ -304,5 +322,19 @@
     "text": "Please reload the page. If the problem persists, contact us by phone.",
     "notFound": "Page not found",
     "home": "To the home page"
+  },
+  "seo": {
+    "home": {
+      "title": "Pedicure & medical pedicure in Keila · Keila Terved Jalad",
+      "description": "Pedicure and medical pedicure in Keila, Estonia: classic pedicure, gel polish, diabetic foot care, ingrown and fungal nail treatment. See prices and book online, no registration needed."
+    },
+    "booking": {
+      "title": "Book a pedicure appointment",
+      "description": "Choose a treatment, a free date and a time. Booking takes about a minute and you don't need an account."
+    },
+    "gallery": {
+      "title": "Gallery",
+      "description": "Photos of pedicure and foot care work at Keila Terved Jalad."
+    }
   }
 }

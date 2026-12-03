@@ -4,11 +4,9 @@ import { BrandMark } from "./brand-mark";
 
 interface BrandLogoProps {
   className?: string;
-  /** Hide the caption line in tight spaces. */
   compact?: boolean;
 }
 
-/** Horizontal lockup for the header: mark in a soft badge + wordmark. */
 export function BrandLogo({ className, compact = false }: BrandLogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-3", className)}>

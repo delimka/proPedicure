@@ -1,14 +1,19 @@
-/**
- * Pure scheduling rules. Opening hours must match the
- * `bookings_time_in_opening_hours` constraint in supabase/migrations.
- */
-export const SLOT_TIMES = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"] as const;
+export const SLOT_TIMES = [
+  "08:00",
+  "09:00",
+  "10:00",
+  "11:00",
+  "12:00",
+  "13:00",
+  "14:00",
+  "15:00",
+  "16:00",
+] as const;
 export const MAX_UPCOMING_BOOKINGS = 2;
 export const BOOKING_WINDOW_DAYS = 60;
 
 export type SlotStatus = "free" | "taken" | "mine" | "past";
 
-/** Local calendar date as `YYYY-MM-DD` (not UTC — avoids off-by-one near midnight). */
 export function toDateKey(date: Date): string {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
@@ -27,7 +32,6 @@ export function addDays(date: Date, days: number): Date {
   return next;
 }
 
-/** "08:00:00" (Postgres `time`) → "08:00". */
 export function normalizeTime(time: string): string {
   return time.slice(0, 5);
 }
@@ -43,11 +47,13 @@ export function isUpcoming(booking: { date: string; time: string }, now = new Da
   return slotDateTime(booking.date, booking.time) > now;
 }
 
-export function countUpcoming(bookings: { date: string; time: string }[], now = new Date()): number {
+export function countUpcoming(
+  bookings: { date: string; time: string }[],
+  now = new Date(),
+): number {
   return bookings.filter((b) => isUpcoming(b, now)).length;
 }
 
-/** Days a client may pick: today … today + window, skipping days with no future slot left. */
 export function isSelectableDay(day: Date, now = new Date()): boolean {
   const today = fromDateKey(toDateKey(now));
   const last = addDays(today, BOOKING_WINDOW_DAYS);
@@ -79,10 +85,9 @@ export function slotStatuses(
   });
 }
 
-/** 6×7 grid for a month view starting on Monday. */
 export function calendarDays(year: number, month: number): Date[] {
   const first = new Date(year, month, 1);
-  const offset = (first.getDay() + 6) % 7; // Monday = 0
+  const offset = (first.getDay() + 6) % 7;
   const start = addDays(first, -offset);
   return Array.from({ length: 42 }, (_, i) => addDays(start, i));
 }

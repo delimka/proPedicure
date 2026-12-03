@@ -4,14 +4,20 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { localeTag } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { addDays, BOOKING_WINDOW_DAYS, calendarDays, fromDateKey, isSelectableDay, toDateKey } from "./schedule";
+import {
+  addDays,
+  BOOKING_WINDOW_DAYS,
+  calendarDays,
+  fromDateKey,
+  isSelectableDay,
+  toDateKey,
+} from "./schedule";
 
 interface DatePickerProps {
   value: string;
   onChange: (dateKey: string) => void;
 }
 
-/** Month calendar (Monday first) limited to the booking window. */
 export function DatePicker({ value, onChange }: DatePickerProps) {
   const { t, i18n } = useTranslation();
   const locale = localeTag(i18n.language);
@@ -23,10 +29,15 @@ export function DatePicker({ value, onChange }: DatePickerProps) {
 
   const days = useMemo(() => calendarDays(view.year, view.month), [view]);
   const weekdays = useMemo(
-    () => Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(locale, { weekday: "short" }).format(new Date(2024, 0, 1 + i))),
+    () =>
+      Array.from({ length: 7 }, (_, i) =>
+        new Intl.DateTimeFormat(locale, { weekday: "short" }).format(new Date(2024, 0, 1 + i)),
+      ),
     [locale],
   );
-  const monthLabel = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(new Date(view.year, view.month, 1));
+  const monthLabel = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(
+    new Date(view.year, view.month, 1),
+  );
 
   const canPrev = new Date(view.year, view.month, 1) > fromDateKey(todayKey);
   const canNext = new Date(view.year, view.month + 1, 1) <= lastDay;
@@ -41,10 +52,22 @@ export function DatePicker({ value, onChange }: DatePickerProps) {
       <div className="mb-4 flex items-center justify-between">
         <p className="font-serif text-2xl font-semibold first-letter:uppercase">{monthLabel}</p>
         <div className="flex gap-1">
-          <Button variant="ghost" size="icon" onClick={() => shift(-1)} disabled={!canPrev} aria-label={t("booking.prevMonth")}>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => shift(-1)}
+            disabled={!canPrev}
+            aria-label={t("booking.prevMonth")}
+          >
             <ChevronLeft />
           </Button>
-          <Button variant="ghost" size="icon" onClick={() => shift(1)} disabled={!canNext} aria-label={t("booking.nextMonth")}>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => shift(1)}
+            disabled={!canNext}
+            aria-label={t("booking.nextMonth")}
+          >
             <ChevronRight />
           </Button>
         </div>
@@ -81,7 +104,9 @@ export function DatePicker({ value, onChange }: DatePickerProps) {
               )}
             >
               {day.getDate()}
-              {isToday && !isSelected ? <span className="absolute bottom-1.5 size-1 rounded-full bg-primary" /> : null}
+              {isToday && !isSelected ? (
+                <span className="absolute bottom-1.5 size-1 rounded-full bg-primary" />
+              ) : null}
             </button>
           );
         })}

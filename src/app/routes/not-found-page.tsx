@@ -2,11 +2,11 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { Button } from "@/components/ui/button";
-import { useDocumentTitle } from "@/hooks/use-document-title";
+import { useSeo } from "@/hooks/use-seo";
 
 export default function NotFoundPage() {
   const { t } = useTranslation();
-  useDocumentTitle("404");
+  useSeo({ title: "404", noindex: true });
   return (
     <div className="container grid min-h-[60vh] place-items-center py-20 text-center">
       <div className="space-y-5">

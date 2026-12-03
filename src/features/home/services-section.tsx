@@ -1,14 +1,15 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, Droplets, Footprints, HeartPulse, Scissors } from "lucide-react";
+import { ArrowUpRight, Droplets, Footprints, HeartPulse, Scissors, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/layout/section-heading";
 
 const items = [
-  { key: "medical", icon: Footprints },
-  { key: "diabetic", icon: HeartPulse },
-  { key: "ingrown", icon: Scissors },
-  { key: "fungal", icon: Droplets },
+  { key: "classic", icon: Sparkles, span: "lg:col-span-3" },
+  { key: "medical", icon: Footprints, span: "lg:col-span-3" },
+  { key: "diabetic", icon: HeartPulse, span: "lg:col-span-2" },
+  { key: "ingrown", icon: Scissors, span: "lg:col-span-2" },
+  { key: "fungal", icon: Droplets, span: "sm:col-span-2 lg:col-span-2" },
 ] as const;
 
 export function ServicesSection() {
@@ -17,10 +18,14 @@ export function ServicesSection() {
   return (
     <section id="services" className="section">
       <div className="container">
-        <SectionHeading eyebrow={t("services.eyebrow")} title={t("services.title")} description={t("services.description")} />
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map(({ key, icon: Icon }, index) => (
-            <Reveal as="li" key={key} delay={index * 0.07}>
+        <SectionHeading
+          eyebrow={t("services.eyebrow")}
+          title={t("services.title")}
+          description={t("services.description")}
+        />
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          {items.map(({ key, icon: Icon, span }, index) => (
+            <Reveal as="li" key={key} delay={index * 0.07} className={span}>
               <Link
                 to="/booking"
                 className="group flex h-full flex-col rounded-[1.75rem] border bg-card p-7 shadow-soft transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift"
@@ -29,7 +34,9 @@ export function ServicesSection() {
                   <Icon className="size-6" />
                 </span>
                 <h3 className="text-2xl font-semibold">{t(`services.items.${key}.title`)}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{t(`services.items.${key}.text`)}</p>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {t(`services.items.${key}.text`)}
+                </p>
                 <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-primary">
                   {t("services.book")}
                   <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

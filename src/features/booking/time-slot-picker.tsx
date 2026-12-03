@@ -27,7 +27,11 @@ export function TimeSlotPicker({ slots, value, onChange, loading }: TimeSlotPick
 
   return (
     <div className="space-y-3">
-      <div role="radiogroup" aria-label={t("booking.steps.time")} className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-3 xl:grid-cols-5">
+      <div
+        role="radiogroup"
+        aria-label={t("booking.steps.time")}
+        className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-3 xl:grid-cols-5"
+      >
         {slots.map(({ time, status }) => {
           const selected = value === time && status === "free";
           return (
@@ -42,9 +46,12 @@ export function TimeSlotPicker({ slots, value, onChange, loading }: TimeSlotPick
               className={cn(
                 "h-12 rounded-xl border text-sm font-semibold lining-nums tabular-nums transition-colors",
                 status === "free" && "bg-card hover:border-primary hover:bg-secondary",
-                selected && "border-primary bg-primary text-primary-foreground shadow-soft hover:bg-primary",
-                status === "taken" && "cursor-not-allowed bg-muted text-muted-foreground line-through decoration-1",
-                status === "past" && "cursor-not-allowed border-dashed bg-transparent text-muted-foreground/50",
+                selected &&
+                  "border-primary bg-primary text-primary-foreground shadow-soft hover:bg-primary",
+                status === "taken" &&
+                  "cursor-not-allowed bg-muted text-muted-foreground line-through decoration-1",
+                status === "past" &&
+                  "cursor-not-allowed border-dashed bg-transparent text-muted-foreground/50",
                 status === "mine" && "cursor-default border-primary/40 bg-secondary text-primary",
               )}
             >

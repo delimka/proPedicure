@@ -5,9 +5,7 @@ export interface AuthState {
   user: User | null;
   session: Session | null;
   isAdmin: boolean;
-  /** True until the stored session has been restored. */
   loading: boolean;
-  /** Set when the user arrived through a password-recovery e-mail link. */
   isPasswordRecovery: boolean;
   clearPasswordRecovery: () => void;
   signOut: () => Promise<void>;

@@ -10,7 +10,6 @@ interface FormFieldProps {
   children: ReactNode;
 }
 
-/** Label + control + translated validation message, wired for screen readers. */
 export function FormField({ id, label, error, hint, children }: FormFieldProps) {
   const { t } = useTranslation();
   return (

@@ -12,7 +12,6 @@ export function formatPrice(value: number, language: string): string {
   }).format(value);
 }
 
-/** `dateKey` is a local calendar date in `YYYY-MM-DD` form. */
 export function formatDateKey(
   dateKey: string,
   language: string,

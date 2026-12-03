@@ -8,7 +8,6 @@ interface RevealProps {
   as?: "div" | "li" | "section";
 }
 
-/** Gentle fade-up when the element scrolls into view (once). */
 export function Reveal({ children, className, delay = 0, as = "div" }: RevealProps) {
   const reduce = useReducedMotion();
   const Component = motion[as];

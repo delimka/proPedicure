@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { useDocumentTitle } from "@/hooks/use-document-title";
+import { useSeo } from "@/hooks/use-seo";
 import { AuthScreen } from "@/features/auth/auth-screen";
 
 export default function LoginPage() {
   const { t } = useTranslation();
-  useDocumentTitle(t("nav.signIn"));
+  useSeo({ title: t("nav.signIn"), noindex: true });
   return <AuthScreen />;
 }

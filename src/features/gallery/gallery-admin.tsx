@@ -52,9 +52,15 @@ export function GalleryAdmin() {
         )}
       >
         <span className="grid size-14 place-items-center rounded-full bg-secondary text-primary">
-          {upload.isPending ? <Loader2 className="size-6 animate-spin" /> : <UploadCloud className="size-6" />}
+          {upload.isPending ? (
+            <Loader2 className="size-6 animate-spin" />
+          ) : (
+            <UploadCloud className="size-6" />
+          )}
         </span>
-        <span className="font-semibold">{upload.isPending ? t("admin.gallery.uploading") : t("admin.gallery.drop")}</span>
+        <span className="font-semibold">
+          {upload.isPending ? t("admin.gallery.uploading") : t("admin.gallery.drop")}
+        </span>
         <span className="text-sm text-muted-foreground">{t("admin.gallery.limits")}</span>
         <input
           ref={input}
@@ -81,11 +87,25 @@ export function GalleryAdmin() {
       ) : (
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {photos.map((photo) => (
-            <li key={photo.id} className="group relative overflow-hidden rounded-2xl border bg-muted">
-              <img src={photo.image_url} alt="" loading="lazy" className="aspect-square w-full object-cover" />
+            <li
+              key={photo.id}
+              className="group relative overflow-hidden rounded-2xl border bg-muted"
+            >
+              <img
+                src={photo.image_url}
+                alt=""
+                loading="lazy"
+                className="aspect-square w-full object-cover"
+              />
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/70 to-transparent p-3 text-xs text-white">
                 <span>{formatDateTime(photo.created_at, i18n.language)}</span>
-                <Button size="icon" variant="destructive" className="size-8" onClick={() => setToDelete(photo)} aria-label={t("common.delete")}>
+                <Button
+                  size="icon"
+                  variant="destructive"
+                  className="size-8"
+                  onClick={() => setToDelete(photo)}
+                  aria-label={t("common.delete")}
+                >
                   <Trash2 />
                 </Button>
               </div>
@@ -96,7 +116,11 @@ export function GalleryAdmin() {
 
       {feed.hasNextPage ? (
         <div className="text-center">
-          <Button variant="outline" onClick={() => void feed.fetchNextPage()} disabled={feed.isFetchingNextPage}>
+          <Button
+            variant="outline"
+            onClick={() => void feed.fetchNextPage()}
+            disabled={feed.isFetchingNextPage}
+          >
             {feed.isFetchingNextPage ? <Loader2 className="animate-spin" /> : null}
             {t("common.loadMore")}
           </Button>

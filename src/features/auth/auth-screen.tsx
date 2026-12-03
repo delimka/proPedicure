@@ -29,15 +29,28 @@ export function AuthScreen() {
   if (loading) return <PageLoader />;
   if (user && !isPasswordRecovery) return <Navigate to={next} replace />;
 
-  const title = isPasswordRecovery ? t("auth.resetTitle") : tab === "login" ? t("auth.welcomeBack") : t("auth.createAccount");
-  const subtitle = isPasswordRecovery ? t("auth.resetSubtitle") : tab === "login" ? t("auth.loginSubtitle") : t("auth.registerSubtitle");
+  const title = isPasswordRecovery
+    ? t("auth.resetTitle")
+    : tab === "login"
+      ? t("auth.welcomeBack")
+      : t("auth.createAccount");
+  const subtitle = isPasswordRecovery
+    ? t("auth.resetSubtitle")
+    : tab === "login"
+      ? t("auth.loginSubtitle")
+      : t("auth.registerSubtitle");
 
   return (
     <div className="container grid gap-10 py-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:py-20">
       <aside className="surface-wash relative hidden overflow-hidden rounded-[2rem] border bg-card p-12 lg:block">
         <BrandEmblem className="mx-auto w-full max-w-sm opacity-95 dark:hidden" />
-        <BrandEmblem tone="light" className="mx-auto hidden w-full max-w-sm opacity-90 dark:block" />
-        <p className="mt-10 text-center font-serif text-2xl italic text-muted-foreground">{t("auth.asideQuote")}</p>
+        <BrandEmblem
+          tone="light"
+          className="mx-auto hidden w-full max-w-sm opacity-90 dark:block"
+        />
+        <p className="mt-10 text-center font-serif text-2xl italic text-muted-foreground">
+          {t("auth.asideQuote")}
+        </p>
       </aside>
 
       <div className="mx-auto w-full max-w-lg">
@@ -59,7 +72,11 @@ export function AuthScreen() {
             />
           ) : (
             <>
-              <div role="tablist" aria-label={t("auth.eyebrow")} className="mb-6 grid grid-cols-2 rounded-full bg-muted p-1">
+              <div
+                role="tablist"
+                aria-label={t("auth.eyebrow")}
+                className="mb-6 grid grid-cols-2 rounded-full bg-muted p-1"
+              >
                 {(["login", "register"] as const).map((value) => (
                   <button
                     key={value}
@@ -69,13 +86,20 @@ export function AuthScreen() {
                     onClick={() => setTab(value)}
                     className={cn(
                       "relative rounded-full py-2 text-sm font-semibold transition-colors",
-                      tab === value ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+                      tab === value
+                        ? "text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground",
                     )}
                   >
                     {tab === value ? (
-                      <motion.span layoutId="auth-tab" className="absolute inset-0 rounded-full bg-primary shadow-soft" />
+                      <motion.span
+                        layoutId="auth-tab"
+                        className="absolute inset-0 rounded-full bg-primary shadow-soft"
+                      />
                     ) : null}
-                    <span className="relative">{value === "login" ? t("auth.signIn") : t("auth.register")}</span>
+                    <span className="relative">
+                      {value === "login" ? t("auth.signIn") : t("auth.register")}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -92,7 +116,6 @@ export function AuthScreen() {
   );
 }
 
-/** Only allow same-site relative redirects. */
 function safeNext(value: string | null): string {
   return value && value.startsWith("/") && !value.startsWith("//") ? value : "/booking";
 }

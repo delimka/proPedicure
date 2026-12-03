@@ -16,15 +16,15 @@ async function fetchServices(includeInactive: boolean): Promise<Service[]> {
   if (!includeInactive) query = query.eq("is_active", true);
   const { data, error } = await query;
   if (error) throw error;
-  // numeric columns arrive as strings from PostgREST in some setups
+  // numeric comes back as a string
   return sortServices((data ?? []).map((s) => ({ ...s, price: Number(s.price) })));
 }
 
-/** Public price list / booking options. Falls back to the starter list in demo mode. */
 export function useServices() {
   return useQuery({
     queryKey: serviceKeys.list("public"),
-    queryFn: () => (env.isBackendConfigured ? fetchServices(false) : Promise.resolve(DEFAULT_SERVICES)),
+    queryFn: () =>
+      env.isBackendConfigured ? fetchServices(false) : Promise.resolve(DEFAULT_SERVICES),
     staleTime: 5 * 60_000,
   });
 }

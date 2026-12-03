@@ -5,14 +5,23 @@ import { Reveal } from "@/components/motion/reveal";
 
 export function AboutSection() {
   const { t } = useTranslation();
-  const points = [t("about.points.individual"), t("about.points.medical"), t("about.points.comfort")];
+  const points = [
+    t("about.points.individual"),
+    t("about.points.medical"),
+    t("about.points.comfort"),
+  ];
 
   return (
     <section id="about" className="section">
       <div className="container grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <Reveal className="relative order-2 lg:order-1">
           <div className="relative overflow-hidden rounded-[2rem] shadow-lift">
-            <img src={result} alt={t("about.imageAlt")} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            <img
+              src={result}
+              alt={t("about.imageAlt")}
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover"
+            />
           </div>
           <div className="absolute -bottom-6 right-6 rounded-2xl bg-accent px-6 py-4 text-accent-foreground shadow-soft">
             <p className="font-serif text-xl italic">{t("about.quote")}</p>

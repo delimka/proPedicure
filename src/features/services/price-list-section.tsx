@@ -17,7 +17,11 @@ export function PriceListSection() {
   return (
     <section id="prices" className="section bg-muted/50">
       <div className="container">
-        <SectionHeading eyebrow={t("prices.eyebrow")} title={t("prices.title")} description={t("prices.description")} />
+        <SectionHeading
+          eyebrow={t("prices.eyebrow")}
+          title={t("prices.title")}
+          description={t("prices.description")}
+        />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {isLoading
@@ -39,15 +43,28 @@ export function PriceListSection() {
                       : "rounded-[1.75rem] border bg-card p-7 shadow-soft"
                   }
                 >
-                  <h3 className="mb-1 text-3xl font-semibold">{t(`prices.categories.${group.category}`)}</h3>
-                  <p className="mb-6 text-sm opacity-75">{t(`prices.categoryHints.${group.category}`)}</p>
-                  <ul className={group.category === "medical" ? "divide-y divide-primary-foreground/15" : "divide-y divide-border"}>
+                  <h3 className="mb-1 text-3xl font-semibold">
+                    {t(`prices.categories.${group.category}`)}
+                  </h3>
+                  <p className="mb-6 text-sm opacity-75">
+                    {t(`prices.categoryHints.${group.category}`)}
+                  </p>
+                  <ul
+                    className={
+                      group.category === "medical"
+                        ? "divide-y divide-primary-foreground/15"
+                        : "divide-y divide-border"
+                    }
+                  >
                     {group.services.map((service) => (
                       <li key={service.id} className="flex items-baseline gap-3 py-3.5">
                         <div className="min-w-0 flex-1">
-                          <p className="font-medium leading-snug">{localizedServiceName(service, i18n.language)}</p>
+                          <p className="font-medium leading-snug">
+                            {localizedServiceName(service, i18n.language)}
+                          </p>
                           <p className="mt-0.5 inline-flex items-center gap-1 text-xs opacity-65">
-                            <Clock className="size-3" /> {service.duration_minutes} {t("common.minutes")}
+                            <Clock className="size-3" /> {service.duration_minutes}{" "}
+                            {t("common.minutes")}
                           </p>
                         </div>
                         <span className="font-serif text-2xl font-semibold lining-nums tabular-nums">
@@ -60,7 +77,9 @@ export function PriceListSection() {
               ))}
         </div>
 
-        {isError ? <p className="mt-6 text-center text-sm text-destructive">{t("prices.loadError")}</p> : null}
+        {isError ? (
+          <p className="mt-6 text-center text-sm text-destructive">{t("prices.loadError")}</p>
+        ) : null}
 
         <div className="mt-12 text-center">
           <Button asChild size="lg">

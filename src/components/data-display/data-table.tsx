@@ -1,10 +1,23 @@
-import { flexRender, getCoreRowModel, useReactTable, type ColumnDef, type RowSelectionState } from "@tanstack/react-table";
+import {
+  flexRender,
+  getCoreRowModel,
+  useReactTable,
+  type ColumnDef,
+  type RowSelectionState,
+} from "@tanstack/react-table";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 interface DataTableProps<T> {
   columns: ColumnDef<T, unknown>[];
@@ -20,7 +33,6 @@ interface DataTableProps<T> {
   onPageChange: (page: number) => void;
 }
 
-/** Server-paginated table: the API returns one page plus a total count. */
 export function DataTable<T>({
   columns,
   data,
@@ -61,8 +73,13 @@ export function DataTable<T>({
             {table.getHeaderGroups().map((group) => (
               <TableRow key={group.id}>
                 {group.headers.map((header) => (
-                  <TableHead key={header.id} className="whitespace-nowrap text-xs font-semibold uppercase tracking-wider">
-                    {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
+                  <TableHead
+                    key={header.id}
+                    className="whitespace-nowrap text-xs font-semibold uppercase tracking-wider"
+                  >
+                    {header.isPlaceholder
+                      ? null
+                      : flexRender(header.column.columnDef.header, header.getContext())}
                   </TableHead>
                 ))}
               </TableRow>
@@ -91,7 +108,10 @@ export function DataTable<T>({
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={columns.length} className="py-12 text-center text-muted-foreground">
+                <TableCell
+                  colSpan={columns.length}
+                  className="py-12 text-center text-muted-foreground"
+                >
                   {empty}
                 </TableCell>
               </TableRow>
@@ -103,13 +123,27 @@ export function DataTable<T>({
       <div className="flex items-center justify-between gap-4 text-sm text-muted-foreground">
         <p>{t("admin.table.range", { from, to, total })}</p>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="icon" className="size-9" disabled={page === 0} onClick={() => onPageChange(page - 1)} aria-label={t("admin.table.prev")}>
+          <Button
+            variant="outline"
+            size="icon"
+            className="size-9"
+            disabled={page === 0}
+            onClick={() => onPageChange(page - 1)}
+            aria-label={t("admin.table.prev")}
+          >
             <ChevronLeft />
           </Button>
           <span className="lining-nums tabular-nums">
             {page + 1} / {pageCount}
           </span>
-          <Button variant="outline" size="icon" className="size-9" disabled={page + 1 >= pageCount} onClick={() => onPageChange(page + 1)} aria-label={t("admin.table.next")}>
+          <Button
+            variant="outline"
+            size="icon"
+            className="size-9"
+            disabled={page + 1 >= pageCount}
+            onClick={() => onPageChange(page + 1)}
+            aria-label={t("admin.table.next")}
+          >
             <ChevronRight />
           </Button>
         </div>

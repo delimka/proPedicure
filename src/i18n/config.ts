@@ -16,14 +16,23 @@ void i18n
     fallbackLng: defaultLanguage,
     interpolation: { escapeValue: false },
     detection: {
-      order: ["localStorage", "navigator"],
+      order: ["querystring", "localStorage"],
+      lookupQuerystring: "lng",
       lookupLocalStorage: "i18nextLng",
       caches: ["localStorage"],
     },
   });
 
-const syncHtmlLang = (lng: string) => document.documentElement.setAttribute("lang", lng.slice(0, 2));
+const syncHtmlLang = (lng: string) =>
+  document.documentElement.setAttribute("lang", lng.slice(0, 2));
 syncHtmlLang(i18n.resolvedLanguage ?? defaultLanguage);
-i18n.on("languageChanged", syncHtmlLang);
+i18n.on("languageChanged", (lng) => {
+  syncHtmlLang(lng);
+  const url = new URL(window.location.href);
+  if (url.searchParams.has("lng") && url.searchParams.get("lng") !== lng.slice(0, 2)) {
+    url.searchParams.delete("lng");
+    window.history.replaceState(window.history.state, "", url);
+  }
+});
 
 export default i18n;

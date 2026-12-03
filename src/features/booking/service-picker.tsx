@@ -25,7 +25,8 @@ export function ServicePicker({ services, loading, value, onChange }: ServicePic
     );
   }
 
-  const toggle = (id: number) => onChange(value.includes(id) ? value.filter((v) => v !== id) : [...value, id]);
+  const toggle = (id: number) =>
+    onChange(value.includes(id) ? value.filter((v) => v !== id) : [...value, id]);
 
   return (
     <div className="space-y-6">
@@ -45,23 +46,34 @@ export function ServicePicker({ services, loading, value, onChange }: ServicePic
                     checked ? "border-primary bg-secondary/70" : "hover:border-primary/40",
                   )}
                 >
-                  <input type="checkbox" className="sr-only" checked={checked} onChange={() => toggle(service.id)} />
+                  <input
+                    type="checkbox"
+                    className="sr-only"
+                    checked={checked}
+                    onChange={() => toggle(service.id)}
+                  />
                   <span
                     aria-hidden
                     className={cn(
                       "grid size-5 shrink-0 place-items-center rounded-md border transition-colors",
-                      checked ? "border-primary bg-primary text-primary-foreground" : "border-input bg-background",
+                      checked
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-input bg-background",
                     )}
                   >
                     {checked ? <Check className="size-3.5" strokeWidth={3} /> : null}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-medium leading-snug">{localizedServiceName(service, i18n.language)}</span>
+                    <span className="block text-sm font-medium leading-snug">
+                      {localizedServiceName(service, i18n.language)}
+                    </span>
                     <span className="text-xs text-muted-foreground">
                       {service.duration_minutes} {t("common.minutes")}
                     </span>
                   </span>
-                  <span className="font-serif text-lg font-semibold lining-nums tabular-nums">{formatPrice(service.price, i18n.language)}</span>
+                  <span className="font-serif text-lg font-semibold lining-nums tabular-nums">
+                    {formatPrice(service.price, i18n.language)}
+                  </span>
                 </label>
               );
             })}

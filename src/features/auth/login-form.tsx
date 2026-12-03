@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/lib/supabase";
 import { loginSchema, type LoginValues } from "./auth-schemas";
 import { FormField } from "./form-field";
+import { isPhoneIdentifier, toLoginEmail } from "./identifier";
 
 export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
   const { t } = useTranslation();
@@ -22,9 +23,11 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
   } = useForm<LoginValues>({ resolver: zodResolver(loginSchema) });
 
   const onSubmit = handleSubmit(async (values) => {
-    const { error } = await supabase.auth.signInWithPassword(values);
+    const email = toLoginEmail(values.identifier)!;
+    const { error } = await supabase.auth.signInWithPassword({ email, password: values.password });
     if (error) {
-      setError("root", { message: error.message });
+      const invalid = error.message.toLowerCase().includes("invalid login credentials");
+      setError("root", { message: invalid ? t("auth.errors.wrongCredentials") : error.message });
       return;
     }
     toast.success(t("auth.signedIn"));
@@ -32,9 +35,10 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
   });
 
   async function sendReset() {
-    const email = getValues("email")?.trim();
-    if (!email || !loginSchema.shape.email.safeParse(email).success) {
-      setError("email", { message: "auth.errors.enterEmailForReset" });
+    const identifier = getValues("identifier")?.trim() ?? "";
+    const email = isPhoneIdentifier(identifier) ? null : toLoginEmail(identifier);
+    if (!email) {
+      setError("identifier", { message: "auth.errors.enterEmailForReset" });
       return;
     }
     setResetting(true);
@@ -48,11 +52,25 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4" noValidate>
-      <FormField id="login-email" label={t("auth.email")} error={errors.email?.message}>
-        <Input id="login-email" type="email" autoComplete="email" {...register("email")} />
+      <FormField
+        id="login-identifier"
+        label={t("auth.emailOrPhone")}
+        error={errors.identifier?.message}
+      >
+        <Input
+          id="login-identifier"
+          autoComplete="username"
+          inputMode="email"
+          {...register("identifier")}
+        />
       </FormField>
       <FormField id="login-password" label={t("auth.password")} error={errors.password?.message}>
-        <Input id="login-password" type="password" autoComplete="current-password" {...register("password")} />
+        <Input
+          id="login-password"
+          type="password"
+          autoComplete="current-password"
+          {...register("password")}
+        />
       </FormField>
 
       {errors.root ? (
@@ -65,7 +83,13 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
         {isSubmitting ? <Loader2 className="animate-spin" /> : null}
         {t("auth.signIn")}
       </Button>
-      <Button type="button" variant="link" className="justify-self-center" onClick={sendReset} disabled={resetting}>
+      <Button
+        type="button"
+        variant="link"
+        className="justify-self-center"
+        onClick={sendReset}
+        disabled={resetting}
+      >
         {t("auth.forgotPassword")}
       </Button>
     </form>

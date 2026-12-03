@@ -1,11 +1,11 @@
--- Starter price list (the same list the site shows before a backend is configured).
--- Durations are sensible defaults; adjust prices/durations in Admin → Services.
+-- starting price list, edit later in admin → services
 insert into public.services (category, name_et, name_en, name_ru, duration_minutes, price, sort_order)
 select * from (values
   ('medical'::public.service_category, 'Meditsiiniline pediküür', 'Medical pedicure', 'Медицинский педикюр', 60, 40.00, 10),
   ('medical', 'Diabeetilise jala hooldus', 'Diabetic foot care', 'Уход за диабетической стопой', 60, 50.00, 20),
   ('medical', 'Sissekasvanud küüne ravi', 'Ingrown nail treatment', 'Лечение вросшего ногтя', 45, 45.00, 30),
   ('medical', 'Küüneseene hooldus', 'Fungal nail treatment', 'Лечение грибка ногтей', 45, 40.00, 40),
+  ('aesthetic', 'Pediküür', 'Classic pedicure', 'Классический педикюр', 60, 35.00, 5),
   ('aesthetic', 'Geellakk', 'Gel polish', 'Покрытие гель-лаком', 45, 25.00, 10),
   ('aesthetic', 'Küünte lõikamine ja vormimine', 'Nail trimming & shaping', 'Обрезка и придание формы', 30, 20.00, 20),
   ('aesthetic', 'Laki eemaldamine', 'Polish removal', 'Снятие покрытия', 15, 10.00, 30),

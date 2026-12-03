@@ -62,7 +62,9 @@ export function AccountMenu() {
         {isAdmin ? (
           <>
             <DropdownMenuSeparator />
-            <DropdownMenuLabel className="text-xs uppercase tracking-wider text-muted-foreground">{t("admin.title")}</DropdownMenuLabel>
+            <DropdownMenuLabel className="text-xs uppercase tracking-wider text-muted-foreground">
+              {t("admin.title")}
+            </DropdownMenuLabel>
             {adminLinks.map((l) => (
               <DropdownMenuItem key={l.to} asChild>
                 <Link to={l.to}>

@@ -9,9 +9,25 @@ import { siteConfig } from "@/lib/site-config";
 export function ContactSection() {
   const { t } = useTranslation();
   const channels = [
-    { icon: Phone, label: t("contact.call"), value: siteConfig.phone.display, href: siteConfig.phone.href },
-    { icon: MessageCircle, label: "WhatsApp", value: t("contact.whatsappValue"), href: siteConfig.whatsapp, external: true },
-    { icon: Mail, label: t("contact.email"), value: siteConfig.email, href: `mailto:${siteConfig.email}` },
+    {
+      icon: Phone,
+      label: t("contact.call"),
+      value: siteConfig.phone.display,
+      href: siteConfig.phone.href,
+    },
+    {
+      icon: MessageCircle,
+      label: "WhatsApp",
+      value: t("contact.whatsappValue"),
+      href: siteConfig.whatsapp,
+      external: true,
+    },
+    {
+      icon: Mail,
+      label: t("contact.email"),
+      value: siteConfig.email,
+      href: `mailto:${siteConfig.email}`,
+    },
   ];
 
   return (
@@ -21,8 +37,12 @@ export function ContactSection() {
           <BrandMark className="pointer-events-none absolute -bottom-24 -left-20 size-[22rem] opacity-[0.06]" />
           <div className="relative grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
             <div className="space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] opacity-75">{t("contact.eyebrow")}</p>
-              <h2 className="text-4xl font-semibold leading-[1.05] sm:text-5xl">{t("contact.title")}</h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] opacity-75">
+                {t("contact.eyebrow")}
+              </p>
+              <h2 className="text-4xl font-semibold leading-[1.05] sm:text-5xl">
+                {t("contact.title")}
+              </h2>
               <p className="max-w-md text-lg opacity-80">{t("contact.description")}</p>
               <Button asChild size="lg" variant="secondary" className="mt-2">
                 <Link to="/booking">
@@ -42,7 +62,9 @@ export function ContactSection() {
                       <Icon className="size-5" />
                     </span>
                     <span className="leading-tight">
-                      <span className="block text-xs uppercase tracking-wider opacity-70">{label}</span>
+                      <span className="block text-xs uppercase tracking-wider opacity-70">
+                        {label}
+                      </span>
                       <span className="block text-lg font-semibold">{value}</span>
                     </span>
                   </a>

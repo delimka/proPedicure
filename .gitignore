@@ -37,3 +37,7 @@ dist-ssr/
 
 # Local leftovers
 proPedicure-clean.git/
+
+# Local notes
+docs/
+CLAUDE.md

@@ -2,14 +2,14 @@ import { Suspense } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { PageLoader } from "@/components/feedback/page-loader";
-import { useDocumentTitle } from "@/hooks/use-document-title";
+import { useSeo } from "@/hooks/use-seo";
 import { RequireAdmin } from "@/features/auth/require-admin";
 import { adminLinks } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 export default function AdminLayout() {
   const { t } = useTranslation();
-  useDocumentTitle(t("admin.title"));
+  useSeo({ title: t("admin.title"), noindex: true });
   return (
     <RequireAdmin>
       <div className="border-b bg-card">
@@ -18,7 +18,10 @@ export default function AdminLayout() {
             <p className="eyebrow">{t("admin.eyebrow")}</p>
             <h1 className="mt-2 text-4xl font-semibold">{t("admin.title")}</h1>
           </div>
-          <nav aria-label={t("admin.title")} className="-mx-1 flex gap-1 overflow-x-auto rounded-full bg-muted p-1">
+          <nav
+            aria-label={t("admin.title")}
+            className="-mx-1 flex gap-1 overflow-x-auto rounded-full bg-muted p-1"
+          >
             {adminLinks.map((l) => (
               <NavLink
                 key={l.to}
@@ -26,7 +29,9 @@ export default function AdminLayout() {
                 className={({ isActive }) =>
                   cn(
                     "whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors",
-                    isActive ? "bg-primary text-primary-foreground shadow-soft" : "text-muted-foreground hover:text-foreground",
+                    isActive
+                      ? "bg-primary text-primary-foreground shadow-soft"
+                      : "text-muted-foreground hover:text-foreground",
                   )
                 }
               >

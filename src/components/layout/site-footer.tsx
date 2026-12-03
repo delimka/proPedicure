@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Facebook, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BrandEmblem } from "@/components/brand/brand-emblem";
 import { homeSections, siteConfig } from "@/lib/site-config";
 
@@ -17,11 +17,16 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] opacity-70">{t("footer.explore")}</p>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] opacity-70">
+            {t("footer.explore")}
+          </p>
           <ul className="space-y-2.5 text-sm">
             {homeSections.map((s) => (
               <li key={s.id}>
-                <Link to={`/#${s.id}`} className="opacity-85 transition-opacity hover:opacity-100 hover:underline">
+                <Link
+                  to={`/#${s.id}`}
+                  className="opacity-85 transition-opacity hover:opacity-100 hover:underline"
+                >
                   {t(s.labelKey)}
                 </Link>
               </li>
@@ -40,20 +45,43 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] opacity-70">{t("footer.contact")}</p>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] opacity-70">
+            {t("footer.contact")}
+          </p>
           <ul className="space-y-3 text-sm">
             <li>
-              <a href={siteConfig.phone.href} className="inline-flex items-center gap-2.5 hover:underline">
+              <a
+                href={siteConfig.phone.href}
+                className="inline-flex items-center gap-2.5 hover:underline"
+              >
                 <Phone className="size-4 opacity-70" /> {siteConfig.phone.display}
               </a>
             </li>
             <li>
-              <a href={siteConfig.whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2.5 hover:underline">
+              <a
+                href={siteConfig.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2.5 hover:underline"
+              >
                 <MessageCircle className="size-4 opacity-70" /> WhatsApp
               </a>
             </li>
             <li>
-              <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-2.5 hover:underline">
+              <a
+                href={siteConfig.facebook}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2.5 hover:underline"
+              >
+                <Facebook className="size-4 opacity-70" /> Facebook
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex items-center gap-2.5 hover:underline"
+              >
                 <Mail className="size-4 opacity-70" /> {siteConfig.email}
               </a>
             </li>
@@ -68,7 +96,12 @@ export function SiteFooter() {
           <p>
             © {year} {siteConfig.name}
           </p>
-          <a href={siteConfig.author.url} target="_blank" rel="noreferrer" className="hover:underline">
+          <a
+            href={siteConfig.author.url}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:underline"
+          >
             {t("footer.madeBy")} {siteConfig.author.name}
           </a>
         </div>

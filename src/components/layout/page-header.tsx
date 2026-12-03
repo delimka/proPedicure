@@ -9,7 +9,6 @@ interface PageHeaderProps {
   className?: string;
 }
 
-/** Title band for inner pages (booking, gallery, admin). */
 export function PageHeader({ eyebrow, title, description, children, className }: PageHeaderProps) {
   return (
     <header className={cn("surface-wash border-b", className)}>
@@ -17,7 +16,9 @@ export function PageHeader({ eyebrow, title, description, children, className }:
         <div className="max-w-2xl space-y-3">
           <p className="eyebrow">{eyebrow}</p>
           <h1 className="text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">{title}</h1>
-          {description ? <p className="text-base text-muted-foreground sm:text-lg">{description}</p> : null}
+          {description ? (
+            <p className="text-base text-muted-foreground sm:text-lg">{description}</p>
+          ) : null}
         </div>
         {children}
       </div>

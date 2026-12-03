@@ -11,7 +11,8 @@ import { PhotoLightbox } from "./photo-lightbox";
 
 export function GalleryFeed() {
   const { t } = useTranslation();
-  const { data, isLoading, isError, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } = useGalleryFeed();
+  const { data, isLoading, isError, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } =
+    useGalleryFeed();
   const [selected, setSelected] = useState<number | null>(null);
   const sentinel = useRef<HTMLDivElement>(null);
   const photos = data?.pages.flat() ?? [];
@@ -35,7 +36,11 @@ export function GalleryFeed() {
     return (
       <div className="columns-2 gap-4 md:columns-3 lg:columns-4">
         {Array.from({ length: GALLERY_PAGE_SIZE }).map((_, i) => (
-          <Skeleton key={i} className="mb-4 w-full rounded-3xl" style={{ height: 180 + ((i * 53) % 140) }} />
+          <Skeleton
+            key={i}
+            className="mb-4 w-full rounded-3xl"
+            style={{ height: 180 + ((i * 53) % 140) }}
+          />
         ))}
       </div>
     );
@@ -46,7 +51,11 @@ export function GalleryFeed() {
       <EmptyState
         icon={ImageOff}
         title={t("gallery.loadError")}
-        action={<Button variant="outline" onClick={() => void refetch()}>{t("common.retry")}</Button>}
+        action={
+          <Button variant="outline" onClick={() => void refetch()}>
+            {t("common.retry")}
+          </Button>
+        }
       />
     );
   }

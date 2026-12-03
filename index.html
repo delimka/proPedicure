@@ -3,34 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Keila Terved Jalad — medical pedicure & chiropody</title>
+    <title>Pediküür ja meditsiiniline pediküür Keilas · Keila Terved Jalad</title>
     <meta
       name="description"
-      content="Medical pedicure and foot care in Keila: diabetic foot care, ingrown and fungal nail treatment. Book your appointment online."
+      content="Pediküür ja meditsiiniline pediküür Keilas: klassikaline pediküür, geellakk, diabeetilise jala hooldus, sissekasvanud küüne ja küüneseene ravi. Vaata hindu ja broneeri aeg internetis ilma registreerimata."
     />
-    <meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1a16" media="(prefers-color-scheme: dark)" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="%SITE_URL%/" />
+    <link rel="alternate" hreflang="et" href="%SITE_URL%/" />
+    <link rel="alternate" hreflang="en" href="%SITE_URL%/?lng=en" />
+    <link rel="alternate" hreflang="ru" href="%SITE_URL%/?lng=ru" />
+    <link rel="alternate" hreflang="x-default" href="%SITE_URL%/" />
+
+    <meta name="theme-color" content="#f8f6f1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta name="geo.region" content="EE-37" />
+    <meta name="geo.placename" content="Keila" />
+
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Keila Terved Jalad — medical pedicure & chiropody" />
+    <meta property="og:site_name" content="Keila Terved Jalad" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta
+      property="og:title"
+      content="Pediküür ja meditsiiniline pediküür Keilas · Keila Terved Jalad"
+    />
     <meta
       property="og:description"
-      content="Professional foot care with a focus on hygiene and foot health. Book online."
+      content="Pediküür ja meditsiiniline pediküür Keilas. Geellakk, diabeetiline jalg, sissekasvanud küüned, küüneseen. Broneeri aeg internetis."
     />
-    <meta property="og:image" content="/icon-512.png" />
+    <meta property="og:locale" content="et_EE" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="%SITE_URL%/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Keila Terved Jalad, pediküür ja jalaravi" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.jpg" />
+
+    <!-- structured-data -->
     <script>
-      // Apply the saved theme before first paint to avoid a flash.
       try {
-        const t = localStorage.getItem("theme");
-        const dark = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
-        if (dark) document.documentElement.classList.add("dark");
+        if (localStorage.getItem("theme") === "dark")
+          document.documentElement.classList.add("dark");
       } catch {}
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>This site needs JavaScript to book appointments.</noscript>
+    <noscript>
+      <h1>Keila Terved Jalad: pediküür ja meditsiiniline pediküür Keilas</h1>
+      <p>
+        Klassikaline pediküür, geellakk, diabeetilise jala hooldus, sissekasvanud küüne ravi,
+        küüneseene hooldus, kõva naha eemaldamine, jalamassaaž ja parafiinihooldus. Broneerimiseks
+        helistage +372 5850 3977.
+      </p>
+    </noscript>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>
 </html>

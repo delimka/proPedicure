@@ -1,8 +1,13 @@
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-/** Full round emblem (vector). `tone="light"` for use on dark/green surfaces. */
-export function BrandEmblem({ className, tone = "brand" }: { className?: string; tone?: "brand" | "light" }) {
+export function BrandEmblem({
+  className,
+  tone = "brand",
+}: {
+  className?: string;
+  tone?: "brand" | "light";
+}) {
   return (
     <img
       src={tone === "light" ? "/brand/emblem-light.svg" : "/brand/emblem.svg"}

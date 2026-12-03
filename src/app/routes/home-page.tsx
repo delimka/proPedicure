@@ -1,4 +1,4 @@
-import { useDocumentTitle } from "@/hooks/use-document-title";
+import { useSeo } from "@/hooks/use-seo";
 import { AboutSection } from "@/features/home/about-section";
 import { ContactSection } from "@/features/home/contact-section";
 import { GalleryPreview } from "@/features/home/gallery-preview";
@@ -8,7 +8,7 @@ import { ServicesSection } from "@/features/home/services-section";
 import { PriceListSection } from "@/features/services/price-list-section";
 
 export default function HomePage() {
-  useDocumentTitle();
+  useSeo();
   return (
     <>
       <HeroSection />

@@ -31,10 +31,24 @@ export function UpdatePasswordForm({ onSuccess }: { onSuccess: () => void }) {
   return (
     <form onSubmit={onSubmit} className="grid gap-4" noValidate>
       <FormField id="new-password" label={t("auth.newPassword")} error={errors.password?.message}>
-        <Input id="new-password" type="password" autoComplete="new-password" {...register("password")} />
+        <Input
+          id="new-password"
+          type="password"
+          autoComplete="new-password"
+          {...register("password")}
+        />
       </FormField>
-      <FormField id="new-password-confirm" label={t("auth.confirmPassword")} error={errors.confirmPassword?.message}>
-        <Input id="new-password-confirm" type="password" autoComplete="new-password" {...register("confirmPassword")} />
+      <FormField
+        id="new-password-confirm"
+        label={t("auth.confirmPassword")}
+        error={errors.confirmPassword?.message}
+      >
+        <Input
+          id="new-password-confirm"
+          type="password"
+          autoComplete="new-password"
+          {...register("confirmPassword")}
+        />
       </FormField>
       {errors.root ? (
         <p role="alert" className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">

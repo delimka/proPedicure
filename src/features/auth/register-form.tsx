@@ -10,10 +10,6 @@ import { supabase } from "@/lib/supabase";
 import { registerSchema, type RegisterValues } from "./auth-schemas";
 import { FormField } from "./form-field";
 
-/**
- * Sign-up with e-mail confirmation. Supabase sends a 6-digit code (template uses
- * {{ .Token }}) and/or a link; both work — the link signs in via detectSessionInUrl.
- */
 export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
   const { t } = useTranslation();
   const [pendingEmail, setPendingEmail] = useState<string | null>(null);
@@ -40,7 +36,6 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
       return;
     }
     if (data.session) {
-      // E-mail confirmation disabled in the project: already signed in.
       toast.success(t("auth.registered"));
       onSuccess();
       return;
@@ -52,7 +47,11 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
     e.preventDefault();
     if (!pendingEmail) return;
     setVerifying(true);
-    const { error } = await supabase.auth.verifyOtp({ email: pendingEmail, token: code.trim(), type: "signup" });
+    const { error } = await supabase.auth.verifyOtp({
+      email: pendingEmail,
+      token: code.trim(),
+      type: "signup",
+    });
     setVerifying(false);
     if (error) {
       toast.error(t("auth.errors.codeInvalid"));
@@ -70,7 +69,9 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
         </span>
         <div className="space-y-1">
           <p className="font-serif text-2xl font-semibold">{t("auth.checkEmail")}</p>
-          <p className="text-sm text-muted-foreground">{t("auth.checkEmailHint", { email: pendingEmail })}</p>
+          <p className="text-sm text-muted-foreground">
+            {t("auth.checkEmailHint", { email: pendingEmail })}
+          </p>
         </div>
         <Input
           aria-label={t("auth.code")}
@@ -99,15 +100,35 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
           <Input id="reg-email" type="email" autoComplete="email" {...register("email")} />
         </FormField>
         <FormField id="reg-phone" label={t("auth.phone")} error={errors.phone?.message}>
-          <Input id="reg-phone" type="tel" autoComplete="tel" placeholder="+372" {...register("phone")} />
+          <Input
+            id="reg-phone"
+            type="tel"
+            autoComplete="tel"
+            placeholder="+372"
+            {...register("phone")}
+          />
         </FormField>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField id="reg-password" label={t("auth.password")} error={errors.password?.message}>
-          <Input id="reg-password" type="password" autoComplete="new-password" {...register("password")} />
+          <Input
+            id="reg-password"
+            type="password"
+            autoComplete="new-password"
+            {...register("password")}
+          />
         </FormField>
-        <FormField id="reg-confirm" label={t("auth.confirmPassword")} error={errors.confirmPassword?.message}>
-          <Input id="reg-confirm" type="password" autoComplete="new-password" {...register("confirmPassword")} />
+        <FormField
+          id="reg-confirm"
+          label={t("auth.confirmPassword")}
+          error={errors.confirmPassword?.message}
+        >
+          <Input
+            id="reg-confirm"
+            type="password"
+            autoComplete="new-password"
+            {...register("confirmPassword")}
+          />
         </FormField>
       </div>
 

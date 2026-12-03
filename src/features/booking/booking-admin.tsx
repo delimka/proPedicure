@@ -21,7 +21,9 @@ const PAGE_SIZE = 20;
 export function BookingAdmin() {
   const { t, i18n } = useTranslation();
   const [search, setSearch] = useState("");
-  const [upcomingOnly, setUpcomingOnly] = useState(() => localStorage.getItem("admin-upcoming") !== "false");
+  const [upcomingOnly, setUpcomingOnly] = useState(
+    () => localStorage.getItem("admin-upcoming") !== "false",
+  );
   const [page, setPage] = useState(0);
   const [selection, setSelection] = useState<RowSelectionState>({});
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -30,10 +32,14 @@ export function BookingAdmin() {
   const bookings = useAdminBookings({ search: debounced, upcomingOnly, page, pageSize: PAGE_SIZE });
   const services = useAdminServices();
   const remove = useDeleteBookings();
-  const selectedIds = Object.keys(selection).filter((k) => selection[k]).map(Number);
+  const selectedIds = Object.keys(selection)
+    .filter((k) => selection[k])
+    .map(Number);
 
   const serviceName = useMemo(() => {
-    const map = new Map((services.data ?? []).map((s) => [s.id, localizedServiceName(s, i18n.language)]));
+    const map = new Map(
+      (services.data ?? []).map((s) => [s.id, localizedServiceName(s, i18n.language)]),
+    );
     return (id: number) => map.get(id) ?? `#${id}`;
   }, [services.data, i18n.language]);
 
@@ -43,13 +49,20 @@ export function BookingAdmin() {
         id: "select",
         header: ({ table }) => (
           <Checkbox
-            checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && "indeterminate")}
+            checked={
+              table.getIsAllPageRowsSelected() ||
+              (table.getIsSomePageRowsSelected() && "indeterminate")
+            }
             onCheckedChange={(v) => table.toggleAllPageRowsSelected(Boolean(v))}
             aria-label={t("admin.table.selectAll")}
           />
         ),
         cell: ({ row }) => (
-          <Checkbox checked={row.getIsSelected()} onCheckedChange={(v) => row.toggleSelected(Boolean(v))} aria-label={t("admin.table.selectRow")} />
+          <Checkbox
+            checked={row.getIsSelected()}
+            onCheckedChange={(v) => row.toggleSelected(Boolean(v))}
+            aria-label={t("admin.table.selectRow")}
+          />
         ),
       },
       {
@@ -59,7 +72,9 @@ export function BookingAdmin() {
           const b = row.original;
           return (
             <div className={cn("whitespace-nowrap", !isUpcoming(b) && "text-muted-foreground")}>
-              <p className="font-semibold first-letter:uppercase">{formatDateKey(b.date, i18n.language)}</p>
+              <p className="font-semibold first-letter:uppercase">
+                {formatDateKey(b.date, i18n.language)}
+              </p>
               <p className="text-xs">{normalizeTime(b.time)}</p>
             </div>
           );
@@ -71,11 +86,19 @@ export function BookingAdmin() {
         cell: ({ row }) => (
           <div className="min-w-40">
             <p className="font-medium">{row.original.name}</p>
-            <a href={`mailto:${row.original.email}`} className="block text-xs text-muted-foreground hover:underline">
-              {row.original.email}
-            </a>
+            {row.original.email ? (
+              <a
+                href={`mailto:${row.original.email}`}
+                className="block text-xs text-muted-foreground hover:underline"
+              >
+                {row.original.email}
+              </a>
+            ) : null}
             {row.original.phone ? (
-              <a href={`tel:${row.original.phone}`} className="block text-xs text-muted-foreground hover:underline">
+              <a
+                href={`tel:${row.original.phone}`}
+                className="block text-xs text-muted-foreground hover:underline"
+              >
                 {row.original.phone}
               </a>
             ) : null}
@@ -85,17 +108,25 @@ export function BookingAdmin() {
       {
         id: "services",
         header: t("admin.bookings.services"),
-        cell: ({ row }) => <p className="min-w-48 text-sm">{row.original.service_ids.map(serviceName).join(", ")}</p>,
+        cell: ({ row }) => (
+          <p className="min-w-48 text-sm">{row.original.service_ids.map(serviceName).join(", ")}</p>
+        ),
       },
       {
         id: "comment",
         header: t("booking.comment"),
-        cell: ({ row }) => <p className="max-w-64 text-sm text-muted-foreground">{row.original.comment || "—"}</p>,
+        cell: ({ row }) => (
+          <p className="max-w-64 text-sm text-muted-foreground">{row.original.comment || "—"}</p>
+        ),
       },
       {
         id: "created",
         header: t("admin.bookings.created"),
-        cell: ({ row }) => <span className="whitespace-nowrap text-xs text-muted-foreground">{formatDateTime(row.original.created_at, i18n.language)}</span>,
+        cell: ({ row }) => (
+          <span className="whitespace-nowrap text-xs text-muted-foreground">
+            {formatDateTime(row.original.created_at, i18n.language)}
+          </span>
+        ),
       },
     ],
     [t, i18n.language, serviceName],
@@ -128,7 +159,11 @@ export function BookingAdmin() {
           />
           {t("admin.bookings.upcomingOnly")}
         </label>
-        <Button variant="destructive" disabled={!selectedIds.length} onClick={() => setConfirmOpen(true)}>
+        <Button
+          variant="destructive"
+          disabled={!selectedIds.length}
+          onClick={() => setConfirmOpen(true)}
+        >
           <Trash2 /> {t("common.delete")} {selectedIds.length ? `(${selectedIds.length})` : ""}
         </Button>
       </div>

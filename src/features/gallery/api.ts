@@ -69,10 +69,14 @@ export function useUploadPhotos() {
       for (const file of files) {
         const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
         const path = `${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.${ext}`;
-        const upload = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type, cacheControl: "31536000" });
+        const upload = await supabase.storage
+          .from(BUCKET)
+          .upload(path, file, { contentType: file.type, cacheControl: "31536000" });
         if (upload.error) throw upload.error;
         const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
-        const insert = await supabase.from("gallery").insert({ image_url: data.publicUrl, storage_path: path });
+        const insert = await supabase
+          .from("gallery")
+          .insert({ image_url: data.publicUrl, storage_path: path });
         if (insert.error) {
           await supabase.storage.from(BUCKET).remove([path]);
           throw insert.error;

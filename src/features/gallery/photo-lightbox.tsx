@@ -38,10 +38,22 @@ export function PhotoLightbox({ photos, index, onIndexChange }: PhotoLightboxPro
               className="mx-auto max-h-[82vh] w-auto rounded-3xl object-contain"
             />
             <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 justify-between">
-              <Button size="icon" variant="secondary" disabled={!hasPrev} onClick={() => onIndexChange(index! - 1)} aria-label={t("gallery.previous")}>
+              <Button
+                size="icon"
+                variant="secondary"
+                disabled={!hasPrev}
+                onClick={() => onIndexChange(index! - 1)}
+                aria-label={t("gallery.previous")}
+              >
                 <ChevronLeft />
               </Button>
-              <Button size="icon" variant="secondary" disabled={!hasNext} onClick={() => onIndexChange(index! + 1)} aria-label={t("gallery.next")}>
+              <Button
+                size="icon"
+                variant="secondary"
+                disabled={!hasNext}
+                onClick={() => onIndexChange(index! + 1)}
+                aria-label={t("gallery.next")}
+              >
                 <ChevronRight />
               </Button>
             </div>

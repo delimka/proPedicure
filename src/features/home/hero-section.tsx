@@ -12,7 +12,13 @@ export function HeroSection() {
   const { t } = useTranslation();
   const reduce = useReducedMotion();
   const fade = (delay: number) =>
-    reduce ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay, ease } };
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 18 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.8, delay, ease },
+        };
 
   const highlights = [
     { icon: HeartPulse, label: t("hero.highlights.diabetic") },
@@ -24,13 +30,22 @@ export function HeroSection() {
     <section className="hero-wash relative -mt-[4.75rem] overflow-hidden pt-[4.75rem]">
       <div className="container grid items-center gap-14 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
         <div className="max-w-2xl">
-          <motion.p {...fade(0)} className="eyebrow mb-5">
-            {t("hero.eyebrow")}
-          </motion.p>
-          <motion.h1 {...fade(0.08)} className="text-5xl font-semibold leading-[0.98] sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
-            {t("hero.titleLead")} <em className="font-medium text-primary">{t("hero.titleAccent")}</em>
-          </motion.h1>
-          <motion.p {...fade(0.16)} className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+          <h1>
+            <motion.span {...fade(0)} className="eyebrow mb-5 block font-sans tracking-[0.22em]">
+              {t("hero.eyebrow")}
+            </motion.span>
+            <motion.span
+              {...fade(0.08)}
+              className="block text-5xl font-semibold leading-[0.98] sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
+            >
+              {t("hero.titleLead")}{" "}
+              <em className="font-medium text-primary">{t("hero.titleAccent")}</em>
+            </motion.span>
+          </h1>
+          <motion.p
+            {...fade(0.16)}
+            className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
+          >
             {t("hero.subtitle")}
           </motion.p>
           <motion.div {...fade(0.24)} className="mt-9 flex flex-wrap gap-3">
@@ -45,7 +60,10 @@ export function HeroSection() {
           </motion.div>
           <motion.ul {...fade(0.32)} className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
             {highlights.map(({ icon: Icon, label }) => (
-              <li key={label} className="inline-flex items-center gap-2 text-sm font-medium text-foreground/80">
+              <li
+                key={label}
+                className="inline-flex items-center gap-2 text-sm font-medium text-foreground/80"
+              >
                 <Icon className="size-4 text-primary" /> {label}
               </li>
             ))}
@@ -59,7 +77,12 @@ export function HeroSection() {
           className="relative mx-auto w-full max-w-md lg:max-w-none"
         >
           <div className="arch relative aspect-[4/5] overflow-hidden border-[10px] border-card bg-muted shadow-lift">
-            <img src={collage} alt={t("hero.imageAlt")} className="size-full object-cover" {...{ fetchpriority: "high" }} />
+            <img
+              src={collage}
+              alt={t("hero.imageAlt")}
+              className="size-full object-cover"
+              {...{ fetchpriority: "high" }}
+            />
           </div>
 
           <div className="absolute -left-4 bottom-10 flex items-center gap-3 rounded-2xl border bg-card/95 px-4 py-3 shadow-lift backdrop-blur sm:-left-10">

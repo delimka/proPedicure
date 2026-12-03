@@ -7,7 +7,13 @@ import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { FormField } from "@/features/auth/form-field";
 import { useSaveService } from "./api";
@@ -25,7 +31,16 @@ const schema = z.object({
 });
 type Values = z.infer<typeof schema>;
 
-const empty: Values = { category: "medical", name_et: "", name_en: "", name_ru: "", price: 0, duration_minutes: 60, sort_order: 0, is_active: true };
+const empty: Values = {
+  category: "medical",
+  name_et: "",
+  name_en: "",
+  name_ru: "",
+  price: 0,
+  duration_minutes: 60,
+  sort_order: 0,
+  is_active: true,
+};
 
 interface Props {
   open: boolean;
@@ -77,23 +92,45 @@ export function ServiceEditorDialog({ open, onOpenChange, service }: Props) {
             </select>
           </FormField>
           {(["name_et", "name_en", "name_ru"] as const).map((field) => (
-            <FormField key={field} id={`svc-${field}`} label={t(`admin.services.${field}`)} error={errors[field]?.message}>
+            <FormField
+              key={field}
+              id={`svc-${field}`}
+              label={t(`admin.services.${field}`)}
+              error={errors[field]?.message}
+            >
               <Input id={`svc-${field}`} {...form.register(field)} />
             </FormField>
           ))}
           <div className="grid grid-cols-3 gap-3">
-            <FormField id="svc-price" label={t("admin.services.price")} error={errors.price?.message}>
+            <FormField
+              id="svc-price"
+              label={t("admin.services.price")}
+              error={errors.price?.message}
+            >
               <Input id="svc-price" type="number" step="0.5" min={0} {...form.register("price")} />
             </FormField>
-            <FormField id="svc-duration" label={t("admin.services.duration")} error={errors.duration_minutes?.message}>
-              <Input id="svc-duration" type="number" step="5" min={5} {...form.register("duration_minutes")} />
+            <FormField
+              id="svc-duration"
+              label={t("admin.services.duration")}
+              error={errors.duration_minutes?.message}
+            >
+              <Input
+                id="svc-duration"
+                type="number"
+                step="5"
+                min={5}
+                {...form.register("duration_minutes")}
+              />
             </FormField>
             <FormField id="svc-sort" label={t("admin.services.sort")}>
               <Input id="svc-sort" type="number" step="10" {...form.register("sort_order")} />
             </FormField>
           </div>
           <label className="flex items-center gap-2 text-sm font-medium">
-            <Checkbox checked={form.watch("is_active")} onCheckedChange={(v) => form.setValue("is_active", Boolean(v))} />
+            <Checkbox
+              checked={form.watch("is_active")}
+              onCheckedChange={(v) => form.setValue("is_active", Boolean(v))}
+            />
             {t("admin.services.active")}
           </label>
           <DialogFooter className="gap-2 pt-2">

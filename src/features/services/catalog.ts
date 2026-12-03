@@ -4,7 +4,10 @@ export type Service = Tables<"services">;
 
 export const CATEGORY_ORDER: ServiceCategory[] = ["medical", "aesthetic", "therapy"];
 
-export function localizedServiceName(service: Pick<Service, "name_et" | "name_en" | "name_ru">, language: string): string {
+export function localizedServiceName(
+  service: Pick<Service, "name_et" | "name_en" | "name_ru">,
+  language: string,
+): string {
   const code = language.slice(0, 2);
   if (code === "ru") return service.name_ru;
   if (code === "en") return service.name_en;
@@ -20,7 +23,9 @@ export function sortServices(services: Service[]): Service[] {
   );
 }
 
-export function groupByCategory(services: Service[]): { category: ServiceCategory; services: Service[] }[] {
+export function groupByCategory(
+  services: Service[],
+): { category: ServiceCategory; services: Service[] }[] {
   const sorted = sortServices(services);
   return CATEGORY_ORDER.map((category) => ({
     category,
@@ -45,23 +50,95 @@ const preset = (
   name_ru: string,
   duration_minutes: number,
   price: number,
-): Service => ({ id, category, sort_order, name_et, name_en, name_ru, duration_minutes, price, is_active: true, created_at: now, updated_at: now });
+): Service => ({
+  id,
+  category,
+  sort_order,
+  name_et,
+  name_en,
+  name_ru,
+  duration_minutes,
+  price,
+  is_active: true,
+  created_at: now,
+  updated_at: now,
+});
 
-/**
- * Shown only when no backend is configured (demo / first run).
- * Same content as supabase/seed.sql.
- */
 export const DEFAULT_SERVICES: Service[] = [
-  preset(1, "medical", 10, "Meditsiiniline pediküür", "Medical pedicure", "Медицинский педикюр", 60, 40),
-  preset(2, "medical", 20, "Diabeetilise jala hooldus", "Diabetic foot care", "Уход за диабетической стопой", 60, 50),
-  preset(3, "medical", 30, "Sissekasvanud küüne ravi", "Ingrown nail treatment", "Лечение вросшего ногтя", 45, 45),
-  preset(4, "medical", 40, "Küüneseene hooldus", "Fungal nail treatment", "Лечение грибка ногтей", 45, 40),
+  preset(
+    1,
+    "medical",
+    10,
+    "Meditsiiniline pediküür",
+    "Medical pedicure",
+    "Медицинский педикюр",
+    60,
+    40,
+  ),
+  preset(
+    2,
+    "medical",
+    20,
+    "Diabeetilise jala hooldus",
+    "Diabetic foot care",
+    "Уход за диабетической стопой",
+    60,
+    50,
+  ),
+  preset(
+    3,
+    "medical",
+    30,
+    "Sissekasvanud küüne ravi",
+    "Ingrown nail treatment",
+    "Лечение вросшего ногтя",
+    45,
+    45,
+  ),
+  preset(
+    4,
+    "medical",
+    40,
+    "Küüneseene hooldus",
+    "Fungal nail treatment",
+    "Лечение грибка ногтей",
+    45,
+    40,
+  ),
+  preset(13, "aesthetic", 5, "Pediküür", "Classic pedicure", "Классический педикюр", 60, 35),
   preset(5, "aesthetic", 10, "Geellakk", "Gel polish", "Покрытие гель-лаком", 45, 25),
-  preset(6, "aesthetic", 20, "Küünte lõikamine ja vormimine", "Nail trimming & shaping", "Обрезка и придание формы", 30, 20),
+  preset(
+    6,
+    "aesthetic",
+    20,
+    "Küünte lõikamine ja vormimine",
+    "Nail trimming & shaping",
+    "Обрезка и придание формы",
+    30,
+    20,
+  ),
   preset(7, "aesthetic", 30, "Laki eemaldamine", "Polish removal", "Снятие покрытия", 15, 10),
   preset(8, "aesthetic", 40, "Prantsuse maniküür", "French finish", "Френч", 20, 10),
-  preset(9, "therapy", 10, "Jalamassaaž (15 min)", "Foot massage (15 min)", "Массаж стоп (15 мин)", 15, 20),
+  preset(
+    9,
+    "therapy",
+    10,
+    "Jalamassaaž (15 min)",
+    "Foot massage (15 min)",
+    "Массаж стоп (15 мин)",
+    15,
+    20,
+  ),
   preset(10, "therapy", 20, "Parafiinihooldus", "Paraffin treatment", "Парафинотерапия", 30, 30),
   preset(11, "therapy", 30, "Kõva naha eemaldamine", "Callus removal", "Удаление мозолей", 30, 20),
-  preset(12, "therapy", 40, "Niisutav mask", "Deep hydration mask", "Глубоко увлажняющая маска", 30, 35),
+  preset(
+    12,
+    "therapy",
+    40,
+    "Niisutav mask",
+    "Deep hydration mask",
+    "Глубоко увлажняющая маска",
+    30,
+    35,
+  ),
 ];

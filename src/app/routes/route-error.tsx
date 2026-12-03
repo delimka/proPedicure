@@ -6,7 +6,11 @@ import { Button } from "@/components/ui/button";
 export function RouteError() {
   const error = useRouteError();
   const { t } = useTranslation();
-  const detail = isRouteErrorResponse(error) ? `${error.status} ${error.statusText}` : error instanceof Error ? error.message : "";
+  const detail = isRouteErrorResponse(error)
+    ? `${error.status} ${error.statusText}`
+    : error instanceof Error
+      ? error.message
+      : "";
 
   return (
     <div className="grid min-h-svh place-items-center bg-background p-6 text-center">

@@ -4,7 +4,6 @@ import { SiteLayout } from "./routes/site-layout";
 import { RouteError } from "./routes/route-error";
 import HomePage from "./routes/home-page";
 
-// Home is eager (landing page); everything else is code-split.
 const BookingPage = lazy(() => import("./routes/booking-page"));
 const GalleryPage = lazy(() => import("./routes/gallery-page"));
 const LoginPage = lazy(() => import("./routes/login-page"));

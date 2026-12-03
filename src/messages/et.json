@@ -26,7 +26,7 @@
     "openMenu": "Ava menüü"
   },
   "hero": {
-    "eyebrow": "Meditsiiniline pediküür · Keila",
+    "eyebrow": "Pediküür ja meditsiiniline pediküür · Keila",
     "titleLead": "Terved jalad,",
     "titleAccent": "hoolikas käsi.",
     "subtitle": "Professionaalne jalahooldus, mis keskendub ennetusele ja ravile — diabeetilisele jalale, sissekasvanud ja seenhaigetele küüntele ning igapäevasele mugavusele.",
@@ -47,6 +47,10 @@
     "description": "Hooldused vastavalt sinu vajadustele — olgu sul diabeet, küüneprobleemid või soovid lihtsalt asjatundlikku hoolt.",
     "book": "Broneeri",
     "items": {
+      "classic": {
+        "title": "Pediküür",
+        "text": "Klassikaline pediküür: küünte lõikamine ja vormimine, küünenahkade ja kandade hooldus. Hoolitsetud ja ilusad jalad."
+      },
       "medical": {
         "title": "Meditsiiniline pediküür",
         "text": "Põhjalik ja hügieeniline küünte ning naha hooldus, mis hoiab jalad terved ja mugavad."
@@ -81,9 +85,18 @@
     "eyebrow": "Kuidas see käib",
     "title": "Kolm lihtsat sammu",
     "steps": {
-      "choose": { "title": "Vali", "text": "Vali vajalikud teenused ja näed kohe hinda." },
-      "confirm": { "title": "Broneeri", "text": "Vali vaba kuupäev ja kellaaeg ning kinnita minutiga." },
-      "visit": { "title": "Tule kohale", "text": "Tule oma ajal — broneering on salvestatud sinu kontole." }
+      "choose": {
+        "title": "Vali",
+        "text": "Vali vajalikud teenused ja näed kohe hinda."
+      },
+      "confirm": {
+        "title": "Broneeri",
+        "text": "Vali vaba kuupäev ja kellaaeg ning kinnita minutiga."
+      },
+      "visit": {
+        "title": "Tule kohale",
+        "text": "Tule oma ajal — kontot ega registreerumist pole vaja."
+      }
     }
   },
   "prices": {
@@ -112,10 +125,10 @@
   "gallery": {
     "eyebrow": "Galerii",
     "title": "Meie tööd",
-    "description": "Päris näited meditsiinilise pediküüri hooldustest ja nende tulemustest.",
+    "description": "Päris näited pediküüri ja meditsiinilise pediküüri hooldustest ning nende tulemustest.",
     "empty": "Fotosid veel pole.",
     "loadError": "Fotosid ei õnnestunud laadida.",
-    "photoAlt": "Hoolduse foto {{n}}",
+    "photoAlt": "Pediküüri ja jalaravi töö {{n}}, Keila Terved Jalad",
     "open": "Ava foto {{n}}",
     "viewer": "Fotovaatur",
     "previous": "Eelmine foto",
@@ -131,7 +144,7 @@
     "cta": "Broneeri veebis"
   },
   "footer": {
-    "about": "Spetsialiseeritud jalahooldus, mis keskendub meditsiinilisele pediküürile, hügieenile ja jalgade pikaajalisele tervisele.",
+    "about": "Pediküür ja meditsiiniline pediküür Keilas: hoolitsetud välimus, hügieen ja jalgade pikaajaline tervis.",
     "explore": "Lehed",
     "contact": "Kontakt",
     "madeBy": "Tegi"
@@ -139,7 +152,7 @@
   "auth": {
     "eyebrow": "Konto",
     "welcomeBack": "Tere tulemast tagasi",
-    "loginSubtitle": "Logi sisse, et aegu broneerida ja hallata.",
+    "loginSubtitle": "Logi sisse, et näha oma külastusi ja hallata broneeringuid.",
     "registerSubtitle": "See võtab minuti — seejärel saad broneerida veebis.",
     "resetTitle": "Uus parool",
     "resetSubtitle": "Sisesta uus parool kaks korda.",
@@ -172,8 +185,11 @@
       "passwordTooShort": "Vähemalt 8 tähemärki.",
       "passwordsMismatch": "Paroolid ei kattu.",
       "enterEmailForReset": "Sisesta esmalt e-post ja vajuta siis „Unustasid parooli?”.",
-      "codeInvalid": "Kood on vale või aegunud."
-    }
+      "codeInvalid": "Kood on vale või aegunud.",
+      "invalidIdentifier": "Sisestage e-post või telefoninumber.",
+      "wrongCredentials": "Vale kasutajanimi või parool."
+    },
+    "emailOrPhone": "E-post või telefon"
   },
   "booking": {
     "eyebrow": "Veebibroneering",
@@ -197,8 +213,6 @@
     },
     "comment": "Kommentaar",
     "commentHint": "Valikuline: midagi, mida spetsialist peaks teadma.",
-    "signInPrompt": "Broneeringu kinnitamiseks logi sisse või loo konto. Sinu valik jääb alles.",
-    "signInToBook": "Logi sisse, et broneerida",
     "summary": "Sinu broneering",
     "date": "Kuupäev",
     "time": "Kellaaeg",
@@ -230,7 +244,11 @@
       "services": "Üks valitud teenustest pole enam saadaval.",
       "hours": "Palun vali aeg lahtiolekuaegade piires.",
       "generic": "Broneeringut ei õnnestunud salvestada. Proovi uuesti."
-    }
+    },
+    "emailOptional": "E-post (valikuline)",
+    "emailHint": "Ainult siis, kui soovite vastust e-postiga.",
+    "guestNote": "Kontot pole vaja — muudatuste korral helistame teile.",
+    "haveAccount": "On konto? Logi sisse"
   },
   "admin": {
     "eyebrow": "Stuudio",
@@ -304,5 +322,19 @@
     "text": "Palun laadi leht uuesti. Kui probleem püsib, võta meiega telefoni teel ühendust.",
     "notFound": "Lehte ei leitud",
     "home": "Avalehele"
+  },
+  "seo": {
+    "home": {
+      "title": "Pediküür ja meditsiiniline pediküür Keilas · Keila Terved Jalad",
+      "description": "Pediküür ja meditsiiniline pediküür Keilas: klassikaline pediküür, geellakk, diabeetilise jala hooldus, sissekasvanud küüne ja küüneseene ravi. Vaata hindu ja broneeri aeg internetis ilma registreerimata."
+    },
+    "booking": {
+      "title": "Broneeri aeg pediküürile",
+      "description": "Vali teenus, vaba kuupäev ja kellaaeg. Broneerimine võtab umbes minuti, kontot pole vaja."
+    },
+    "gallery": {
+      "title": "Tööde galerii",
+      "description": "Fotod pediküüri ja jalaravi töödest Keila Terved Jalad stuudios."
+    }
   }
 }

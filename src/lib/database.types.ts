@@ -1,7 +1,3 @@
-/**
- * Database types for supabase-js. Mirrors supabase/migrations/0001_initial_schema.sql.
- * Regenerate with: npx supabase gen types typescript --project-id <ref> > src/lib/database.types.ts
- */
 export type ServiceCategory = "medical" | "aesthetic" | "therapy";
 
 export interface Database {
@@ -9,7 +5,13 @@ export interface Database {
     Tables: {
       profiles: {
         Row: { id: string; full_name: string; phone: string; email: string; created_at: string };
-        Insert: { id: string; full_name?: string; phone?: string; email?: string; created_at?: string };
+        Insert: {
+          id: string;
+          full_name?: string;
+          phone?: string;
+          email?: string;
+          created_at?: string;
+        };
         Update: { full_name?: string; phone?: string; email?: string };
         Relationships: [];
       };
@@ -43,7 +45,8 @@ export interface Database {
       bookings: {
         Row: {
           id: number;
-          user_id: string;
+          user_id: string | null;
+          guest_token: string | null;
           date: string;
           time: string;
           name: string;
@@ -54,11 +57,11 @@ export interface Database {
           created_at: string;
         };
         Insert: {
-          user_id?: string;
+          user_id?: string | null;
           date: string;
           time: string;
           name: string;
-          email: string;
+          email?: string;
           phone?: string;
           comment?: string;
           service_ids: number[];
@@ -86,6 +89,29 @@ export interface Database {
         Returns: { date: string; time: string }[];
       };
       is_admin: { Args: Record<string, never>; Returns: boolean };
+      create_guest_booking: {
+        Args: {
+          p_date: string;
+          p_time: string;
+          p_name: string;
+          p_phone: string;
+          p_email: string;
+          p_comment: string;
+          p_service_ids: number[];
+        };
+        Returns: string;
+      };
+      guest_bookings: {
+        Args: { p_tokens: string[] };
+        Returns: {
+          id: number;
+          date: string;
+          time: string;
+          service_ids: number[];
+          guest_token: string;
+        }[];
+      };
+      cancel_guest_booking: { Args: { p_token: string }; Returns: boolean };
     };
     Enums: { service_category: ServiceCategory };
     CompositeTypes: Record<string, never>;

@@ -3,12 +3,10 @@ import { BRAND_MARK_PATH, BRAND_MARK_VIEWBOX } from "./brand-mark-path";
 
 interface BrandMarkProps {
   className?: string;
-  /** Thickens the hairline drawing so it stays legible at small sizes. */
   weight?: "regular" | "bold";
   title?: string;
 }
 
-/** The heart-of-two-feet mark from the studio logo, drawn in `currentColor`. */
 export function BrandMark({ className, weight = "regular", title }: BrandMarkProps) {
   return (
     <svg
