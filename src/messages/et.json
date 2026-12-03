@@ -1,0 +1,308 @@
+{
+  "common": {
+    "cancel": "Tühista",
+    "delete": "Kustuta",
+    "save": "Salvesta",
+    "retry": "Proovi uuesti",
+    "loadMore": "Laadi veel",
+    "minutes": "min",
+    "backendMissing": "Demorežiim: veebibroneerimine, sisselogimine ja galerii hakkavad tööle pärast Supabase'i projekti ühendamist (vt README)."
+  },
+  "nav": {
+    "main": "Peamenüü",
+    "about": "Minust",
+    "services": "Teenused",
+    "prices": "Hinnad",
+    "contact": "Kontakt",
+    "gallery": "Galerii",
+    "book": "Broneeri aeg",
+    "signIn": "Logi sisse",
+    "signOut": "Logi välja",
+    "account": "Konto",
+    "myBookings": "Minu broneeringud",
+    "language": "Keel",
+    "darkMode": "Tume teema",
+    "lightMode": "Hele teema",
+    "openMenu": "Ava menüü"
+  },
+  "hero": {
+    "eyebrow": "Meditsiiniline pediküür · Keila",
+    "titleLead": "Terved jalad,",
+    "titleAccent": "hoolikas käsi.",
+    "subtitle": "Professionaalne jalahooldus, mis keskendub ennetusele ja ravile — diabeetilisele jalale, sissekasvanud ja seenhaigetele küüntele ning igapäevasele mugavusele.",
+    "primaryCta": "Broneeri aeg",
+    "secondaryCta": "Vaata hindu",
+    "highlights": {
+      "diabetic": "Diabeetilise jala hooldus",
+      "nails": "Sissekasvanud ja seenküüned",
+      "hygiene": "Hügieen ennekõike"
+    },
+    "imageAlt": "Meditsiinilise pediküüri protseduur",
+    "cardTitle": "Broneeri veebis",
+    "cardText": "Vali vaba aeg minutiga"
+  },
+  "services": {
+    "eyebrow": "Teenused",
+    "title": "Hool iga jala jaoks",
+    "description": "Hooldused vastavalt sinu vajadustele — olgu sul diabeet, küüneprobleemid või soovid lihtsalt asjatundlikku hoolt.",
+    "book": "Broneeri",
+    "items": {
+      "medical": {
+        "title": "Meditsiiniline pediküür",
+        "text": "Põhjalik ja hügieeniline küünte ning naha hooldus, mis hoiab jalad terved ja mugavad."
+      },
+      "diabetic": {
+        "title": "Diabeetiline jalg",
+        "text": "Ettevaatlik ja õrn hooldus tundlikele jalgadele, märgates ka väikseid muutusi."
+      },
+      "ingrown": {
+        "title": "Sissekasvanud küüs",
+        "text": "Leevendab valu ja survet ning aitab küünel kasvada õiges suunas."
+      },
+      "fungal": {
+        "title": "Küüneseen",
+        "text": "Kahjustatud küünte puhastus ja hooldus ning nõuanded koduseks hoolduseks."
+      }
+    }
+  },
+  "about": {
+    "eyebrow": "Minust",
+    "title": "Jalahooldus meditsiinilise lähenemisega",
+    "body": "Pakun professionaalset jalahooldust, keskendudes jalahädade ennetusele ja ravile. Hooldused on kohandatud inimestele, kellel on erivajadused, nagu diabeet, küünehäired ja nahaprobleemid.",
+    "points": {
+      "individual": "Plaan, mis arvestab sinu jalgade ja tervisega",
+      "medical": "Nii ennetus kui ka ravi",
+      "comfort": "Rahulik, puhas ja mugav visiit"
+    },
+    "imageAlt": "Hoolitsetud jalad pärast pediküüri",
+    "quote": "Terved jalad — kerged sammud."
+  },
+  "process": {
+    "eyebrow": "Kuidas see käib",
+    "title": "Kolm lihtsat sammu",
+    "steps": {
+      "choose": { "title": "Vali", "text": "Vali vajalikud teenused ja näed kohe hinda." },
+      "confirm": { "title": "Broneeri", "text": "Vali vaba kuupäev ja kellaaeg ning kinnita minutiga." },
+      "visit": { "title": "Tule kohale", "text": "Tule oma ajal — broneering on salvestatud sinu kontole." }
+    }
+  },
+  "prices": {
+    "eyebrow": "Hinnakiri",
+    "title": "Selged ja ausad hinnad",
+    "description": "Kombineeri hooldusi vabalt — broneerimisvorm näitab koguhinda ja kestust.",
+    "categories": {
+      "medical": "Meditsiiniline hooldus",
+      "aesthetic": "Esteetiline viimistlus",
+      "therapy": "Teraapiad"
+    },
+    "categoryHints": {
+      "medical": "Ravi ja ennetus",
+      "aesthetic": "Korrektse välimuse jaoks",
+      "therapy": "Lõõgastus ja nahahooldus"
+    },
+    "cta": "Broneeri aeg",
+    "loadError": "Hindu ei õnnestunud laadida. Proovi hiljem uuesti."
+  },
+  "galleryPreview": {
+    "eyebrow": "Galerii",
+    "title": "Päris tulemused",
+    "description": "Näited stuudios tehtud hooldustest.",
+    "cta": "Ava galerii"
+  },
+  "gallery": {
+    "eyebrow": "Galerii",
+    "title": "Meie tööd",
+    "description": "Päris näited meditsiinilise pediküüri hooldustest ja nende tulemustest.",
+    "empty": "Fotosid veel pole.",
+    "loadError": "Fotosid ei õnnestunud laadida.",
+    "photoAlt": "Hoolduse foto {{n}}",
+    "open": "Ava foto {{n}}",
+    "viewer": "Fotovaatur",
+    "previous": "Eelmine foto",
+    "next": "Järgmine foto"
+  },
+  "contact": {
+    "eyebrow": "Kontakt",
+    "title": "Küsimusi enne visiiti?",
+    "description": "Helista, kirjuta WhatsAppis või saada e-kiri — või broneeri lihtsalt veebis.",
+    "call": "Telefon",
+    "email": "E-post",
+    "whatsappValue": "Saada sõnum",
+    "cta": "Broneeri veebis"
+  },
+  "footer": {
+    "about": "Spetsialiseeritud jalahooldus, mis keskendub meditsiinilisele pediküürile, hügieenile ja jalgade pikaajalisele tervisele.",
+    "explore": "Lehed",
+    "contact": "Kontakt",
+    "madeBy": "Tegi"
+  },
+  "auth": {
+    "eyebrow": "Konto",
+    "welcomeBack": "Tere tulemast tagasi",
+    "loginSubtitle": "Logi sisse, et aegu broneerida ja hallata.",
+    "registerSubtitle": "See võtab minuti — seejärel saad broneerida veebis.",
+    "resetTitle": "Uus parool",
+    "resetSubtitle": "Sisesta uus parool kaks korda.",
+    "asideQuote": "Terved jalad — kerged sammud.",
+    "signIn": "Logi sisse",
+    "register": "Registreeru",
+    "createAccount": "Loo konto",
+    "email": "E-post",
+    "password": "Parool",
+    "confirmPassword": "Korda parooli",
+    "newPassword": "Uus parool",
+    "savePassword": "Salvesta parool",
+    "fullName": "Nimi",
+    "phone": "Telefon",
+    "forgotPassword": "Unustasid parooli?",
+    "resetSent": "Kontrolli e-posti — saatsime parooli lähtestamise lingi.",
+    "passwordUpdated": "Parool on uuendatud.",
+    "signedIn": "Oled sisse logitud.",
+    "signedOut": "Oled välja logitud.",
+    "registered": "Konto on loodud. Tere tulemast!",
+    "checkEmail": "Kontrolli e-posti",
+    "checkEmailHint": "Saatsime kinnituskoodi aadressile {{email}}. Sisesta see allpool või ava kirjas olev link.",
+    "code": "Kinnituskood",
+    "verify": "Kinnita",
+    "errors": {
+      "required": "Kohustuslik väli.",
+      "invalidEmail": "Sisesta korrektne e-posti aadress.",
+      "invalidPhone": "Sisesta korrektne telefoninumber.",
+      "nameTooShort": "Sisesta oma nimi.",
+      "passwordTooShort": "Vähemalt 8 tähemärki.",
+      "passwordsMismatch": "Paroolid ei kattu.",
+      "enterEmailForReset": "Sisesta esmalt e-post ja vajuta siis „Unustasid parooli?”.",
+      "codeInvalid": "Kood on vale või aegunud."
+    }
+  },
+  "booking": {
+    "eyebrow": "Veebibroneering",
+    "title": "Broneeri aeg",
+    "description": "Vali hooldused, vaba aeg ja kinnita — see võtab umbes minuti.",
+    "steps": {
+      "services": "Vali teenused",
+      "datetime": "Kuupäev ja kellaaeg",
+      "time": "Kellaaeg",
+      "details": "Sinu andmed"
+    },
+    "prevMonth": "Eelmine kuu",
+    "nextMonth": "Järgmine kuu",
+    "freeSlots_one": "{{count}} vaba aeg",
+    "freeSlots_other": "{{count}} vaba aega",
+    "noFreeSlots": "Sel päeval vabu aegu pole — vali teine kuupäev.",
+    "slot": {
+      "taken": "Broneeritud",
+      "past": "Möödunud",
+      "mine": "Sinu broneering"
+    },
+    "comment": "Kommentaar",
+    "commentHint": "Valikuline: midagi, mida spetsialist peaks teadma.",
+    "signInPrompt": "Broneeringu kinnitamiseks logi sisse või loo konto. Sinu valik jääb alles.",
+    "signInToBook": "Logi sisse, et broneerida",
+    "summary": "Sinu broneering",
+    "date": "Kuupäev",
+    "time": "Kellaaeg",
+    "noServices": "Teenuseid pole veel valitud",
+    "total": "Kokku",
+    "submit": "Kinnita broneering",
+    "stillNeeded": "Veel vaja: {{items}}",
+    "missing": {
+      "service": "teenus",
+      "time": "kellaaeg"
+    },
+    "afterSubmit": "Broneering ilmub jaotisse „Minu broneeringud”.",
+    "limitReached": "Korraga saab olla kuni {{max}} tulevast broneeringut.",
+    "success": "Broneering on kinnitatud!",
+    "confirmedTitle": "Kohtumiseni!",
+    "confirmedText": "Sinu visiit on broneeritud: {{date}} kell {{time}}.",
+    "mine": {
+      "title": "Minu broneeringud",
+      "empty": "Tulevasi broneeringuid pole.",
+      "cancel": "Tühista broneering",
+      "cancelTitle": "Kas tühistada see broneering?",
+      "cancelled": "Broneering on tühistatud."
+    },
+    "errors": {
+      "slotTaken": "Vabandust, see aeg broneeriti just ära. Palun vali teine.",
+      "limit": "Sul on juba maksimaalne arv tulevasi broneeringuid.",
+      "past": "See aeg on juba möödunud.",
+      "tooFar": "Nii kaugele ette ei saa broneerida.",
+      "services": "Üks valitud teenustest pole enam saadaval.",
+      "hours": "Palun vali aeg lahtiolekuaegade piires.",
+      "generic": "Broneeringut ei õnnestunud salvestada. Proovi uuesti."
+    }
+  },
+  "admin": {
+    "eyebrow": "Stuudio",
+    "title": "Halduspaneel",
+    "loadError": "Andmeid ei õnnestunud laadida.",
+    "nav": {
+      "bookings": "Broneeringud",
+      "services": "Teenused",
+      "gallery": "Galerii",
+      "users": "Kliendid"
+    },
+    "table": {
+      "range": "{{from}}–{{to}} / {{total}}",
+      "prev": "Eelmine leht",
+      "next": "Järgmine leht",
+      "selectAll": "Vali kõik",
+      "selectRow": "Vali rida"
+    },
+    "bookings": {
+      "search": "Otsi nime, e-posti või telefoni järgi",
+      "upcomingOnly": "Ainult tulevased",
+      "when": "Aeg",
+      "client": "Klient",
+      "services": "Teenused",
+      "created": "Loodud",
+      "empty": "Broneeringuid ei leitud.",
+      "deleteTitle_one": "Kas kustutada {{count}} broneering?",
+      "deleteTitle_other": "Kas kustutada {{count}} broneeringut?",
+      "deleteText": "Klient neid broneeringuid enam ei näe. Seda ei saa tagasi võtta.",
+      "deleted": "Kustutatud."
+    },
+    "services": {
+      "hint": "Muudatused ilmuvad kohe hinnakirja ja veebibroneeringusse. Peidetud teenuseid klientidele ei näidata.",
+      "add": "Lisa teenus",
+      "edit": "Muuda teenust",
+      "category": "Kategooria",
+      "name_et": "Nimetus (eesti)",
+      "name_en": "Nimetus (inglise)",
+      "name_ru": "Nimetus (vene)",
+      "price": "Hind, €",
+      "duration": "Kestus, min",
+      "sort": "Järjekord",
+      "active": "Nähtav klientidele",
+      "hidden": "Peidetud",
+      "invalidNumber": "Sisesta korrektne arv.",
+      "saved": "Teenus on salvestatud.",
+      "deleteTitle": "Kas kustutada see teenus?",
+      "deleteText": "Olemasolevad broneeringud jäävad alles. Kaalu pigem teenuse peitmist.",
+      "deleted": "Teenus on kustutatud."
+    },
+    "gallery": {
+      "drop": "Lohista fotod siia või klõpsa valimiseks",
+      "limits": "JPG, PNG või WebP, kuni 10 MB",
+      "uploading": "Laadin üles…",
+      "uploaded_one": "{{count}} foto üles laaditud.",
+      "uploaded_other": "{{count}} fotot üles laaditud.",
+      "rejected_one": "{{count}} fail jäeti vahele (vorming või suurus).",
+      "rejected_other": "{{count}} faili jäeti vahele (vorming või suurus).",
+      "deleteTitle": "Kas kustutada see foto?",
+      "deleteText": "See eemaldatakse avalikust galeriist.",
+      "deleted": "Foto on kustutatud."
+    },
+    "users": {
+      "search": "Otsi kliente",
+      "registered": "Registreeritud",
+      "empty": "Kliente ei leitud."
+    }
+  },
+  "errors": {
+    "title": "Midagi läks valesti",
+    "text": "Palun laadi leht uuesti. Kui probleem püsib, võta meiega telefoni teel ühendust.",
+    "notFound": "Lehte ei leitud",
+    "home": "Avalehele"
+  }
+}

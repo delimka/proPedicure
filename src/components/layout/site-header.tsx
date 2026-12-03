@@ -1,0 +1,143 @@
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { Menu, Phone } from "lucide-react";
+import { BrandLogo } from "@/components/brand/brand-logo";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { useAuth } from "@/features/auth/auth-context";
+import { adminLinks, homeSections, siteConfig } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
+import { AccountMenu } from "./account-menu";
+import { LanguageSwitcher } from "./language-switcher";
+import { ThemeToggle } from "./theme-toggle";
+
+/** One navigation model for desktop and mobile (mobile renders it in a Sheet). */
+export function SiteHeader() {
+  const { t } = useTranslation();
+  const { user, isAdmin, signOut } = useAuth();
+  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => setOpen(false), [location.pathname, location.hash]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const links = [
+    ...homeSections.map((s) => ({ to: `/#${s.id}`, label: t(s.labelKey) })),
+    { to: "/gallery", label: t("nav.gallery") },
+  ];
+
+  const linkClass = "rounded-full px-3.5 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-foreground";
+
+  return (
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b border-transparent transition-[background-color,border-color,box-shadow]",
+        scrolled ? "border-border/70 bg-background/85 shadow-[0_1px_0_hsl(var(--border)/0.4)] backdrop-blur-md" : "bg-background/0",
+      )}
+    >
+      <div className="container flex h-[4.75rem] items-center justify-between gap-4">
+        <Link to="/" aria-label={siteConfig.name} className="rounded-full">
+          <BrandLogo className="hidden sm:inline-flex" />
+          <BrandLogo compact className="sm:hidden" />
+        </Link>
+
+        <nav aria-label={t("nav.main")} className="hidden items-center gap-1 lg:flex">
+          {links.map((l) =>
+            l.to.startsWith("/#") ? (
+              <Link key={l.to} to={l.to} className={linkClass}>
+                {l.label}
+              </Link>
+            ) : (
+              <NavLink key={l.to} to={l.to} className={({ isActive }) => cn(linkClass, isActive && "bg-secondary text-foreground")}>
+                {l.label}
+              </NavLink>
+            ),
+          )}
+        </nav>
+
+        <div className="flex items-center gap-1">
+          <div className="hidden items-center gap-1 md:flex">
+            <LanguageSwitcher />
+            <ThemeToggle />
+            <AccountMenu />
+          </div>
+          <Button asChild size="sm" className="ml-1 hidden h-10 px-5 sm:inline-flex">
+            <Link to="/booking">{t("nav.book")}</Link>
+          </Button>
+
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="lg:hidden" aria-label={t("nav.openMenu")}>
+                <Menu className="size-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="flex w-[88vw] max-w-sm flex-col gap-0 bg-background p-0">
+              <SheetHeader className="border-b p-5 text-left">
+                <SheetTitle asChild>
+                  <span>
+                    <BrandLogo />
+                  </span>
+                </SheetTitle>
+              </SheetHeader>
+              <nav aria-label={t("nav.main")} className="flex flex-col p-3">
+                {links.map((l) => (
+                  <Link key={l.to} to={l.to} className="rounded-xl px-4 py-3 font-serif text-2xl font-medium hover:bg-secondary">
+                    {l.label}
+                  </Link>
+                ))}
+                {user ? (
+                  <Link to="/booking" className="rounded-xl px-4 py-3 font-serif text-2xl font-medium hover:bg-secondary">
+                    {t("nav.myBookings")}
+                  </Link>
+                ) : null}
+                {isAdmin ? (
+                  <div className="mt-3 border-t px-4 pt-4">
+                    <p className="eyebrow mb-2">{t("admin.title")}</p>
+                    <div className="grid grid-cols-2 gap-1">
+                      {adminLinks.map((l) => (
+                        <Link key={l.to} to={l.to} className="rounded-lg px-2 py-2 text-sm hover:bg-secondary">
+                          {t(l.labelKey)}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+              </nav>
+              <div className="mt-auto space-y-3 border-t p-5">
+                <Button asChild size="lg" className="w-full">
+                  <Link to="/booking">{t("nav.book")}</Link>
+                </Button>
+                <div className="flex items-center justify-between">
+                  <a href={siteConfig.phone.href} className="inline-flex items-center gap-2 text-sm font-medium">
+                    <Phone className="size-4 text-primary" /> {siteConfig.phone.display}
+                  </a>
+                  <div className="flex items-center">
+                    <LanguageSwitcher />
+                    <ThemeToggle />
+                  </div>
+                </div>
+                {user ? (
+                  <Button variant="outline" className="w-full" onClick={() => void signOut()}>
+                    {t("nav.signOut")}
+                  </Button>
+                ) : (
+                  <Button asChild variant="outline" className="w-full">
+                    <Link to="/login">{t("nav.signIn")}</Link>
+                  </Button>
+                )}
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}

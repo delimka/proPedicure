@@ -34,3 +34,6 @@ dist-ssr/
 
 # Vercel deployment
 .vercel/
+
+# Local leftovers
+proPedicure-clean.git/

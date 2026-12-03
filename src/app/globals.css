@@ -1,0 +1,136 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/cormorant-garamond";
+@import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 33% 97%;
+    --foreground: 150 25% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 150 25% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 25% 11%;
+    --primary: 145 75% 23%;
+    --primary-foreground: 42 40% 97%;
+    --secondary: 140 24% 92%;
+    --secondary-foreground: 146 45% 18%;
+    --muted: 40 22% 93%;
+    --muted-foreground: 150 8% 36%;
+    --accent: 36 45% 90%;
+    --accent-foreground: 30 30% 22%;
+    --destructive: 0 65% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 146 60% 30%;
+    --border: 40 18% 86%;
+    --input: 40 16% 82%;
+    --ring: 145 60% 32%;
+    --shadow: 150 30% 15%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 155 22% 7%;
+    --foreground: 42 25% 92%;
+    --card: 155 18% 10%;
+    --card-foreground: 42 25% 92%;
+    --popover: 155 18% 10%;
+    --popover-foreground: 42 25% 92%;
+    --primary: 140 42% 62%;
+    --primary-foreground: 155 35% 8%;
+    --secondary: 155 15% 16%;
+    --secondary-foreground: 42 25% 92%;
+    --muted: 155 14% 13%;
+    --muted-foreground: 150 8% 66%;
+    --accent: 36 18% 18%;
+    --accent-foreground: 40 30% 88%;
+    --destructive: 0 62% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 140 45% 55%;
+    --border: 155 12% 18%;
+    --input: 155 12% 24%;
+    --ring: 140 42% 55%;
+    --shadow: 0 0% 0%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif tracking-tight;
+    text-wrap: balance;
+  }
+
+  /* Cormorant defaults to old-style figures; prices and dates read better lining. */
+  .font-serif,
+  h1,
+  h2,
+  h3 {
+    font-variant-numeric: lining-nums;
+  }
+
+  ::selection {
+    @apply bg-primary/20;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-primary;
+  }
+
+  .section {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  /* Soft botanical wash used behind hero / CTA blocks. */
+  .surface-wash {
+    background-image:
+      radial-gradient(60% 70% at 100% 0%, hsl(var(--secondary)) 0%, transparent 70%),
+      radial-gradient(50% 60% at 0% 100%, hsl(var(--accent) / 0.8) 0%, transparent 70%);
+  }
+
+  /* Hero background: soft washes that fade out before the section edges. */
+  .hero-wash {
+    background-image:
+      radial-gradient(45% 60% at 92% 8%, hsl(var(--secondary)) 0%, transparent 100%),
+      radial-gradient(35% 45% at 8% 55%, hsl(var(--accent) / 0.55) 0%, transparent 100%);
+  }
+
+  .arch {
+    border-radius: 999px 999px var(--radius) var(--radius);
+  }
+}

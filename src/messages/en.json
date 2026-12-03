@@ -1,0 +1,308 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "save": "Save",
+    "retry": "Try again",
+    "loadMore": "Load more",
+    "minutes": "min",
+    "backendMissing": "Demo mode: online booking, sign-in and the gallery start working once the Supabase project is connected (see README)."
+  },
+  "nav": {
+    "main": "Main navigation",
+    "about": "About",
+    "services": "Services",
+    "prices": "Prices",
+    "contact": "Contact",
+    "gallery": "Gallery",
+    "book": "Book a visit",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "account": "Account",
+    "myBookings": "My bookings",
+    "language": "Language",
+    "darkMode": "Dark theme",
+    "lightMode": "Light theme",
+    "openMenu": "Open menu"
+  },
+  "hero": {
+    "eyebrow": "Medical pedicure · Keila",
+    "titleLead": "Healthy feet,",
+    "titleAccent": "gentle care.",
+    "subtitle": "Professional foot care focused on prevention and treatment — for diabetic feet, ingrown and fungal nails, and everyday comfort.",
+    "primaryCta": "Book a visit",
+    "secondaryCta": "See prices",
+    "highlights": {
+      "diabetic": "Diabetic foot care",
+      "nails": "Ingrown & fungal nails",
+      "hygiene": "Hygiene first"
+    },
+    "imageAlt": "Medical pedicure treatment",
+    "cardTitle": "Book online",
+    "cardText": "Pick a free time in a minute"
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "Care for every foot",
+    "description": "Treatments tailored to your needs — whether you live with diabetes, struggle with nail problems or simply want expert care.",
+    "book": "Book",
+    "items": {
+      "medical": {
+        "title": "Medical pedicure",
+        "text": "Thorough, hygienic care of nails and skin that keeps feet healthy and comfortable."
+      },
+      "diabetic": {
+        "title": "Diabetic foot care",
+        "text": "Careful, gentle treatment for sensitive feet, with attention to the smallest changes."
+      },
+      "ingrown": {
+        "title": "Ingrown nails",
+        "text": "Relieves pain and pressure and helps the nail grow in the right direction."
+      },
+      "fungal": {
+        "title": "Fungal nails",
+        "text": "Cleaning and care of affected nails, with advice for home care between visits."
+      }
+    }
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "Foot care with a medical approach",
+    "body": "I specialise in professional foot care, focusing on preventing and treating foot problems. Treatments are tailored to people with specific medical needs such as diabetes, nail disorders and skin conditions.",
+    "points": {
+      "individual": "A plan tailored to your feet and health",
+      "medical": "Prevention as well as treatment",
+      "comfort": "A calm, clean and comfortable visit"
+    },
+    "imageAlt": "Well-groomed feet after a pedicure",
+    "quote": "Healthy feet — easy steps."
+  },
+  "process": {
+    "eyebrow": "How it works",
+    "title": "Three simple steps",
+    "steps": {
+      "choose": { "title": "Choose", "text": "Pick the services you need and see the price straight away." },
+      "confirm": { "title": "Book", "text": "Choose a free date and time and confirm in a minute." },
+      "visit": { "title": "Visit", "text": "Come in at your time — your booking is saved in your account." }
+    }
+  },
+  "prices": {
+    "eyebrow": "Price list",
+    "title": "Clear, honest prices",
+    "description": "Combine treatments freely — the booking form shows the total and the duration.",
+    "categories": {
+      "medical": "Medical care",
+      "aesthetic": "Aesthetic finish",
+      "therapy": "Therapies"
+    },
+    "categoryHints": {
+      "medical": "Treatment and prevention",
+      "aesthetic": "For a neat look",
+      "therapy": "Relaxation and skin care"
+    },
+    "cta": "Book a visit",
+    "loadError": "Prices could not be loaded. Please try again later."
+  },
+  "galleryPreview": {
+    "eyebrow": "Gallery",
+    "title": "Real results",
+    "description": "Examples of treatments carried out in the studio.",
+    "cta": "Open gallery"
+  },
+  "gallery": {
+    "eyebrow": "Gallery",
+    "title": "Our work",
+    "description": "Real examples of medical pedicure treatments and their results.",
+    "empty": "No photos yet.",
+    "loadError": "Photos could not be loaded.",
+    "photoAlt": "Treatment photo {{n}}",
+    "open": "Open photo {{n}}",
+    "viewer": "Photo viewer",
+    "previous": "Previous photo",
+    "next": "Next photo"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Questions before your visit?",
+    "description": "Call, message on WhatsApp or write an e-mail — or simply book online.",
+    "call": "Phone",
+    "email": "E-mail",
+    "whatsappValue": "Send a message",
+    "cta": "Book online"
+  },
+  "footer": {
+    "about": "Specialised foot care focused on medical pedicure, hygiene and long-term foot health.",
+    "explore": "Explore",
+    "contact": "Contact",
+    "madeBy": "Made by"
+  },
+  "auth": {
+    "eyebrow": "Account",
+    "welcomeBack": "Welcome back",
+    "loginSubtitle": "Sign in to book and manage your visits.",
+    "registerSubtitle": "It takes a minute — then you can book online.",
+    "resetTitle": "New password",
+    "resetSubtitle": "Enter your new password twice.",
+    "asideQuote": "Healthy feet — easy steps.",
+    "signIn": "Sign in",
+    "register": "Register",
+    "createAccount": "Create account",
+    "email": "E-mail",
+    "password": "Password",
+    "confirmPassword": "Repeat password",
+    "newPassword": "New password",
+    "savePassword": "Save password",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "forgotPassword": "Forgot password?",
+    "resetSent": "Check your e-mail for a link to reset your password.",
+    "passwordUpdated": "Password updated.",
+    "signedIn": "Signed in.",
+    "signedOut": "Signed out.",
+    "registered": "Account created. Welcome!",
+    "checkEmail": "Check your e-mail",
+    "checkEmailHint": "We sent a confirmation code to {{email}}. Enter it below or open the link in the e-mail.",
+    "code": "Confirmation code",
+    "verify": "Confirm",
+    "errors": {
+      "required": "Required field.",
+      "invalidEmail": "Enter a valid e-mail address.",
+      "invalidPhone": "Enter a valid phone number.",
+      "nameTooShort": "Enter your name.",
+      "passwordTooShort": "At least 8 characters.",
+      "passwordsMismatch": "Passwords do not match.",
+      "enterEmailForReset": "Enter your e-mail first, then press “Forgot password?”.",
+      "codeInvalid": "The code is incorrect or expired."
+    }
+  },
+  "booking": {
+    "eyebrow": "Online booking",
+    "title": "Book a visit",
+    "description": "Choose treatments, a free time and confirm — it takes about a minute.",
+    "steps": {
+      "services": "Choose services",
+      "datetime": "Date and time",
+      "time": "Time",
+      "details": "Your details"
+    },
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "freeSlots_one": "{{count}} free time",
+    "freeSlots_other": "{{count}} free times",
+    "noFreeSlots": "No free times on this day — please choose another date.",
+    "slot": {
+      "taken": "Booked",
+      "past": "Already passed",
+      "mine": "Your booking"
+    },
+    "comment": "Comment",
+    "commentHint": "Optional: anything the specialist should know.",
+    "signInPrompt": "Sign in or create an account to confirm your booking. Your selection is kept.",
+    "signInToBook": "Sign in to book",
+    "summary": "Your booking",
+    "date": "Date",
+    "time": "Time",
+    "noServices": "No services selected yet",
+    "total": "Total",
+    "submit": "Confirm booking",
+    "stillNeeded": "Still needed: {{items}}",
+    "missing": {
+      "service": "a service",
+      "time": "a time"
+    },
+    "afterSubmit": "Your booking will appear under “My bookings”.",
+    "limitReached": "You can have up to {{max}} upcoming bookings.",
+    "success": "Booking confirmed!",
+    "confirmedTitle": "See you soon!",
+    "confirmedText": "Your visit is booked for {{date}} at {{time}}.",
+    "mine": {
+      "title": "My bookings",
+      "empty": "No upcoming bookings.",
+      "cancel": "Cancel booking",
+      "cancelTitle": "Cancel this booking?",
+      "cancelled": "Booking cancelled."
+    },
+    "errors": {
+      "slotTaken": "Sorry, this time was just booked. Please choose another one.",
+      "limit": "You already have the maximum number of upcoming bookings.",
+      "past": "This time has already passed.",
+      "tooFar": "Bookings can only be made a limited time in advance.",
+      "services": "One of the selected services is no longer available.",
+      "hours": "Please choose a time within opening hours.",
+      "generic": "The booking could not be saved. Please try again."
+    }
+  },
+  "admin": {
+    "eyebrow": "Studio",
+    "title": "Admin panel",
+    "loadError": "Data could not be loaded.",
+    "nav": {
+      "bookings": "Bookings",
+      "services": "Services",
+      "gallery": "Gallery",
+      "users": "Clients"
+    },
+    "table": {
+      "range": "{{from}}–{{to}} of {{total}}",
+      "prev": "Previous page",
+      "next": "Next page",
+      "selectAll": "Select all",
+      "selectRow": "Select row"
+    },
+    "bookings": {
+      "search": "Search by name, e-mail or phone",
+      "upcomingOnly": "Upcoming only",
+      "when": "When",
+      "client": "Client",
+      "services": "Services",
+      "created": "Created",
+      "empty": "No bookings found.",
+      "deleteTitle_one": "Delete {{count}} booking?",
+      "deleteTitle_other": "Delete {{count}} bookings?",
+      "deleteText": "The client will no longer see these bookings. This cannot be undone.",
+      "deleted": "Deleted."
+    },
+    "services": {
+      "hint": "Changes appear immediately in the price list and in online booking. Hidden services are not shown to clients.",
+      "add": "Add service",
+      "edit": "Edit service",
+      "category": "Category",
+      "name_et": "Name (Estonian)",
+      "name_en": "Name (English)",
+      "name_ru": "Name (Russian)",
+      "price": "Price, €",
+      "duration": "Duration, min",
+      "sort": "Order",
+      "active": "Visible to clients",
+      "hidden": "Hidden",
+      "invalidNumber": "Enter a valid number.",
+      "saved": "Service saved.",
+      "deleteTitle": "Delete this service?",
+      "deleteText": "Existing bookings keep their record. Consider hiding the service instead.",
+      "deleted": "Service deleted."
+    },
+    "gallery": {
+      "drop": "Drop photos here or click to choose",
+      "limits": "JPG, PNG or WebP, up to 10 MB each",
+      "uploading": "Uploading…",
+      "uploaded_one": "{{count}} photo uploaded.",
+      "uploaded_other": "{{count}} photos uploaded.",
+      "rejected_one": "{{count}} file skipped (format or size).",
+      "rejected_other": "{{count}} files skipped (format or size).",
+      "deleteTitle": "Delete this photo?",
+      "deleteText": "It will be removed from the public gallery.",
+      "deleted": "Photo deleted."
+    },
+    "users": {
+      "search": "Search clients",
+      "registered": "Registered",
+      "empty": "No clients found."
+    }
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "text": "Please reload the page. If the problem persists, contact us by phone.",
+    "notFound": "Page not found",
+    "home": "To the home page"
+  }
+}
