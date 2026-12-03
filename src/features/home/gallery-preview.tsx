@@ -1,23 +1,53 @@
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight } from "lucide-react";
-import collage from "@/assets/photos/treatment-collage.jpg";
-import result from "@/assets/photos/pedicure-result.jpg";
-import { Reveal } from "@/components/motion/reveal";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLatestPhotos } from "@/features/gallery/api";
+import { PhotoLightbox } from "@/features/gallery/photo-lightbox";
+
+const PHOTO_COUNT = 10;
+const slideClass =
+  "aspect-[4/5] shrink-0 basis-[78%] snap-start sm:basis-[45%] lg:basis-[calc((100%-3rem)/4)]";
 
 export function GalleryPreview() {
   const { t } = useTranslation();
-  const { data, isLoading } = useLatestPhotos(5);
-  const photos = (data?.length ? data.map((p) => p.image_url) : [collage, result]).slice(0, 5);
-  const mosaic = photos.length >= 5;
-  const layout = mosaic ? ["md:col-span-2 md:row-span-2", "", "", "", ""] : [];
+  const { data, isLoading } = useLatestPhotos(PHOTO_COUNT);
+  const photos = data ?? [];
+  const track = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState({ start: 0, size: 1 });
+  const [open, setOpen] = useState<number | null>(null);
+
+  const measure = useCallback(() => {
+    const el = track.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setProgress({
+      start: max > 0 ? el.scrollLeft / el.scrollWidth : 0,
+      size: el.scrollWidth > 0 ? el.clientWidth / el.scrollWidth : 1,
+    });
+  }, []);
+
+  useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure, photos.length]);
+
+  const scrollBy = (direction: 1 | -1) => {
+    const el = track.current;
+    if (el) el.scrollBy({ left: direction * el.clientWidth * 0.9, behavior: "smooth" });
+  };
+
+  if (!isLoading && photos.length === 0) return null;
+
+  const atStart = progress.start <= 0.001;
+  const atEnd = progress.start + progress.size >= 0.999;
 
   return (
-    <section className="section">
+    <section className="section overflow-hidden">
       <div className="container">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
@@ -26,43 +56,74 @@ export function GalleryPreview() {
             title={t("galleryPreview.title")}
             description={t("galleryPreview.description")}
           />
-          <Button asChild variant="outline" size="lg">
-            <Link to="/gallery">
-              {t("galleryPreview.cta")} <ArrowRight />
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="icon"
+              className="hidden sm:inline-flex"
+              onClick={() => scrollBy(-1)}
+              disabled={atStart}
+              aria-label={t("gallery.previous")}
+            >
+              <ChevronLeft />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              className="hidden sm:inline-flex"
+              onClick={() => scrollBy(1)}
+              disabled={atEnd}
+              aria-label={t("gallery.next")}
+            >
+              <ChevronRight />
+            </Button>
+            <Button asChild variant="outline" size="lg" className="sm:ml-2">
+              <Link to="/gallery">
+                {t("galleryPreview.cta")} <ArrowRight />
+              </Link>
+            </Button>
+          </div>
         </div>
 
         <div
-          className={
-            mosaic || isLoading
-              ? "mt-12 grid auto-rows-[180px] grid-cols-2 gap-4 sm:auto-rows-[220px] md:grid-cols-4"
-              : "mt-12 grid auto-rows-[260px] gap-4 sm:grid-cols-2 md:auto-rows-[380px]"
-          }
+          ref={track}
+          onScroll={measure}
+          className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {isLoading
-            ? Array.from({ length: 5 }).map((_, i) => (
-                <Skeleton
-                  key={i}
-                  className={`rounded-3xl ${i === 0 ? "md:col-span-2 md:row-span-2" : ""}`}
-                />
+            ? Array.from({ length: 4 }).map((_, i) => (
+                <Skeleton key={i} className={`rounded-3xl ${slideClass}`} />
               ))
-            : photos.map((src, i) => (
-                <Reveal
-                  key={src}
-                  delay={i * 0.06}
-                  className={`overflow-hidden rounded-3xl bg-muted ${layout[i] ?? ""}`}
+            : photos.map((photo, i) => (
+                <button
+                  key={photo.id}
+                  type="button"
+                  onClick={() => setOpen(i)}
+                  aria-label={t("gallery.open", { n: i + 1 })}
+                  className={`group overflow-hidden rounded-3xl bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${slideClass}`}
                 >
                   <img
-                    src={src}
+                    src={photo.image_url}
                     alt={t("gallery.photoAlt", { n: i + 1 })}
                     loading="lazy"
-                    className="size-full object-cover transition-transform duration-700 hover:scale-105"
+                    decoding="async"
+                    className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                </Reveal>
+                </button>
               ))}
         </div>
+
+        {!atStart || !atEnd ? (
+          <div className="mt-6 h-1 overflow-hidden rounded-full bg-border">
+            <div
+              className="h-full rounded-full bg-primary transition-[margin] duration-150"
+              style={{ width: `${progress.size * 100}%`, marginLeft: `${progress.start * 100}%` }}
+            />
+          </div>
+        ) : null}
       </div>
+
+      <PhotoLightbox photos={photos} index={open} onIndexChange={setOpen} />
     </section>
   );
 }

@@ -137,7 +137,7 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Questions before your visit?",
-    "description": "Call, message on WhatsApp or write an e-mail — or simply book online.",
+    "description": "You can book online, but you can always call or message on WhatsApp as well. Happy to answer any questions.",
     "call": "Phone",
     "email": "E-mail",
     "whatsappValue": "Send a message",
@@ -147,13 +147,17 @@
     "findTitle": "How to find us",
     "findText": "We are in the centre of Keila, inside Keila Ilukeskus. Clients come to us from Keila and the area around it: Keila parish, Paldiski, Saue, Laagri, Harku and Lääne-Harju.",
     "openMap": "Open in Google Maps",
-    "mapTitle": "Keila Ilukeskus on the map"
+    "mapTitle": "Keila Ilukeskus on the map",
+    "orCall": "You can always call or message too:",
+    "callNow": "Call"
   },
   "footer": {
     "about": "Pedicure and medical pedicure in Keila: well-groomed feet, hygiene and long-term foot health.",
     "explore": "Explore",
     "contact": "Contact",
-    "madeBy": "Made by"
+    "madeBy": "Made by",
+    "rights": "All rights reserved.",
+    "call": "Call"
   },
   "auth": {
     "eyebrow": "Account",
@@ -342,5 +346,11 @@
       "title": "Gallery",
       "description": "Photos of pedicure and foot care work at Keila Terved Jalad."
     }
+  },
+  "manicure": {
+    "eyebrow": "Also",
+    "title": "Manicure too",
+    "text": "Besides pedicure, I also do manicures. Call or message me on WhatsApp to ask about a free time and the price.",
+    "imageAlt": "Manicure at Keila Terved Jalad"
   }
 }

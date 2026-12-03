@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Droplets, Footprints, HeartPulse, Scissors, Sparkles } from "lucide-react";
+import hardwarePedicure from "@/assets/photos/hardware-pedicure.webp";
+import heelCare from "@/assets/photos/heel-care.webp";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/layout/section-heading";
 
 const items = [
-  { key: "classic", icon: Sparkles, span: "lg:col-span-3" },
-  { key: "medical", icon: Footprints, span: "lg:col-span-3" },
+  { key: "classic", icon: Sparkles, span: "lg:col-span-3", image: hardwarePedicure },
+  { key: "medical", icon: Footprints, span: "lg:col-span-3", image: heelCare },
   { key: "diabetic", icon: HeartPulse, span: "lg:col-span-2" },
   { key: "ingrown", icon: Scissors, span: "lg:col-span-2" },
   { key: "fungal", icon: Droplets, span: "sm:col-span-2 lg:col-span-2" },
@@ -24,15 +26,27 @@ export function ServicesSection() {
           description={t("services.description")}
         />
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
-          {items.map(({ key, icon: Icon, span }, index) => (
+          {items.map(({ key, icon: Icon, span, ...rest }, index) => (
             <Reveal as="li" key={key} delay={index * 0.07} className={span}>
               <Link
                 to="/booking"
-                className="group flex h-full flex-col rounded-[1.75rem] border bg-card p-7 shadow-soft transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift"
+                className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border bg-card p-7 shadow-soft transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift"
               >
-                <span className="mb-8 grid size-14 place-items-center rounded-2xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Icon className="size-6" />
-                </span>
+                {"image" in rest ? (
+                  <div className="-mx-7 -mt-7 mb-7 aspect-[16/9] overflow-hidden">
+                    <img
+                      src={rest.image}
+                      alt={t(`services.items.${key}.title`)}
+                      loading="lazy"
+                      decoding="async"
+                      className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                ) : (
+                  <span className="mb-8 grid size-14 place-items-center rounded-2xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                    <Icon className="size-6" />
+                  </span>
+                )}
                 <h3 className="text-2xl font-semibold">{t(`services.items.${key}.title`)}</h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {t(`services.items.${key}.text`)}

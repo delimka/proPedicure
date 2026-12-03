@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CalendarCheck, HeartPulse, ShieldCheck, Sparkles } from "lucide-react";
-import collage from "@/assets/photos/treatment-collage.jpg";
+import heroPhoto from "@/assets/photos/pedicure-sage.webp";
+import { CallOrMessage } from "@/components/contact/call-or-message";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { Button } from "@/components/ui/button";
 
@@ -58,6 +59,9 @@ export function HeroSection() {
               <Link to="/#prices">{t("hero.secondaryCta")}</Link>
             </Button>
           </motion.div>
+          <motion.div {...fade(0.28)}>
+            <CallOrMessage className="mt-5" />
+          </motion.div>
           <motion.ul {...fade(0.32)} className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
             {highlights.map(({ icon: Icon, label }) => (
               <li
@@ -78,8 +82,10 @@ export function HeroSection() {
         >
           <div className="arch relative aspect-[4/5] overflow-hidden border-[10px] border-card bg-muted shadow-lift">
             <img
-              src={collage}
+              src={heroPhoto}
               alt={t("hero.imageAlt")}
+              width={1000}
+              height={1500}
               className="size-full object-cover"
               {...{ fetchpriority: "high" }}
             />

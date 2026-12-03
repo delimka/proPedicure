@@ -1,6 +1,7 @@
 import { Suspense, useEffect } from "react";
 import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import { PageLoader } from "@/components/feedback/page-loader";
+import { revealAllSections } from "@/components/layout/deferred-sections";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 
@@ -9,11 +10,20 @@ function HashScroller() {
   useEffect(() => {
     if (!hash) return;
     const id = decodeURIComponent(hash.slice(1));
-    const timer = window.setTimeout(
-      () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }),
-      60,
-    );
-    return () => window.clearTimeout(timer);
+    revealAllSections();
+    const started = performance.now();
+    let frame = 0;
+    const scrollWhenReady = () => {
+      const target = document.getElementById(id);
+      const pending = document.querySelector("[data-deferred]");
+      if (target && (!pending || performance.now() - started > 2000)) {
+        target.scrollIntoView({ behavior: "smooth" });
+      } else if (performance.now() - started < 2500) {
+        frame = requestAnimationFrame(scrollWhenReady);
+      }
+    };
+    frame = requestAnimationFrame(scrollWhenReady);
+    return () => cancelAnimationFrame(frame);
   }, [hash, pathname]);
   return null;
 }

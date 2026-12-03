@@ -137,7 +137,7 @@
   "contact": {
     "eyebrow": "Kontakt",
     "title": "Küsimusi enne visiiti?",
-    "description": "Helista, kirjuta WhatsAppis või saada e-kiri — või broneeri lihtsalt veebis.",
+    "description": "Aja saab broneerida veebis, aga võid alati ka helistada või kirjutada WhatsAppi. Vastan hea meelega kõigile küsimustele.",
     "call": "Telefon",
     "email": "E-post",
     "whatsappValue": "Saada sõnum",
@@ -147,13 +147,17 @@
     "findTitle": "Kuidas meid leida",
     "findText": "Asume Keila kesklinnas, Keila Ilukeskuses. Ootame kliente Keilast ja lähiümbrusest: Keila vallast, Paldiskist, Sauelt, Laagrist, Harku vallast ja Lääne-Harju vallast.",
     "openMap": "Ava Google Mapsis",
-    "mapTitle": "Keila Ilukeskus kaardil"
+    "mapTitle": "Keila Ilukeskus kaardil",
+    "orCall": "Võid alati ka helistada või kirjutada:",
+    "callNow": "Helista"
   },
   "footer": {
     "about": "Pediküür ja meditsiiniline pediküür Keilas: hoolitsetud välimus, hügieen ja jalgade pikaajaline tervis.",
     "explore": "Lehed",
     "contact": "Kontakt",
-    "madeBy": "Tegi"
+    "madeBy": "Tegi",
+    "rights": "Kõik õigused kaitstud.",
+    "call": "Helista"
   },
   "auth": {
     "eyebrow": "Konto",
@@ -342,5 +346,11 @@
       "title": "Tööde galerii",
       "description": "Fotod pediküüri ja jalaravi töödest Keila Terved Jalad stuudios."
     }
+  },
+  "manicure": {
+    "eyebrow": "Lisaks",
+    "title": "Teen ka maniküüri",
+    "text": "Lisaks pediküürile saab minu juures teha ka maniküüri. Vaba aja ja hinna kohta küsi julgelt telefoni või WhatsAppi teel.",
+    "imageAlt": "Maniküür Keila Terved Jalad stuudios"
   }
 }

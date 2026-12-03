@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { CalendarCheck, CheckCircle2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { CallOrMessage } from "@/components/contact/call-or-message";
 import { BackendNotice } from "@/components/feedback/backend-notice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -167,6 +168,8 @@ export function BookingFlow() {
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
       <div className="space-y-6">
         {!env.isBackendConfigured ? <BackendNotice /> : null}
+
+        <CallOrMessage className="rounded-2xl border bg-card px-5 py-4 shadow-soft" />
 
         {confirmed ? (
           <div

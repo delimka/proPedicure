@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Check } from "lucide-react";
-import result from "@/assets/photos/pedicure-result.jpg";
+import aboutPhoto from "@/assets/photos/medical-pedicure.webp";
 import { Reveal } from "@/components/motion/reveal";
 
 export function AboutSection() {
@@ -17,7 +17,7 @@ export function AboutSection() {
         <Reveal className="relative order-2 lg:order-1">
           <div className="relative overflow-hidden rounded-[2rem] shadow-lift">
             <img
-              src={result}
+              src={aboutPhoto}
               alt={t("about.imageAlt")}
               loading="lazy"
               className="aspect-[4/3] w-full object-cover"
