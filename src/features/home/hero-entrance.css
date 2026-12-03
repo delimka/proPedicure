@@ -1,7 +1,25 @@
+.hero-foot-stroke {
+  stroke-dasharray: 1;
+  animation: hero-foot-in var(--draw-duration) cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--draw-delay) - var(--hero-offset, 0s)) both;
+}
+
+/* starts when the foot has finished drawing (last stroke ends at 2.05s) */
 .hero-title-underline path {
   stroke-dasharray: 1;
   animation: hero-underline-in 1.15s cubic-bezier(0.22, 1, 0.36, 1)
-    calc(0.3s - var(--hero-offset, 0s)) both;
+    calc(2.05s - var(--hero-offset, 0s)) both;
+}
+
+@keyframes hero-foot-in {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
 
 @keyframes hero-underline-in {
@@ -16,6 +34,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-foot-stroke {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
   .hero-title-underline path {
     animation: none;
     opacity: 0.45;

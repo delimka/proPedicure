@@ -34,17 +34,17 @@ export function HeroSection() {
       className="hero-opening hero-wash relative -mt-[4.75rem] overflow-hidden pt-[4.75rem]"
       style={{ "--hero-offset": `${entranceOffset}s` } as CSSProperties}
     >
-      <div className="container relative grid items-center gap-14 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
+      <div className="container relative grid items-center gap-14 py-10 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
         <div className="max-w-2xl">
-          <div className="eyebrow mb-5 flex items-center gap-3 font-sans tracking-[0.22em]">
-            <HeroFootDrawing className="h-14 w-11 shrink-0 text-primary" />
+          <div className="eyebrow mb-5 flex items-center gap-4 font-sans tracking-[0.22em]">
+            <HeroFootDrawing className="h-32 w-[6.22rem] shrink-0 text-primary sm:h-40 sm:w-[7.78rem]" />
             <span>{t("hero.eyebrow")}</span>
           </div>
           <HeroHeadline lead={t("hero.titleLead")} accent={t("hero.titleAccent")} />
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground sm:mt-6">
             {t("hero.subtitle")}
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3 sm:mt-9">
             <Button asChild size="lg">
               <Link to="/booking">
                 {t("hero.primaryCta")} <ArrowRight />
@@ -54,8 +54,8 @@ export function HeroSection() {
               <Link to="/#prices">{t("hero.secondaryCta")}</Link>
             </Button>
           </div>
-          <CallOrMessage className="mt-5" />
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
+          <CallOrMessage compact className="mt-5" />
+          <ul className="mt-10 hidden flex-wrap gap-x-6 gap-y-3 sm:flex">
             {highlights.map(({ icon: Icon, label }) => (
               <li
                 key={label}

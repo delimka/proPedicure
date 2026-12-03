@@ -3,7 +3,7 @@ import { MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-export function CallOrMessage({ className }: { className?: string }) {
+export function CallOrMessage({ className, compact }: { className?: string; compact?: boolean }) {
   const { t } = useTranslation();
   return (
     <p
@@ -12,7 +12,7 @@ export function CallOrMessage({ className }: { className?: string }) {
         className,
       )}
     >
-      <span>{t("contact.orCall")}</span>
+      {!compact && <span>{t("contact.orCall")}</span>}
       <a
         href={siteConfig.phone.href}
         className="inline-flex items-center gap-1.5 font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline"
