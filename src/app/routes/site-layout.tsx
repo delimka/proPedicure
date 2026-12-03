@@ -57,7 +57,7 @@ export function SiteLayout() {
       <SiteFooter />
       {import.meta.env.SSR ? null : (
         <>
-          <ScrollRestoration getKey={(location) => location.pathname} />
+          <ScrollRestoration />
           <HashScroller />
           <LanguageSync />
         </>
