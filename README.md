@@ -100,4 +100,8 @@ That's enough to see the site in demo mode. To make booking and the admin panel 
 
 ## Deploying
 
-The site is a static Vite build, so any static host works. `vercel.json` already contains the SPA rewrites. Automatic deploys from `main` are switched off for now and will be turned back on when the new version goes live.
+The site is a static Vite build hosted on Vercel; every push to `main` deploys.
+
+1. Import the repo in Vercel (framework: Vite) and add the environment variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and, once there is a custom domain, `VITE_SITE_URL`.
+2. In Supabase → Authentication → URL Configuration set **Site URL** to the production address and add `https://<domain>/**` to the redirect URLs.
+3. Free Supabase projects pause after a week without traffic. `.github/workflows/keep-supabase-awake.yml` pings the database every two days; add `SUPABASE_URL` and `SUPABASE_ANON_KEY` as GitHub Actions secrets for it.
