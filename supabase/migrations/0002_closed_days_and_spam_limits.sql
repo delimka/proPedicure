@@ -43,6 +43,31 @@ begin
 end;
 $$;
 
+-- +372 and 7-8 digits: mobile 5x / 81 / 82, landline 3, 4, 6, 7
+create or replace function public.normalize_estonian_phone(p_phone text)
+returns text
+language plpgsql
+immutable
+as $$
+declare
+  d text := regexp_replace(coalesce(p_phone, ''), '[\s()-]', '', 'g');
+begin
+  if d !~ '^\+?\d+$' then
+    return null;
+  end if;
+  d := ltrim(d, '+');
+  if d like '00372%' then
+    d := substr(d, 6);
+  elsif d like '372%' and char_length(d) >= 10 then
+    d := substr(d, 4);
+  end if;
+  if d ~ '^(5\d{6,7}|8[12]\d{6}|[3467]\d{6})$' then
+    return '+372' || d;
+  end if;
+  return null;
+end;
+$$;
+
 create or replace function public.validate_booking()
 returns trigger
 language plpgsql
@@ -78,6 +103,16 @@ begin
   end if;
 
   if not public.is_admin() then
+    -- an e-mail and an Estonian phone number are required
+    new.phone := public.normalize_estonian_phone(new.phone);
+    if new.phone is null then
+      raise exception 'invalid_phone' using errcode = 'P0001';
+    end if;
+    new.email := lower(trim(coalesce(new.email, '')));
+    if new.email !~ '^[^\s@]+@[^\s@]+\.[^\s@]{2,}$' then
+      raise exception 'invalid_email' using errcode = 'P0001';
+    end if;
+
     -- max 2 upcoming per account (guests: per phone)
     if new.user_id is not null then
       perform pg_advisory_xact_lock(hashtext(new.user_id::text));
@@ -115,14 +150,9 @@ as $$
 declare
   token uuid := gen_random_uuid();
   client text := public.request_client_hash();
-  digits text := regexp_replace(coalesce(p_phone, ''), '\D', '', 'g');
   link text := '(https?://|www\.)';
   recent integer;
 begin
-  if char_length(digits) not between 7 and 15 then
-    raise exception 'invalid_phone' using errcode = 'P0001';
-  end if;
-
   if coalesce(p_name, '') !~ '[^[:digit:][:punct:][:space:]]'
      or coalesce(p_name, '') ~* link
      or coalesce(p_comment, '') ~* link then

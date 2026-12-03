@@ -36,6 +36,7 @@ import {
   normalizeTime,
   slotStatuses,
 } from "./schedule";
+import { normalizeEstonianPhone } from "./estonian-phone";
 import { ServicePicker } from "./service-picker";
 import { TimeSlotPicker } from "./time-slot-picker";
 
@@ -46,8 +47,13 @@ const detailsSchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(/^\+?[0-9 ()-]{6,20}$/, "auth.errors.invalidPhone"),
-  email: z.union([z.literal(""), z.string().trim().email("auth.errors.invalidEmail").max(254)]),
+    .refine((value) => normalizeEstonianPhone(value) !== null, "booking.errors.estonianPhone"),
+  email: z
+    .string()
+    .trim()
+    .min(1, "auth.errors.required")
+    .email("auth.errors.invalidEmail")
+    .max(254),
   comment: z.string().trim().max(1000),
   website: z.string().max(0).optional(),
 });
@@ -157,7 +163,7 @@ export function BookingFlow() {
           service_ids: draft.serviceIds,
           name: details.name,
           email: details.email,
-          phone: details.phone,
+          phone: normalizeEstonianPhone(details.phone) ?? details.phone,
           comment: details.comment,
         },
         callbacks,
@@ -170,7 +176,7 @@ export function BookingFlow() {
           p_service_ids: draft.serviceIds,
           p_name: details.name,
           p_email: details.email,
-          p_phone: details.phone,
+          p_phone: normalizeEstonianPhone(details.phone) ?? details.phone,
           p_comment: details.comment,
         },
         callbacks,
@@ -267,7 +273,7 @@ export function BookingFlow() {
             <div className="sm:col-span-2">
               <FormField
                 id="b-email"
-                label={t("booking.emailOptional")}
+                label={t("auth.email")}
                 hint={t("booking.emailHint")}
                 error={form.formState.errors.email?.message}
               >

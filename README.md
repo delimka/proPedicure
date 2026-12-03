@@ -12,7 +12,7 @@ I first built it quickly to get the studio online. Later I rebuilt it properly a
 
 - Browse services and prices in Estonian (default), English, and Russian.
 - Read a page for each treatment (pedicure, medical pedicure, diabetic foot, ingrown nails, nail fungus, corns and calluses) with what happens at the visit, prices and common questions.
-- Book online in three steps: pick treatments, pick a free date and time, leave a name and phone number. **No registration needed.**
+- Book online in three steps: pick treatments, pick a free date and time, leave a name, an Estonian phone number and an e-mail. **No registration needed.**
 - The booking is remembered on that device, so the client can see it and cancel it later.
 - Occupied times update live. Two people can never book the same slot, because the database enforces it.
 - Light theme by default with an optional dark one, and it works well on phones.

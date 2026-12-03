@@ -259,11 +259,11 @@
       "generic": "Broneeringut ei õnnestunud salvestada. Proovi uuesti.",
       "closed": "Sel päeval vastuvõttu ei ole. Palun vali teine päev.",
       "tooMany": "Broneeringut ei õnnestunud teha. Palun helista või kirjuta WhatsAppi, aitame hea meelega.",
-      "tooFast": "Palun kontrolli andmeid ja proovi mõne sekundi pärast uuesti."
+      "tooFast": "Palun kontrolli andmeid ja proovi mõne sekundi pärast uuesti.",
+      "estonianPhone": "Sisesta Eesti telefoninumber, näiteks +372 5123 4567."
     },
-    "emailOptional": "E-post (valikuline)",
-    "emailHint": "Ainult siis, kui soovite vastust e-postiga.",
-    "guestNote": "Kontot pole vaja — muudatuste korral helistame teile.",
+    "emailHint": "Vajame seda, et saaksime muudatuste korral sinuga ühendust võtta.",
+    "guestNote": "Kontot pole vaja. Muudatuste korral võtame sinuga ühendust.",
     "haveAccount": "On konto? Logi sisse"
   },
   "admin": {
