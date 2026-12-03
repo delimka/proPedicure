@@ -256,7 +256,10 @@
       "tooFar": "Bookings can only be made a limited time in advance.",
       "services": "One of the selected services is no longer available.",
       "hours": "Please choose a time within opening hours.",
-      "generic": "The booking could not be saved. Please try again."
+      "generic": "The booking could not be saved. Please try again.",
+      "closed": "There are no appointments on this day. Please pick another day.",
+      "tooMany": "The booking could not be made. Please call or send a WhatsApp message and we will gladly help.",
+      "tooFast": "Please check your details and try again in a few seconds."
     },
     "emailOptional": "E-mail (optional)",
     "emailHint": "Only if you want a reply by e-mail.",
@@ -271,7 +274,8 @@
       "bookings": "Bookings",
       "services": "Services",
       "gallery": "Gallery",
-      "users": "Clients"
+      "users": "Clients",
+      "daysOff": "Closed days"
     },
     "table": {
       "range": "{{from}}–{{to}} of {{total}}",
@@ -328,6 +332,21 @@
       "search": "Search clients",
       "registered": "Registered",
       "empty": "No clients found."
+    },
+    "daysOff": {
+      "title": "Closed days",
+      "hint": "Click a day to close it or open it again. Clients cannot book online on closed days.",
+      "closed": "Closed",
+      "open": "Open",
+      "bookings_one": "{{count}} booking",
+      "bookings_other": "{{count}} bookings",
+      "hasBookings": "This day already has bookings. They stay, so please let the clients know.",
+      "closedSaved": "Day closed.",
+      "openedSaved": "Day opened.",
+      "upcoming": "Upcoming closed days",
+      "none": "No closed days set.",
+      "reopen": "Open again",
+      "missingTable": "The closed days table is missing. Run migration 0002 in Supabase."
     }
   },
   "errors": {

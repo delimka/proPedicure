@@ -54,18 +54,28 @@ export function countUpcoming(
   return bookings.filter((b) => isUpcoming(b, now)).length;
 }
 
-export function isSelectableDay(day: Date, now = new Date()): boolean {
+const NO_CLOSED_DAYS: ReadonlySet<string> = new Set();
+
+export function isSelectableDay(
+  day: Date,
+  now = new Date(),
+  closed: ReadonlySet<string> = NO_CLOSED_DAYS,
+): boolean {
   const today = fromDateKey(toDateKey(now));
   const last = addDays(today, BOOKING_WINDOW_DAYS);
   if (day < today || day > last) return false;
   const key = toDateKey(day);
+  if (closed.has(key)) return false;
   return SLOT_TIMES.some((t) => slotDateTime(key, t) > now);
 }
 
-export function firstSelectableDay(now = new Date()): string {
+export function firstSelectableDay(
+  now = new Date(),
+  closed: ReadonlySet<string> = NO_CLOSED_DAYS,
+): string {
   for (let i = 0; i <= BOOKING_WINDOW_DAYS; i++) {
     const day = addDays(fromDateKey(toDateKey(now)), i);
-    if (isSelectableDay(day, now)) return toDateKey(day);
+    if (isSelectableDay(day, now, closed)) return toDateKey(day);
   }
   return toDateKey(now);
 }

@@ -69,6 +69,12 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["bookings"]["Insert"]>;
         Relationships: [];
       };
+      closed_days: {
+        Row: { date: string; created_at: string };
+        Insert: { date: string };
+        Update: { date?: string };
+        Relationships: [];
+      };
       gallery: {
         Row: {
           id: number;

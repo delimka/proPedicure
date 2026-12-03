@@ -29,6 +29,7 @@ export const homeSections = [
 
 export const adminLinks = [
   { to: "/admin/bookings", labelKey: "admin.nav.bookings" },
+  { to: "/admin/closed-days", labelKey: "admin.nav.daysOff" },
   { to: "/admin/services", labelKey: "admin.nav.services" },
   { to: "/admin/gallery", labelKey: "admin.nav.gallery" },
   { to: "/admin/users", labelKey: "admin.nav.users" },

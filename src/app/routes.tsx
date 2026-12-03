@@ -22,6 +22,7 @@ const pages = (): RouteObject[] => [
     children: [
       { index: true, lazy: page(() => import("./routes/admin/bookings-page")) },
       { path: "bookings", lazy: page(() => import("./routes/admin/bookings-page")) },
+      { path: "closed-days", lazy: page(() => import("./routes/admin/closed-days-page")) },
       { path: "services", lazy: page(() => import("./routes/admin/services-page")) },
       { path: "gallery", lazy: page(() => import("./routes/admin/gallery-page")) },
       { path: "users", lazy: page(() => import("./routes/admin/users-page")) },

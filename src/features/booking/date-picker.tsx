@@ -16,9 +16,10 @@ import {
 interface DatePickerProps {
   value: string;
   onChange: (dateKey: string) => void;
+  closed?: ReadonlySet<string>;
 }
 
-export function DatePicker({ value, onChange }: DatePickerProps) {
+export function DatePicker({ value, onChange, closed }: DatePickerProps) {
   const { t, i18n } = useTranslation();
   const locale = localeTag(i18n.language);
   const selected = fromDateKey(value);
@@ -84,7 +85,8 @@ export function DatePicker({ value, onChange }: DatePickerProps) {
         {days.map((day) => {
           const key = toDateKey(day);
           const inMonth = day.getMonth() === view.month;
-          const selectable = isSelectableDay(day, now);
+          const selectable = isSelectableDay(day, now, closed);
+          const isClosed = closed?.has(key) ?? false;
           const isSelected = key === value;
           const isToday = key === todayKey;
           return (
@@ -100,6 +102,7 @@ export function DatePicker({ value, onChange }: DatePickerProps) {
                 "relative grid aspect-square place-items-center rounded-full text-sm font-medium transition-colors",
                 !inMonth && "opacity-40",
                 selectable ? "hover:bg-secondary" : "cursor-not-allowed text-muted-foreground/50",
+                isClosed && inMonth && "line-through decoration-muted-foreground/50",
                 isSelected && "bg-primary text-primary-foreground shadow-soft hover:bg-primary",
               )}
             >

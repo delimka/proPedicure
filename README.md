@@ -21,6 +21,7 @@ I first built it quickly to get the studio online. Later I rebuilt it properly a
 
 - Sign in with a phone number and password.
 - See all bookings, search them, filter upcoming ones, and delete them in bulk.
+- Close specific days (holidays, sick days) so nobody can book them online.
 - Edit the price list: names in three languages, duration, price, order, and hiding a service.
 - Upload photos to the gallery and remove them.
 - See registered clients.
@@ -63,8 +64,8 @@ supabase/
 
 ## A few things I'm happy with
 
-- **Booking rules live in the database, not only in the UI.** A trigger checks opening hours, past dates, how far ahead a client can book, and that the services exist. It also limits each client to two upcoming visits. A unique index stops double-booking even if two people press the button at the same moment.
-- **Guests get no table access at all.** Guest bookings go through a few `SECURITY DEFINER` functions. Creating a booking returns a secret token that is stored in the browser, and only that token can read or cancel the booking. Other people's names and phone numbers are never exposed. The calendar only learns which times are taken.
+- **Booking rules live in the database, not only in the UI.** A trigger checks opening hours, past dates, how far ahead a client can book, and that the services exist. It also limits each client to two upcoming visits and rejects days the studio has closed. A unique index stops double-booking even if two people press the button at the same moment.
+- **Guests get no table access at all.** Guest bookings go through a few `SECURITY DEFINER` functions. Creating a booking returns a secret token that is stored in the browser, and only that token can read or cancel the booking. Other people's names and phone numbers are never exposed. The calendar only learns which times are taken. Against spam the function checks the phone number, rejects links, allows three guest bookings a day per network address (stored only as a hash) and caps the total per hour; the form adds a honeypot field and a minimum fill time.
 - **Phone sign-in without paying for SMS.** The admin types a phone number, and the app maps it to an internal `<digits>@phone.invalid` login for Supabase password auth.
 - **Prerendered pages for SEO.** After the normal Vite build, a second SSR build renders every public page in every language (`/`, `/ru/...`, `/en/...`) to static HTML with its own title, description, canonical and hreflang links. Search engines get the full text without running JavaScript, and visitors see the page before the bundle loads. Current prices are fetched from Supabase at build time. The build also writes `sitemap.xml` and `robots.txt`, and each page carries structured data: LocalBusiness with the price list, Service and BreadcrumbList on treatment pages, FAQPage where there are questions.
 - **It works without a backend.** If no Supabase keys are set, the site runs in demo mode with the default price list. That makes it easy to look around after cloning.

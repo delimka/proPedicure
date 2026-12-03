@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "@/components/navigation/localized-link";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
@@ -20,6 +20,7 @@ import { useServices } from "@/features/services/api";
 import { localizedServiceName, summarize } from "@/features/services/catalog";
 import {
   useBookedSlots,
+  useClosedDays,
   useCreateBooking,
   useCreateGuestBooking,
   useGuestBookings,
@@ -81,6 +82,14 @@ export function BookingFlow() {
   const guest = useGuestBookings(!user);
   const mine = user ? own : guest;
   const slots = useBookedSlots(draft.date);
+  const closedDays = useClosedDays();
+  const closed = closedDays.data;
+  const openedAt = useRef(Date.now());
+
+  useEffect(() => {
+    if (closed?.has(draft.date))
+      setDraft((d) => ({ ...d, date: firstSelectableDay(new Date(), closed), time: "" }));
+  }, [closed, draft.date]);
   const createOwn = useCreateBooking();
   const createGuest = useCreateGuestBooking();
   const pending = createOwn.isPending || createGuest.isPending;
@@ -122,6 +131,11 @@ export function BookingFlow() {
 
   const submit = form.handleSubmit((details) => {
     if (missing.length || limitReached) return;
+    // bots fill the form instantly, people take a few seconds
+    if (Date.now() - openedAt.current < 3000) {
+      toast.error(t("booking.errors.tooFast"));
+      return;
+    }
     const callbacks = {
       onSuccess: () => {
         setConfirmed({ date: draft.date, time: selectedTime });
@@ -202,6 +216,7 @@ export function BookingFlow() {
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <DatePicker
               value={draft.date}
+              closed={closed}
               onChange={(date) => setDraft((d) => ({ ...d, date, time: "" }))}
             />
             <div>

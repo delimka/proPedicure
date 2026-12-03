@@ -8,5 +8,9 @@ export function bookingErrorKey(error: unknown): string {
   if (message.includes("booking_too_far")) return "booking.errors.tooFar";
   if (message.includes("invalid_services")) return "booking.errors.services";
   if (message.includes("bookings_time_in_opening_hours")) return "booking.errors.hours";
+  if (message.includes("day_closed")) return "booking.errors.closed";
+  if (message.includes("invalid_phone")) return "auth.errors.invalidPhone";
+  if (message.includes("too_many_bookings") || message.includes("spam_detected"))
+    return "booking.errors.tooMany";
   return "booking.errors.generic";
 }

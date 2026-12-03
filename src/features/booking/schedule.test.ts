@@ -59,6 +59,13 @@ describe("schedule", () => {
     expect(firstSelectableDay(at("2026-05-04T15:10:00"))).toBe("2026-05-04");
   });
 
+  it("skips days off", () => {
+    const now = at("2026-05-04T09:30:00");
+    const closed = new Set(["2026-05-04", "2026-05-05"]);
+    expect(isSelectableDay(at("2026-05-05T00:00:00"), now, closed)).toBe(false);
+    expect(firstSelectableDay(now, closed)).toBe("2026-05-06");
+  });
+
   it("builds a Monday-first 6-week grid", () => {
     const days = calendarDays(2026, 1); // February 2026 starts on Sunday
     expect(days).toHaveLength(42);

@@ -179,3 +179,63 @@ export function useDeleteBookings() {
     onSettled: () => queryClient.invalidateQueries({ queryKey: bookingKeys.all }),
   });
 }
+
+export const closedDayKeys = {
+  all: ["closed-days"] as const,
+};
+
+export function useClosedDays() {
+  return useQuery({
+    queryKey: closedDayKeys.all,
+    enabled: env.isBackendConfigured,
+    staleTime: 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("closed_days")
+        .select("date")
+        .gte("date", toDateKey(new Date()))
+        .order("date");
+      // the table may not exist yet before the migration is applied
+      if (error) return new Set<string>();
+      return new Set((data ?? []).map((row) => row.date));
+    },
+  });
+}
+
+export function useSetClosedDay() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ date, closed }: { date: string; closed: boolean }) => {
+      const { error } = closed
+        ? await supabase.from("closed_days").upsert({ date })
+        : await supabase.from("closed_days").delete().eq("date", date);
+      if (error) throw error;
+    },
+    onMutate: async ({ date, closed }) => {
+      await queryClient.cancelQueries({ queryKey: closedDayKeys.all });
+      const previous = queryClient.getQueryData<Set<string>>(closedDayKeys.all);
+      const next = new Set(previous);
+      if (closed) next.add(date);
+      else next.delete(date);
+      queryClient.setQueryData(closedDayKeys.all, next);
+      return { previous };
+    },
+    onError: (_error, _vars, context) =>
+      queryClient.setQueryData(closedDayKeys.all, context?.previous),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: closedDayKeys.all }),
+  });
+}
+
+export function useBookingCountsByDay(from: string, to: string) {
+  return useQuery({
+    queryKey: [...bookingKeys.all, "counts", from, to],
+    enabled: env.isBackendConfigured,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("booked_slots", { p_from: from, p_to: to });
+      if (error) throw error;
+      const counts = new Map<string, number>();
+      for (const row of data ?? []) counts.set(row.date, (counts.get(row.date) ?? 0) + 1);
+      return counts;
+    },
+  });
+}

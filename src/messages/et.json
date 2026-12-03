@@ -256,7 +256,10 @@
       "tooFar": "Nii kaugele ette ei saa broneerida.",
       "services": "Üks valitud teenustest pole enam saadaval.",
       "hours": "Palun vali aeg lahtiolekuaegade piires.",
-      "generic": "Broneeringut ei õnnestunud salvestada. Proovi uuesti."
+      "generic": "Broneeringut ei õnnestunud salvestada. Proovi uuesti.",
+      "closed": "Sel päeval vastuvõttu ei ole. Palun vali teine päev.",
+      "tooMany": "Broneeringut ei õnnestunud teha. Palun helista või kirjuta WhatsAppi, aitame hea meelega.",
+      "tooFast": "Palun kontrolli andmeid ja proovi mõne sekundi pärast uuesti."
     },
     "emailOptional": "E-post (valikuline)",
     "emailHint": "Ainult siis, kui soovite vastust e-postiga.",
@@ -271,7 +274,8 @@
       "bookings": "Broneeringud",
       "services": "Teenused",
       "gallery": "Galerii",
-      "users": "Kliendid"
+      "users": "Kliendid",
+      "daysOff": "Suletud päevad"
     },
     "table": {
       "range": "{{from}}–{{to}} / {{total}}",
@@ -328,6 +332,21 @@
       "search": "Otsi kliente",
       "registered": "Registreeritud",
       "empty": "Kliente ei leitud."
+    },
+    "daysOff": {
+      "title": "Suletud päevad",
+      "hint": "Klõpsa päeval, et see sulgeda või uuesti avada. Suletud päevadele ei saa kliendid veebis aega broneerida.",
+      "closed": "Suletud",
+      "open": "Avatud",
+      "bookings_one": "{{count}} broneering",
+      "bookings_other": "{{count}} broneeringut",
+      "hasBookings": "Sellel päeval on juba broneeringuid. Need jäävad alles, palun teavita kliente.",
+      "closedSaved": "Päev on suletud.",
+      "openedSaved": "Päev on avatud.",
+      "upcoming": "Tulevased suletud päevad",
+      "none": "Suletud päevi pole määratud.",
+      "reopen": "Ava uuesti",
+      "missingTable": "Suletud päevade tabel puudub andmebaasis. Käivita Supabase'is migratsioon 0002."
     }
   },
   "errors": {
