@@ -85,8 +85,21 @@ export function SiteFooter() {
                 <Mail className="size-4 opacity-70" /> {siteConfig.email}
               </a>
             </li>
-            <li className="inline-flex items-center gap-2.5">
-              <MapPin className="size-4 opacity-70" /> {siteConfig.location}
+            <li>
+              <a
+                href={siteConfig.maps.link}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-start gap-2.5 hover:underline"
+              >
+                <MapPin className="mt-0.5 size-4 shrink-0 opacity-70" />
+                <address className="not-italic">
+                  {siteConfig.address.venue}
+                  <br />
+                  {siteConfig.address.street}, {siteConfig.address.postalCode}{" "}
+                  {siteConfig.address.city}
+                </address>
+              </a>
             </li>
           </ul>
         </div>

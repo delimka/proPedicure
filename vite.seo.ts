@@ -6,6 +6,18 @@ const LANGUAGES = ["et", "en", "ru"] as const;
 const PHONE = "+37258503977";
 const FACEBOOK = "https://www.facebook.com/keila.terved.jalad/";
 
+const AREA_SERVED = [
+  ["City", "Keila"],
+  ["AdministrativeArea", "Keila vald"],
+  ["City", "Paldiski"],
+  ["City", "Saue"],
+  ["Place", "Laagri"],
+  ["AdministrativeArea", "Harku vald"],
+  ["AdministrativeArea", "Lääne-Harju vald"],
+  ["AdministrativeArea", "Saue vald"],
+  ["AdministrativeArea", "Harju maakond"],
+] as const;
+
 const localized = (url: string, lang: string) => (lang === "et" ? url : `${url}?lng=${lang}`);
 
 function structuredData(site: string) {
@@ -18,7 +30,7 @@ function structuredData(site: string) {
         "@id": `${site}/#business`,
         name: "Keila Terved Jalad",
         description:
-          "Pediküür ja meditsiiniline pediküür Keilas: klassikaline pediküür, geellakk, diabeetilise jala hooldus, sissekasvanud küüne ja küüneseene ravi. Broneeri aeg internetis.",
+          "Pediküür ja meditsiiniline pediküür Keilas, Keila Ilukeskuses (Keskväljak 10): geellakk, diabeetilise jala hooldus, sissekasvanud küüne ja küüneseene ravi. Broneeri aeg internetis.",
         url: `${site}/`,
         logo: `${site}/icon-512.png`,
         image: `${site}/og-image.jpg`,
@@ -27,14 +39,16 @@ function structuredData(site: string) {
         currenciesAccepted: "EUR",
         address: {
           "@type": "PostalAddress",
+          streetAddress: "Keskväljak 10",
+          postalCode: "76607",
           addressLocality: "Keila",
           addressRegion: "Harju maakond",
           addressCountry: "EE",
         },
-        areaServed: [
-          { "@type": "City", name: "Keila" },
-          { "@type": "AdministrativeArea", name: "Harju maakond" },
-        ],
+        containedInPlace: { "@type": "Place", name: "Keila Ilukeskus" },
+        hasMap:
+          "https://www.google.com/maps/search/?api=1&query=Keila+Ilukeskus+Keskv%C3%A4ljak+10+Keila",
+        areaServed: AREA_SERVED.map(([type, name]) => ({ "@type": type, name })),
         contactPoint: {
           "@type": "ContactPoint",
           telephone: PHONE,

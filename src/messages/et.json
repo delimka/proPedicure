@@ -141,7 +141,13 @@
     "call": "Telefon",
     "email": "E-post",
     "whatsappValue": "Saada sõnum",
-    "cta": "Broneeri veebis"
+    "cta": "Broneeri veebis",
+    "address": "Aadress",
+    "findEyebrow": "Asukoht",
+    "findTitle": "Kuidas meid leida",
+    "findText": "Asume Keila kesklinnas, Keila Ilukeskuses. Ootame kliente Keilast ja lähiümbrusest: Keila vallast, Paldiskist, Sauelt, Laagrist, Harku vallast ja Lääne-Harju vallast.",
+    "openMap": "Ava Google Mapsis",
+    "mapTitle": "Keila Ilukeskus kaardil"
   },
   "footer": {
     "about": "Pediküür ja meditsiiniline pediküür Keilas: hoolitsetud välimus, hügieen ja jalgade pikaajaline tervis.",
@@ -326,7 +332,7 @@
   "seo": {
     "home": {
       "title": "Pediküür ja meditsiiniline pediküür Keilas · Keila Terved Jalad",
-      "description": "Pediküür ja meditsiiniline pediküür Keilas: klassikaline pediküür, geellakk, diabeetilise jala hooldus, sissekasvanud küüne ja küüneseene ravi. Vaata hindu ja broneeri aeg internetis ilma registreerimata."
+      "description": "Pediküür ja meditsiiniline pediküür Keilas, Keila Ilukeskuses (Keskväljak 10): geellakk, diabeetilise jala hooldus, sissekasvanud küüne ja küüneseene ravi. Broneeri aeg internetis ilma registreerimata."
     },
     "booking": {
       "title": "Broneeri aeg pediküürile",

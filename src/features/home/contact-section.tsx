@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,13 @@ import { siteConfig } from "@/lib/site-config";
 export function ContactSection() {
   const { t } = useTranslation();
   const channels = [
+    {
+      icon: MapPin,
+      label: t("contact.address"),
+      value: `${siteConfig.address.venue}, ${siteConfig.address.street}`,
+      href: siteConfig.maps.link,
+      external: true,
+    },
     {
       icon: Phone,
       label: t("contact.call"),
@@ -72,6 +79,33 @@ export function ContactSection() {
               ))}
             </ul>
           </div>
+        </Reveal>
+
+        <Reveal className="mt-6 grid gap-6 overflow-hidden rounded-[2.25rem] border bg-card shadow-soft lg:grid-cols-[1fr_1.2fr]">
+          <div className="space-y-4 p-8 sm:p-10">
+            <p className="eyebrow">{t("contact.findEyebrow")}</p>
+            <h3 className="text-3xl font-semibold sm:text-4xl">{t("contact.findTitle")}</h3>
+            <address className="not-italic">
+              <p className="text-lg font-semibold">{siteConfig.address.venue}</p>
+              <p className="text-muted-foreground">
+                {siteConfig.address.street}, {siteConfig.address.postalCode}{" "}
+                {siteConfig.address.city}
+              </p>
+            </address>
+            <p className="leading-relaxed text-muted-foreground">{t("contact.findText")}</p>
+            <Button asChild variant="outline">
+              <a href={siteConfig.maps.link} target="_blank" rel="noreferrer">
+                {t("contact.openMap")} <ExternalLink />
+              </a>
+            </Button>
+          </div>
+          <iframe
+            title={t("contact.mapTitle")}
+            src={siteConfig.maps.embed}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-80 w-full border-0 lg:h-full lg:min-h-96"
+          />
         </Reveal>
       </div>
     </section>
