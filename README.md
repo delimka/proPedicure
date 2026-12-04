@@ -1,112 +1,135 @@
-# Keila Terved Jalad — pedicure studio website
+# Keila Terved Jalad
 
-A website for my mom's medical pedicure studio in Keila, Estonia. Clients can look at prices and photos, then book a visit online in about a minute without creating an account. My mom manages everything from a small admin panel: bookings, the price list, and the gallery.
+Website for my mom's pedicure studio in Keila, Estonia. Live at **[propedicure.ee](https://propedicure.ee)**.
 
-I first built it quickly to get the studio online. Later I rebuilt it properly as a portfolio project, with a calmer design, cleaner code, and a real database setup.
+People come here to check prices, look at the work, and book a visit. Booking takes about a minute and doesn't need an account: pick a treatment, pick a free time, leave a phone number. My mom runs the rest from a small admin panel: she sees the bookings, closes days when she's away, changes prices and uploads photos.
+
+The first version was something I put together in a hurry just to get the studio online. This one is a full rewrite: new design, proper database rules, three languages and prerendered pages so Google can actually read them.
 
 ![Home page](.github/screenshots/home.jpg)
 
-## What it does
+## The site
 
-**For clients**
+The site is in Estonian by default, with English and Russian versions (`/en/...`, `/ru/...`). There is a light theme and a dark one, and the mobile layout got as much attention as the desktop one.
 
-- Browse services and prices in Estonian (default), English, and Russian.
-- Read a page for each treatment (pedicure, medical pedicure, diabetic foot, ingrown nails, nail fungus, corns and calluses) with what happens at the visit, prices and common questions.
-- Book online in three steps: pick treatments, pick a free date and time, leave a name, an Estonian phone number and an e-mail. **No registration needed.**
-- The booking is remembered on that device, so the client can see it and cancel it later.
-- Occupied times update live. Two people can never book the same slot, because the database enforces it.
-- Light theme by default with an optional dark one, and it works well on phones.
+| Services | Booking |
+| --- | --- |
+| ![Services](.github/screenshots/services.jpg) | ![Booking](.github/screenshots/booking.jpg) |
+| **Gallery** | **On a phone** |
+| ![Gallery](.github/screenshots/gallery.jpg) | <img src=".github/screenshots/mobile-home.jpg" alt="Mobile" width="260"> <img src=".github/screenshots/mobile-dark.jpg" alt="Mobile, dark theme" width="260"> |
 
-**For the studio (admin)**
+What a visitor can do:
 
-- Sign in with a phone number and password.
-- See all bookings, search them, filter upcoming ones, and delete them in bulk.
-- Close specific days (holidays, sick days) so nobody can book them online.
-- Edit the price list: names in three languages, duration, price, order, and hiding a service.
-- Upload photos to the gallery and remove them.
-- See registered clients.
+- look through the services and the price list;
+- read a separate page for each treatment (classic pedicure, medical pedicure, diabetic foot, ingrown nails, nail fungus, corns and calluses) with what happens during the visit and answers to common questions;
+- book a time without registering. Taken times disappear from the calendar right away, and the booking is remembered on that device so it can be cancelled later;
+- call or message on WhatsApp straight from the page.
 
-| Booking | Price list | Mobile, dark |
-| --- | --- | --- |
-| ![Booking](.github/screenshots/booking.jpg) | ![Prices](.github/screenshots/prices.jpg) | ![Mobile dark](.github/screenshots/mobile-dark.jpg) |
+## The admin panel
 
-## Built with
+Only the studio account can open `/admin`. You sign in with a phone number and password.
 
-- **React 18 + TypeScript + Vite**
-- **Tailwind CSS** with shadcn/ui and Radix components, plus a small motion layer from Framer Motion
-- **Supabase**: Postgres, Auth, Storage, and row-level security
-- **TanStack Query** for all server data, so there is no global store
-- **react-hook-form + zod** for forms
-- **i18next** for translations (ET is the default language)
-- **Vitest** for unit tests and **GitHub Actions** for CI
+**Bookings.** Every visit in one table: search by name, phone or e-mail, show only upcoming ones, select several and delete them.
 
-## How it's organised
+![Admin: bookings](.github/screenshots/admin-bookings.jpg)
 
-The folders follow the same layout as my other projects. Each feature owns its own data hooks and UI:
+**Closed days.** A calendar where one click closes a day (holiday, sick day, training) so nobody can book it online. The small numbers show how many bookings a day already has.
 
-```
-src/
-  app/           entry point, providers, routes, global styles,
-                 entry-server.tsx for prerendering
-    routes/      one file per page (+ admin/)
-  features/      booking, services, gallery, auth, users, home
-                 (each has api.ts with React Query hooks + its components)
-  components/    shared UI: layout, brand, feedback, ui (shadcn)
-  lib/           supabase client, env, formatting, DB types, site config
-  i18n/ messages/  i18next setup + et/en/ru translations
-scripts/
-  prerender.mjs  writes a static html file for every public page
-supabase/
-  migrations/    the whole database: tables, RLS, triggers, RPC functions
-  seed.sql       starting price list
-  create-admin.sql  creates the owner's admin account
-```
+![Admin: closed days](.github/screenshots/admin-closed-days.jpg)
 
-## A few things I'm happy with
+**Services and prices.** Add, edit, hide or delete a service. Each one has a name in three languages, a duration and a price. Changes show up on the site and in the booking form immediately.
 
-- **Booking rules live in the database, not only in the UI.** A trigger checks opening hours, past dates, how far ahead a client can book, and that the services exist. It also limits each client to two upcoming visits and rejects days the studio has closed. A unique index stops double-booking even if two people press the button at the same moment.
-- **Guests get no table access at all.** Guest bookings go through a few `SECURITY DEFINER` functions. Creating a booking returns a secret token that is stored in the browser, and only that token can read or cancel the booking. Other people's names and phone numbers are never exposed. The calendar only learns which times are taken. Against spam the function checks the phone number, rejects links, allows three guest bookings a day per network address (stored only as a hash) and caps the total per hour; the form adds a honeypot field and a minimum fill time.
-- **Phone sign-in without paying for SMS.** The admin types a phone number, and the app maps it to an internal `<digits>@phone.invalid` login for Supabase password auth.
-- **Prerendered pages for SEO.** After the normal Vite build, a second SSR build renders every public page in every language (`/`, `/ru/...`, `/en/...`) to static HTML with its own title, description, canonical and hreflang links. Search engines get the full text without running JavaScript, and visitors see the page before the bundle loads. Current prices are fetched from Supabase at build time. The build also writes `sitemap.xml` and `robots.txt`, and each page carries structured data: LocalBusiness with the price list, Service and BreadcrumbList on treatment pages, FAQPage where there are questions.
-- **It works without a backend.** If no Supabase keys are set, the site runs in demo mode with the default price list. That makes it easy to look around after cloning.
+![Admin: services](.github/screenshots/admin-services.jpg)
+
+| Gallery | Clients |
+| --- | --- |
+| ![Admin: gallery](.github/screenshots/admin-gallery.jpg) | ![Admin: clients](.github/screenshots/admin-clients.jpg) |
+
+Photos are dragged into the gallery page, compressed in the browser and uploaded to Supabase Storage. The clients page lists people who did register.
+
+The names and phone numbers in these screenshots are made up.
+
+## Stack
+
+- React 18, TypeScript, Vite
+- Tailwind CSS, shadcn/ui (Radix), a bit of Framer Motion
+- Supabase: Postgres, Auth, Storage, row-level security
+- TanStack Query for everything that comes from the server
+- react-hook-form + zod for forms
+- i18next for the three languages
+- Vitest, GitHub Actions, hosted on Vercel
 
 ## Running it locally
 
+You need Node 20 or newer.
+
 ```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run dev
 ```
 
-That's enough to see the site in demo mode. To make booking and the admin panel work, connect a Supabase project:
+Open http://localhost:5173. Without any keys the site runs in demo mode: the pages and the default price list work, but booking and the admin panel need a database.
 
-1. Create a project at [supabase.com](https://supabase.com).
-2. In **SQL Editor**, run these in order:
-   - `supabase/migrations/0001_initial_schema.sql`
-   - `supabase/seed.sql`
-   - `supabase/create-admin.sql`. Fill in the phone number and password inside the editor first, and never commit them.
-3. Copy `.env.example` to `.env` and fill in the two values from **Project Settings → API**:
+### Connecting Supabase
+
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor** and run these files in this order:
+   1. `supabase/migrations/0001_initial_schema.sql`
+   2. `supabase/migrations/0002_closed_days_and_spam_limits.sql`
+   3. `supabase/seed.sql` (the starting price list)
+   4. `supabase/create-admin.sql` (put your phone number and password into it in the editor, not in the file you commit)
+3. Copy `.env.example` to `.env` and fill it in. The URL and the anon key are under **Project Settings → API**:
    ```
    VITE_SUPABASE_URL=https://<project>.supabase.co
    VITE_SUPABASE_ANON_KEY=<anon key>
-   VITE_SITE_URL=https://your-domain.ee
+   VITE_SITE_URL=http://localhost:5173
    ```
-4. Optional: if you want e-mail registration with a code, change the **Confirm signup** e-mail template to include `{{ .Token }}`.
+4. Restart `npm run dev`, go to `/login` and sign in with the phone number from step 2.
+
+Heads-up: if your `.env` points at a real project, any booking you make locally lands in the real calendar.
 
 ## Scripts
 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | dev server |
-| `npm run build` | type-check, production build, then prerender the public pages |
+| `npm run build` | type check, build, then prerender every public page |
+| `npm run preview` | serve the built site |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript only |
-| `npm test` | unit tests (Vitest) |
-| `npm run check` | lint + typecheck + tests in one go |
+| `npm test` | unit tests |
+| `npm run check` | lint, types and tests together |
+
+## How the code is laid out
+
+```
+src/
+  app/          entry, providers, router, one file per page in routes/
+  features/     booking, services, gallery, auth, users, home
+                each one keeps its own api.ts (React Query hooks) and components
+  components/   shared UI: layout, brand, ui (shadcn) and so on
+  lib/          supabase client, env, formatting, site config
+  messages/     et / en / ru translations
+scripts/
+  prerender.mjs renders static HTML for every page in every language
+supabase/
+  migrations/   tables, RLS policies, triggers, RPC functions
+```
+
+## Some things worth mentioning
+
+**The database checks bookings, not just the form.** A trigger rejects bookings in the past, outside opening hours, too far ahead or on a closed day, and keeps one person to two upcoming visits. A unique index makes double-booking impossible even if two people press the button at the same second.
+
+**Guests can't read the bookings table.** Booking without an account goes through a few `SECURITY DEFINER` functions. Creating a booking returns a random token that stays in the browser, and only that token can view or cancel it. The calendar only learns which times are taken, never who took them. Against spam there's a phone number check, a limit per network address (stored as a hash) and per hour, a honeypot field and a minimum time to fill in the form.
+
+**Signing in with a phone number, without paying for SMS.** The phone number is turned into an internal `<digits>@phone.invalid` login and Supabase's normal password auth does the rest.
+
+**Pages are prerendered.** After the regular build, a second SSR build renders every public page in all three languages to plain HTML with its own title, description, canonical and hreflang tags. Prices are pulled from Supabase at build time. The build also writes `sitemap.xml`, `robots.txt` and structured data (LocalBusiness, Service, FAQPage, BreadcrumbList).
 
 ## Deploying
 
-The site is a static Vite build hosted on Vercel; every push to `main` deploys.
+Every push to `main` deploys to Vercel.
 
-1. Import the repo in Vercel (framework: Vite) and add the environment variables `SUPABASE_URL`, `SUPABASE_ANON_KEY` and, once there is a custom domain, `SITE_URL` (the `VITE_` prefixed names work too).
-2. In Supabase → Authentication → URL Configuration set **Site URL** to the production address and add `https://<domain>/**` to the redirect URLs.
-3. Free Supabase projects pause after a week without traffic. `.github/workflows/keep-supabase-awake.yml` pings the database every two days; add `SUPABASE_URL` and `SUPABASE_ANON_KEY` as GitHub Actions secrets for it.
+1. Import the repo in Vercel (framework: Vite) and add `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SITE_URL`. Names with the `VITE_` prefix work too.
+2. In Supabase under **Authentication → URL Configuration**, set the Site URL to the real domain and add `https://<domain>/**` to the redirect URLs.
+3. Free Supabase projects go to sleep after a week without requests. `.github/workflows/keep-supabase-awake.yml` pings the database every two days. It needs `SUPABASE_URL` and `SUPABASE_ANON_KEY` as GitHub Actions secrets.
