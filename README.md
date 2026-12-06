@@ -1,6 +1,6 @@
 # Keila Terved Jalad
 
-Website for my mom's pedicure studio in Keila, Estonia. Live at **[propedicure.ee](https://propedicure.ee)**.
+Website for pedicure studio in Keila, Estonia. Live at **[propedicure.ee](https://propedicure.ee)**.
 
 People come here to check prices, look at the work, and book a visit. Booking takes about a minute and doesn't need an account: pick a treatment, pick a free time, leave a phone number. My mom runs the rest from a small admin panel: she sees the bookings, closes days when she's away, changes prices and uploads photos.
 
