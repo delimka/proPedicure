@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { displayIdentifier, isPhoneLoginEmail } from "@/features/auth/identifier";
 import { useDebounce } from "@/hooks/use-debounce";
 import type { Tables } from "@/lib/database.types";
-import { formatDateTime } from "@/lib/format";
+import { formatDateTime, formatPersonName } from "@/lib/format";
 import { useProfiles } from "./api";
 
 type Profile = Tables<"profiles">;
@@ -25,7 +25,11 @@ export function UserList() {
       {
         id: "name",
         header: t("auth.fullName"),
-        cell: ({ row }) => <span className="font-medium">{row.original.full_name || "—"}</span>,
+        cell: ({ row }) => (
+          <span className="font-medium">
+            {row.original.full_name ? formatPersonName(row.original.full_name) : "—"}
+          </span>
+        ),
       },
       {
         id: "email",

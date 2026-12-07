@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { env } from "@/lib/env";
-import { formatDateKey, formatPrice } from "@/lib/format";
+import { formatDateKey, formatPersonName, formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/features/auth/auth-context";
 import { FormField } from "@/features/auth/form-field";
@@ -161,7 +161,7 @@ export function BookingFlow() {
           date: draft.date,
           time: selectedTime,
           service_ids: draft.serviceIds,
-          name: details.name,
+          name: formatPersonName(details.name),
           email: details.email,
           phone: normalizeEstonianPhone(details.phone) ?? details.phone,
           comment: details.comment,
@@ -174,7 +174,7 @@ export function BookingFlow() {
           p_date: draft.date,
           p_time: selectedTime,
           p_service_ids: draft.serviceIds,
-          p_name: details.name,
+          p_name: formatPersonName(details.name),
           p_email: details.email,
           p_phone: normalizeEstonianPhone(details.phone) ?? details.phone,
           p_comment: details.comment,

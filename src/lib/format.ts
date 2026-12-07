@@ -31,3 +31,14 @@ export function formatDateTime(iso: string, language: string): string {
 export function formatDuration(minutes: number, unit: string): string {
   return `${minutes} ${unit}`;
 }
+
+export function formatPersonName(name: string): string {
+  return name
+    .trim()
+    .replace(/\s+/g, " ")
+    .replace(/\p{L}[\p{L}\p{M}]*/gu, (word) => {
+      const rest = word.slice(1);
+      const tail = rest === rest.toLocaleUpperCase() ? rest.toLocaleLowerCase() : rest;
+      return word[0].toLocaleUpperCase() + tail;
+    });
+}

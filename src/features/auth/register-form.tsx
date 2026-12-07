@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
+import { formatPersonName } from "@/lib/format";
 import { supabase } from "@/lib/supabase";
 import { registerSchema, type RegisterValues } from "./auth-schemas";
 import { FormField } from "./form-field";
@@ -28,7 +29,7 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
       email,
       password,
       options: {
-        data: { full_name: fullName, phone },
+        data: { full_name: formatPersonName(fullName), phone },
         emailRedirectTo: `${window.location.origin}/booking`,
       },
     });

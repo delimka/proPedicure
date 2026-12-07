@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { useDebounce } from "@/hooks/use-debounce";
-import { formatDateKey, formatDateTime } from "@/lib/format";
+import { formatDateKey, formatDateTime, formatPersonName } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useAdminServices } from "@/features/services/api";
 import { localizedServiceName } from "@/features/services/catalog";
@@ -85,7 +85,7 @@ export function BookingAdmin() {
         header: t("admin.bookings.client"),
         cell: ({ row }) => (
           <div className="min-w-40">
-            <p className="font-medium">{row.original.name}</p>
+            <p className="font-medium">{formatPersonName(row.original.name)}</p>
             {row.original.email ? (
               <a
                 href={`mailto:${row.original.email}`}
