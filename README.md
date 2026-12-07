@@ -4,8 +4,6 @@ Website for pedicure studio in Keila, Estonia. Live at **[propedicure.ee](https:
 
 People come here to check prices, look at the work, and book a visit. Booking takes about a minute and doesn't need an account: pick a treatment, pick a free time, leave a phone number. Admin panel includes: booking management, change prices and upload photos to the gallery.
 
-The first version was something I put together in a hurry just to get the studio online. This one is a full rewrite: new design, proper database rules, three languages and prerendered pages so Google can actually read them.
-
 ![Home page](.github/screenshots/home.jpg)
 
 ## The site
