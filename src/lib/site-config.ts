@@ -15,6 +15,8 @@ export const siteConfig = {
   },
   phone: { display: "+372 5850 3977", href: "tel:+37258503977" },
   whatsapp: "https://wa.me/37258503977",
+  sms: "sms:+37258503977",
+  onlineBooking: false,
   email: "irina@info.com",
   facebook: "https://www.facebook.com/keila.terved.jalad/",
   author: { name: "@delimka", url: "https://github.com/delimka" },

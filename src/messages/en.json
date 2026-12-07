@@ -40,8 +40,8 @@
       "hygiene": "Hygiene first"
     },
     "imageAlt": "Medical pedicure treatment",
-    "cardTitle": "Book online",
-    "cardText": "Pick a free time in a minute"
+    "cardTitle": "Book by phone",
+    "cardText": "Call or send a message"
   },
   "services": {
     "eyebrow": "Services",
@@ -90,11 +90,11 @@
     "steps": {
       "choose": {
         "title": "Choose",
-        "text": "Pick the services you need and see the price straight away."
+        "text": "Look through the services and prices."
       },
       "confirm": {
         "title": "Book",
-        "text": "Choose a free date and time and confirm in a minute."
+        "text": "Call or send a message and we'll find a date and time together."
       },
       "visit": {
         "title": "Visit",
@@ -105,7 +105,7 @@
   "prices": {
     "eyebrow": "Price list",
     "title": "Clear, honest prices",
-    "description": "Combine treatments freely — the booking form shows the total and the duration.",
+    "description": "Treatments can be combined — I'll tell you the total and the duration when you book.",
     "categories": {
       "medical": "Medical care",
       "aesthetic": "Aesthetic finish",
@@ -140,11 +140,11 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Questions before your visit?",
-    "description": "You can book online, but you can always call or message on WhatsApp as well. Happy to answer any questions.",
+    "description": "Book by phone, text or WhatsApp. Happy to answer any questions.",
     "call": "Phone",
     "email": "E-mail",
     "whatsappValue": "Send a message",
-    "cta": "Book online",
+    "cta": "How to book",
     "address": "Address",
     "findEyebrow": "Location",
     "findTitle": "How to find us",
@@ -266,7 +266,15 @@
     },
     "emailHint": "We need it to reach you if anything changes.",
     "guestNote": "No account needed. We will contact you if anything changes.",
-    "haveAccount": "Have an account? Sign in"
+    "haveAccount": "Have an account? Sign in",
+    "byPhone": {
+      "eyebrow": "Booking",
+      "description": "For now, appointments are booked only by phone or message, so I know what's bothering you beforehand and can find the right time.",
+      "call": "Call",
+      "sms": "Send a text",
+      "whatsapp": "Message on WhatsApp",
+      "hint": "Briefly describe what's bothering you and which days suit you. If I can't answer right away, I'll call or text you back."
+    }
   },
   "admin": {
     "eyebrow": "Studio",
@@ -360,11 +368,11 @@
   "seo": {
     "home": {
       "title": "Pedicure & medical pedicure in Keila · Keila Terved Jalad",
-      "description": "Pedicure and medical pedicure in Keila, at Keila Ilukeskus (Keskväljak 10): gel polish, diabetic foot care, ingrown and fungal nail treatment. Book online, no registration needed."
+      "description": "Pedicure and medical pedicure in Keila, at Keila Ilukeskus (Keskväljak 10): gel polish, diabetic foot care, ingrown and fungal nail treatment. Book by phone."
     },
     "booking": {
       "title": "Book a pedicure appointment",
-      "description": "Choose a treatment, a free date and a time. Booking takes about a minute and you don't need an account."
+      "description": "Book a pedicure in Keila by phone, text or WhatsApp."
     },
     "gallery": {
       "title": "Gallery",
@@ -383,7 +391,7 @@
     "items": [
       {
         "q": "Do I need an account to book?",
-        "a": "No. Pick a service and a free time online and confirm, no account or sign-up needed. You can also book by phone or WhatsApp."
+        "a": "No. Call or send a text or WhatsApp message and we'll agree on a suitable time."
       },
       {
         "q": "What is the difference between a pedicure and a medical pedicure?",
@@ -421,14 +429,14 @@
     "allPrices": "Full price list",
     "related": "See also",
     "ctaTitle": "Book a visit",
-    "ctaText": "Pick a time that suits you online. If you'd like advice first, call or send a WhatsApp message.",
+    "ctaText": "Call or send a message: tell me what's bothering you and we'll find a suitable time.",
     "medicalNote": "The information on this page does not replace medical advice.",
     "items": {
       "classic": {
         "name": "Pedicure",
         "title": "Pedicure in Keila",
         "metaTitle": "Pedicure in Keila: classic pedicure and gel polish",
-        "metaDescription": "Classic pedicure in Keila Ilukeskus: nail trimming and shaping, cuticle and heel care, gel polish if you like. Book online or call.",
+        "metaDescription": "Classic pedicure in Keila Ilukeskus: nail trimming and shaping, cuticle and heel care, gel polish if you like. Book by phone.",
         "intro": "A classic pedicure leaves your feet clean, soft and well cared for. It works as regular care and as a treat before a holiday or a special occasion.",
         "sections": [
           {
@@ -633,7 +641,7 @@
         "name": "Corns and calluses",
         "title": "Corns, calluses and cracked heels",
         "metaTitle": "Corn and callus removal in Keila",
-        "metaDescription": "Removal of corns, calluses and hard skin in Keila Ilukeskus, cracked heel care, paraffin treatment and a hydrating mask. Book online.",
+        "metaDescription": "Removal of corns, calluses and hard skin in Keila Ilukeskus, cracked heel care, paraffin treatment and a hydrating mask. Book by phone.",
         "intro": "Hard skin, calluses and corns form where the foot takes the most pressure and friction when you walk. They make every step uncomfortable and heels can crack. Treatment makes the skin soft again and walking comfortable.",
         "sections": [
           {

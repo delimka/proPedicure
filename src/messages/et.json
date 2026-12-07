@@ -40,8 +40,8 @@
       "hygiene": "Hügieen ennekõike"
     },
     "imageAlt": "Meditsiinilise pediküüri protseduur",
-    "cardTitle": "Broneeri veebis",
-    "cardText": "Vali vaba aeg minutiga"
+    "cardTitle": "Broneeri telefoni teel",
+    "cardText": "Helista või kirjuta"
   },
   "services": {
     "eyebrow": "Teenused",
@@ -90,11 +90,11 @@
     "steps": {
       "choose": {
         "title": "Vali",
-        "text": "Vali vajalikud teenused ja näed kohe hinda."
+        "text": "Vaata teenuseid ja hindu."
       },
       "confirm": {
         "title": "Broneeri",
-        "text": "Vali vaba kuupäev ja kellaaeg ning kinnita minutiga."
+        "text": "Helista või kirjuta – leiame koos sobiva aja."
       },
       "visit": {
         "title": "Tule kohale",
@@ -105,7 +105,7 @@
   "prices": {
     "eyebrow": "Hinnakiri",
     "title": "Selged ja ausad hinnad",
-    "description": "Kombineeri hooldusi vabalt — broneerimisvorm näitab koguhinda ja kestust.",
+    "description": "Hooldusi saab kombineerida – koguhinna ja kestuse ütlen broneerimisel.",
     "categories": {
       "medical": "Meditsiiniline hooldus",
       "aesthetic": "Esteetiline viimistlus",
@@ -140,11 +140,11 @@
   "contact": {
     "eyebrow": "Kontakt",
     "title": "Küsimusi enne visiiti?",
-    "description": "Aja saab broneerida veebis, aga võid alati ka helistada või kirjutada WhatsAppi. Vastan hea meelega kõigile küsimustele.",
+    "description": "Aja saab broneerida telefoni, SMS-i või WhatsAppi teel. Vastan hea meelega kõigile küsimustele.",
     "call": "Telefon",
     "email": "E-post",
     "whatsappValue": "Saada sõnum",
-    "cta": "Broneeri veebis",
+    "cta": "Kuidas broneerida",
     "address": "Aadress",
     "findEyebrow": "Asukoht",
     "findTitle": "Kuidas meid leida",
@@ -266,7 +266,15 @@
     },
     "emailHint": "Vajame seda, et saaksime muudatuste korral sinuga ühendust võtta.",
     "guestNote": "Kontot pole vaja. Muudatuste korral võtame sinuga ühendust.",
-    "haveAccount": "On konto? Logi sisse"
+    "haveAccount": "On konto? Logi sisse",
+    "byPhone": {
+      "eyebrow": "Broneerimine",
+      "description": "Praegu saab aega broneerida ainult telefoni või sõnumi teel – nii saan enne teada, mis sind vaevab, ja leian sobiva aja.",
+      "call": "Helista",
+      "sms": "Saada SMS",
+      "whatsapp": "Kirjuta WhatsAppi",
+      "hint": "Kirjuta sõnumisse lühidalt, mis sind vaevab ja millised päevad sobivad. Kui ma ei saa kohe vastata, helistan või kirjutan tagasi."
+    }
   },
   "admin": {
     "eyebrow": "Stuudio",
@@ -360,11 +368,11 @@
   "seo": {
     "home": {
       "title": "Pediküür ja meditsiiniline pediküür Keilas · Keila Terved Jalad",
-      "description": "Pediküür ja meditsiiniline pediküür Keilas, Keila Ilukeskuses (Keskväljak 10): geellakk, diabeetilise jala hooldus, sissekasvanud küüne ja küüneseene ravi. Broneeri aeg internetis ilma registreerimata."
+      "description": "Pediküür ja meditsiiniline pediküür Keilas, Keila Ilukeskuses (Keskväljak 10): geellakk, diabeetilise jala hooldus, sissekasvanud küüne ja küüneseene ravi. Broneeri aeg telefoni teel."
     },
     "booking": {
       "title": "Broneeri aeg pediküürile",
-      "description": "Vali teenus, vaba kuupäev ja kellaaeg. Broneerimine võtab umbes minuti, kontot pole vaja."
+      "description": "Broneeri aeg pediküürile Keilas telefoni, SMS-i või WhatsAppi teel."
     },
     "gallery": {
       "title": "Tööde galerii",
@@ -383,7 +391,7 @@
     "items": [
       {
         "q": "Kas broneerimiseks on vaja kontot?",
-        "a": "Ei. Vali veebis teenus ja vaba aeg ning kinnita – kontot ega registreerumist pole vaja. Aja saab panna ka telefoni või WhatsAppi teel."
+        "a": "Ei. Helista või kirjuta SMS-i või WhatsAppi teel ja lepime kokku sobiva aja."
       },
       {
         "q": "Mis vahe on pediküüril ja meditsiinilisel pediküüril?",
@@ -421,14 +429,14 @@
     "allPrices": "Kogu hinnakiri",
     "related": "Vaata ka",
     "ctaTitle": "Broneeri aeg",
-    "ctaText": "Vali sobiv aeg veebis. Kui soovid enne nõu küsida, helista või kirjuta WhatsAppi.",
+    "ctaText": "Helista või kirjuta: räägi, mis sind vaevab, ja leiame sobiva aja.",
     "medicalNote": "Selle lehe info ei asenda arsti nõuannet.",
     "items": {
       "classic": {
         "name": "Pediküür",
         "title": "Pediküür Keilas",
         "metaTitle": "Pediküür Keilas: klassikaline pediküür ja geellakk",
-        "metaDescription": "Klassikaline pediküür Keila Ilukeskuses: küünte lõikamine ja vormimine, küünenahkade ja kandade hooldus, soovi korral geellakk. Broneeri aeg veebis või helista.",
+        "metaDescription": "Klassikaline pediküür Keila Ilukeskuses: küünte lõikamine ja vormimine, küünenahkade ja kandade hooldus, soovi korral geellakk. Broneeri aeg telefoni teel.",
         "intro": "Klassikaline pediküür on hooldus, mille järel jalad on puhtad, pehmed ja hoolitsetud. See sobib nii regulaarseks hoolduseks kui ka enne puhkust või pidulikku sündmust.",
         "sections": [
           {
@@ -633,7 +641,7 @@
         "name": "Konnasilmad ja kallused",
         "title": "Konnasilmad, kallused ja lõhenenud kannad",
         "metaTitle": "Konnasilmade ja kõva naha eemaldamine Keilas",
-        "metaDescription": "Konnasilmade, kalluste ja kõva naha eemaldamine Keila Ilukeskuses, lõhenenud kandade hooldus, parafiinihooldus ja niisutav mask. Broneeri aeg veebis.",
+        "metaDescription": "Konnasilmade, kalluste ja kõva naha eemaldamine Keila Ilukeskuses, lõhenenud kandade hooldus, parafiinihooldus ja niisutav mask. Broneeri aeg telefoni teel.",
         "intro": "Kõva nahk, kallused ja konnasilmad tekivad seal, kus jalg saab kõndides kõige rohkem survet ja hõõrdumist. Need muudavad sammud ebamugavaks ja kannad võivad lõheneda. Hooldusega saab naha taas pehmeks ja kõndimise mugavaks.",
         "sections": [
           {
