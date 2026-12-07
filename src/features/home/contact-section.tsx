@@ -5,9 +5,11 @@ import { BrandMark } from "@/components/brand/brand-mark";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
+import { useWhatsappLink } from "@/components/contact/use-whatsapp-link";
 
 export function ContactSection() {
   const { t } = useTranslation();
+  const whatsapp = useWhatsappLink();
   const channels = [
     {
       icon: MapPin,
@@ -26,7 +28,7 @@ export function ContactSection() {
       icon: MessageCircle,
       label: "WhatsApp",
       value: t("contact.whatsappValue"),
-      href: siteConfig.whatsapp,
+      href: whatsapp,
       external: true,
     },
     {

@@ -152,7 +152,8 @@
     "openMap": "Open in Google Maps",
     "mapTitle": "Keila Ilukeskus on the map",
     "orCall": "You can always call or message too:",
-    "callNow": "Call"
+    "callNow": "Call",
+    "whatsappDraft": "Hello! I'd like to book an appointment.\nWhat is bothering me: \nDays and times that suit me: "
   },
   "footer": {
     "about": "Pedicure and medical pedicure in Keila: well-groomed feet, hygiene and long-term foot health.",

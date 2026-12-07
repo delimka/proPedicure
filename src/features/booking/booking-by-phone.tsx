@@ -2,16 +2,18 @@ import { useTranslation } from "react-i18next";
 import { MessageCircle, MessageSquareText, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
+import { useWhatsappLink } from "@/components/contact/use-whatsapp-link";
 
 export function BookingByPhone() {
   const { t } = useTranslation();
+  const whatsapp = useWhatsappLink();
   const channels = [
     { icon: Phone, label: t("booking.byPhone.call"), href: siteConfig.phone.href },
     { icon: MessageSquareText, label: t("booking.byPhone.sms"), href: siteConfig.sms },
     {
       icon: MessageCircle,
       label: t("booking.byPhone.whatsapp"),
-      href: siteConfig.whatsapp,
+      href: whatsapp,
       external: true,
     },
   ];
