@@ -274,7 +274,12 @@
       "call": "Helista",
       "sms": "Saada SMS",
       "whatsapp": "Kirjuta WhatsAppi",
-      "hint": "Kirjuta sõnumisse lühidalt, mis sind vaevab ja millised päevad sobivad. Kui ma ei saa kohe vastata, helistan või kirjutan tagasi."
+      "writeTitle": "Kirjuta sõnumisse",
+      "problem": "Mis sind vaevab – soovi korral lisa foto",
+      "days": "Millised päevad ja kellaajad sulle sobivad",
+      "reply": "Kui ma ei saa kohe vastata, helistan või kirjutan tagasi.",
+      "smsValue": "Sõnum samale numbrile",
+      "whatsappValue": "Avaneb vestlus valmis tekstiga"
     }
   },
   "admin": {

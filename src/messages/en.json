@@ -274,7 +274,12 @@
       "call": "Call",
       "sms": "Send a text",
       "whatsapp": "Message on WhatsApp",
-      "hint": "Briefly describe what's bothering you and which days suit you. If I can't answer right away, I'll call or text you back."
+      "writeTitle": "In your message, include",
+      "problem": "What is bothering you — a photo helps",
+      "days": "Which days and times suit you",
+      "reply": "If I can't answer right away, I'll call or text you back.",
+      "smsValue": "Message to this number",
+      "whatsappValue": "Opens a chat with a ready-made text"
     }
   },
   "admin": {
