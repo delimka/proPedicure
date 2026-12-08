@@ -19,7 +19,6 @@ export const siteConfig = {
   onlineBooking: false,
   email: "irina@info.com",
   facebook: "https://www.facebook.com/keila.terved.jalad/",
-  author: { name: "@delimka", url: "https://github.com/delimka" },
 } as const;
 
 export const homeSections = [

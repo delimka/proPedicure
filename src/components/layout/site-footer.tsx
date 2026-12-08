@@ -122,18 +122,10 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-primary-foreground/15 dark:border-border">
-        <div className="container flex flex-col items-center justify-between gap-1.5 py-6 text-center text-xs opacity-75 sm:flex-row sm:text-left">
+        <div className="container py-6 text-center text-xs opacity-75">
           <p>
             © {year} {siteConfig.name}. {t("footer.rights")}
           </p>
-          <a
-            href={siteConfig.author.url}
-            target="_blank"
-            rel="noreferrer"
-            className="hover:underline"
-          >
-            {t("footer.madeBy")} {siteConfig.author.name}
-          </a>
         </div>
       </div>
     </footer>
