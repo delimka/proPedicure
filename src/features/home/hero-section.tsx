@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
 import { Link } from "@/components/navigation/localized-link";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, CalendarCheck, HeartPulse, ShieldCheck, Sparkles } from "lucide-react";
@@ -8,6 +8,7 @@ import { BrandMark } from "@/components/brand/brand-mark";
 import { Button } from "@/components/ui/button";
 import { HeroFootDrawing } from "./hero-foot-drawing";
 import { HeroHeadline } from "./hero-headline";
+import { useHeroParallax } from "./use-hero-parallax";
 import "./hero-entrance.css";
 
 const prerenderedAnimation =
@@ -23,6 +24,8 @@ const entranceOffset = typeof entranceTime === "number" ? Math.max(0, entranceTi
 
 export function HeroSection() {
   const { t } = useTranslation();
+  const section = useRef<HTMLElement>(null);
+  useHeroParallax(section);
   const highlights = [
     { icon: HeartPulse, label: t("hero.highlights.diabetic") },
     { icon: Sparkles, label: t("hero.highlights.nails") },
@@ -31,6 +34,7 @@ export function HeroSection() {
 
   return (
     <section
+      ref={section}
       className="hero-opening hero-wash relative -mt-[4.75rem] overflow-hidden pt-[4.75rem]"
       style={{ "--hero-offset": `${entranceOffset}s` } as CSSProperties}
     >
@@ -68,29 +72,41 @@ export function HeroSection() {
         </div>
 
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <div className="arch relative aspect-[4/5] overflow-hidden border-[10px] border-card bg-muted shadow-lift">
-            <img
-              src={heroPhoto}
-              alt={t("hero.imageAlt")}
-              width={819}
-              height={1024}
-              className="size-full object-cover"
-              {...{ fetchpriority: "high" }}
-            />
-          </div>
-
-          <div className="absolute -left-4 bottom-10 flex items-center gap-3 rounded-2xl border bg-card/95 px-4 py-3 shadow-lift backdrop-blur sm:-left-10">
-            <span className="grid size-10 place-items-center rounded-full bg-secondary text-primary">
-              <CalendarCheck className="size-5" />
-            </span>
-            <div className="leading-tight">
-              <p className="text-sm font-semibold">{t("hero.cardTitle")}</p>
-              <p className="text-xs text-muted-foreground">{t("hero.cardText")}</p>
+          <div className="hero-photo arch relative aspect-[4/5] overflow-hidden border-[10px] border-card bg-muted shadow-lift">
+            <div data-depth="6" className="absolute inset-0 lg:-top-[8%] lg:h-[116%]">
+              <img
+                src={heroPhoto}
+                alt={t("hero.imageAlt")}
+                width={819}
+                height={1024}
+                className="size-full object-cover"
+                {...{ fetchpriority: "high" }}
+              />
             </div>
           </div>
 
-          <div className="absolute -right-3 top-8 grid size-24 place-items-center rounded-full bg-primary text-primary-foreground shadow-lift ring-8 ring-background sm:-right-6 sm:size-28">
-            <BrandMark weight="bold" className="size-14 sm:size-16" />
+          <div data-depth="-90" className="absolute -left-4 bottom-10 sm:-left-10">
+            <div
+              className="hero-float flex items-center gap-3 rounded-2xl border bg-card/95 px-4 py-3 shadow-lift backdrop-blur"
+              style={{ "--float-delay": "1.25s" } as CSSProperties}
+            >
+              <span className="grid size-10 place-items-center rounded-full bg-secondary text-primary">
+                <CalendarCheck className="size-5" />
+              </span>
+              <div className="leading-tight">
+                <p className="text-sm font-semibold">{t("hero.cardTitle")}</p>
+                <p className="text-xs text-muted-foreground">{t("hero.cardText")}</p>
+              </div>
+            </div>
+          </div>
+
+          <div data-depth="-35" className="absolute -right-3 top-8 sm:-right-6">
+            <div
+              className="hero-float grid size-24 place-items-center rounded-full bg-primary text-primary-foreground shadow-lift ring-8 ring-background sm:size-28"
+              style={{ "--float-delay": "0.95s" } as CSSProperties}
+            >
+              <BrandMark weight="bold" className="size-14 sm:size-16" />
+            </div>
           </div>
         </div>
       </div>

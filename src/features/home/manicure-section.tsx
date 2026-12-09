@@ -14,6 +14,8 @@ export function ManicureSection() {
           <img
             src={manicure}
             alt={t("manicure.imageAlt")}
+            width={1100}
+            height={733}
             loading="lazy"
             decoding="async"
             className="aspect-[3/2] size-full object-cover md:aspect-auto"

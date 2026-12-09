@@ -131,3 +131,24 @@
     border-radius: 999px 999px var(--radius) var(--radius);
   }
 }
+
+@layer components {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-item::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      block-size 320ms cubic-bezier(0.23, 1, 0.32, 1),
+      opacity 240ms ease,
+      content-visibility 320ms allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}

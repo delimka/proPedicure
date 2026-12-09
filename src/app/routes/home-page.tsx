@@ -11,6 +11,9 @@ const ServicesSection = lazy(() =>
 const AboutSection = lazy(() =>
   import("@/features/home/about-section").then((m) => ({ default: m.AboutSection })),
 );
+const StepsScene = lazy(() =>
+  import("@/features/home/steps-scene").then((m) => ({ default: m.StepsScene })),
+);
 const ProcessSection = lazy(() =>
   import("@/features/home/process-section").then((m) => ({ default: m.ProcessSection })),
 );
@@ -40,6 +43,9 @@ export default function HomePage() {
       </DeferredSection>
       <DeferredSection id="about" minHeight="44rem">
         <AboutSection />
+      </DeferredSection>
+      <DeferredSection minHeight="36rem">
+        <StepsScene />
       </DeferredSection>
       <DeferredSection minHeight="36rem">
         <ProcessSection />

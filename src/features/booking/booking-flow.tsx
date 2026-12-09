@@ -39,6 +39,7 @@ import {
 import { normalizeEstonianPhone } from "./estonian-phone";
 import { ServicePicker } from "./service-picker";
 import { TimeSlotPicker } from "./time-slot-picker";
+import { scrollPageTo } from "@/components/motion/page-scroll";
 
 const DRAFT_KEY = "booking-draft";
 
@@ -148,7 +149,7 @@ export function BookingFlow() {
         setDraft((d) => ({ ...d, time: "", serviceIds: [] }));
         form.setValue("comment", "");
         toast.success(t("booking.success"));
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        scrollPageTo(0);
       },
       onError: (error: unknown) => {
         toast.error(t(bookingErrorKey(error)));

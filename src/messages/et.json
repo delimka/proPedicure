@@ -84,6 +84,9 @@
     "imageAlt": "Hoolitsetud jalad pärast pediküüri",
     "quote": "Terved jalad — kerged sammud."
   },
+  "stepsScene": {
+    "statement": "Iga samm algab tervetest jalgadest."
+  },
   "process": {
     "eyebrow": "Kuidas see käib",
     "title": "Kolm lihtsat sammu",

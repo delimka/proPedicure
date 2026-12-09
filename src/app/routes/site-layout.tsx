@@ -5,6 +5,8 @@ import { PageLoader } from "@/components/feedback/page-loader";
 import { revealAllSections } from "@/components/layout/deferred-sections";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { scrollPageTo } from "@/components/motion/page-scroll";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { useLocale } from "@/hooks/use-locale-path";
 
 function HashScroller() {
@@ -55,12 +57,7 @@ function HashScroller() {
       done = true;
       observer.disconnect();
       resizeObserver.disconnect();
-      target.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "instant"
-          : "smooth",
-        block: "start",
-      });
+      scrollPageTo(target);
     };
     const observer = new MutationObserver(schedule);
     observer.observe(document.body, {
@@ -114,6 +111,7 @@ export function SiteLayout() {
       {import.meta.env.SSR ? null : (
         <>
           <ScrollRestoration />
+          <SmoothScroll />
           <HashScroller />
           <LanguageSync />
         </>

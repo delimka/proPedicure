@@ -33,15 +33,67 @@
   }
 }
 
+/* photo side settles in while the foot draws; uses translate/scale so gsap can own transform */
+.hero-photo {
+  animation: hero-photo-in 1.4s cubic-bezier(0.23, 1, 0.32, 1) calc(0.15s - var(--hero-offset, 0s))
+    both;
+}
+
+.hero-photo img {
+  animation: hero-photo-zoom 2.2s cubic-bezier(0.23, 1, 0.32, 1)
+    calc(0.15s - var(--hero-offset, 0s)) both;
+}
+
+.hero-float {
+  animation: hero-float-in 0.9s cubic-bezier(0.23, 1, 0.32, 1)
+    calc(var(--float-delay) - var(--hero-offset, 0s)) both;
+}
+
+/* no opacity here: the photo is the LCP element and must paint immediately */
+@keyframes hero-photo-in {
+  from {
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes hero-photo-zoom {
+  from {
+    scale: 1.08;
+  }
+}
+
+@keyframes hero-float-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+    scale: 0.94;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-foot-stroke {
     animation: none;
     stroke-dashoffset: 0;
   }
 
+  .hero-photo,
+  .hero-photo img {
+    animation: none;
+  }
+
+  .hero-float {
+    animation: hero-fade 0.4s ease both;
+  }
+
   .hero-title-underline path {
     animation: none;
     opacity: 0.45;
     stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
   }
 }
