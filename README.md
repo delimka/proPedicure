@@ -8,7 +8,7 @@ People come here to check prices, look at the work, and book a visit. Booking (T
 
 ## The site
 
-The site is in Estonian by default, with English and Russian versions (`/en/...`, `/ru/...`). There is a light theme and a dark one, and the mobile layout got as much attention as the desktop one.
+There is a light theme and a dark one, and the mobile layout got as much attention as the desktop one.
 
 | Services | Booking |
 | --- | --- |
@@ -35,7 +35,7 @@ Only the studio account can open `/admin`. You sign in with a phone number and p
 
 ![Admin: closed days](.github/screenshots/admin-closed-days.jpg)
 
-**Services and prices.** Add, edit, hide or delete a service. Each one has a name in three languages, a duration and a price. Changes show up on the site and in the booking form immediately.
+**Services and prices.** Add, edit, hide or delete a service. Each one has a name, a duration and a price. Changes show up on the site and in the booking form immediately.
 
 ![Admin: services](.github/screenshots/admin-services.jpg)
 
@@ -54,7 +54,6 @@ The names and phone numbers in these screenshots are made up.
 - Supabase: Postgres, Auth, Storage, row-level security
 - TanStack Query for everything that comes from the server
 - react-hook-form + zod for forms
-- i18next for the three languages
 - Vitest, GitHub Actions, hosted on Vercel
 
 ## Running it locally
@@ -109,7 +108,7 @@ src/
   lib/          supabase client, env, formatting, site config
   messages/     et / en / ru translations
 scripts/
-  prerender.mjs renders static HTML for every page in every language
+  prerender.mjs renders static HTML for every page
 supabase/
   migrations/   tables, RLS policies, triggers, RPC functions
 ```
@@ -122,7 +121,7 @@ supabase/
 
 **Signing in with a phone number, without paying for SMS.** The phone number is turned into an internal `<digits>@phone.invalid` login and Supabase's normal password auth does the rest.
 
-**Pages are prerendered.** After the regular build, a second SSR build renders every public page in all three languages to plain HTML with its own title, description, canonical and hreflang tags. Prices are pulled from Supabase at build time. The build also writes `sitemap.xml`, `robots.txt` and structured data (LocalBusiness, Service, FAQPage, BreadcrumbList).
+**Pages are prerendered.** After the regular build, a second SSR build renders every public page to plain HTML with its own title, description, canonical and hreflang tags. Prices are pulled from Supabase at build time. The build also writes `sitemap.xml`, `robots.txt` and structured data (LocalBusiness, Service, FAQPage, BreadcrumbList).
 
 ## Deploying
 
