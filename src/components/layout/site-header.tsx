@@ -10,6 +10,7 @@ import { useAuth } from "@/features/auth/auth-context";
 import { SERVICES_HUB_PATH } from "@/features/services/service-pages";
 import { useLocalePath } from "@/hooks/use-locale-path";
 import { adminLinks, homeSections, siteConfig } from "@/lib/site-config";
+import { splitLanguage } from "@/lib/paths";
 import { cn } from "@/lib/utils";
 import { AccountMenu } from "./account-menu";
 import { LanguageSwitcher } from "./language-switcher";
@@ -31,7 +32,9 @@ export function SiteHeader() {
     setOpen(false);
   };
 
-  useEffect(() => setOpen(false), [location.pathname, location.hash]);
+  // switching language only swaps the prefix; keep the menu open for that
+  const pagePath = splitLanguage(location.pathname).path;
+  useEffect(() => setOpen(false), [pagePath, location.hash]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);

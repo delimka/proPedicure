@@ -110,8 +110,8 @@ export function SiteLayout() {
       <SiteFooter />
       {import.meta.env.SSR ? null : (
         <>
-          <ScrollRestoration />
           <SmoothScroll />
+          <ScrollRestoration />
           <HashScroller />
           <LanguageSync />
         </>

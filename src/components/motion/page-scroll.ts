@@ -9,6 +9,10 @@ export function setActiveLenis(lenis: Lenis | null) {
   if (lenis) waiting.splice(0).forEach((resolve) => resolve(lenis));
 }
 
+export function getActiveLenis() {
+  return active;
+}
+
 // lenis loads lazily; a jump requested before that waits for it briefly
 function whenLenis(): Promise<Lenis | null> {
   if (active) return Promise.resolve(active);

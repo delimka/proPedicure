@@ -1,9 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
+import { useLocation } from "react-router-dom";
 import "lenis/dist/lenis.css";
-import { setActiveLenis } from "./page-scroll";
+import { getActiveLenis, setActiveLenis } from "./page-scroll";
 import { onFirstInteraction } from "./on-first-interaction";
 
 export function SmoothScroll() {
+  const { pathname } = useLocation();
+
+  // a wheel glide still in flight would drag the new page away from the top
+  useLayoutEffect(() => {
+    getActiveLenis()?.reset();
+  }, [pathname]);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let cancelled = false;
