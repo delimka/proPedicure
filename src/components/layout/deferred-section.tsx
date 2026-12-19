@@ -2,12 +2,10 @@ import { Suspense, useEffect, useRef, useState, useSyncExternalStore, type React
 import { isAllRevealed, subscribeToReveal } from "./deferred-sections";
 
 interface DeferredSectionProps {
-  id?: string;
-  minHeight: string;
   children: ReactNode;
 }
 
-function ClientDeferredSection({ id, minHeight, children }: DeferredSectionProps) {
+function ClientDeferredSection({ children }: DeferredSectionProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const forced = useSyncExternalStore(subscribeToReveal, isAllRevealed);
@@ -19,15 +17,14 @@ function ClientDeferredSection({ id, minHeight, children }: DeferredSectionProps
       ([entry]) => {
         if (entry.isIntersecting) setNear(true);
       },
-      { rootMargin: "600px 0px" },
+      { rootMargin: `${window.innerHeight}px 0px` },
     );
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, [visible]);
 
-  const placeholder = (
-    <div ref={ref} id={id} data-deferred="" style={{ minHeight }} aria-hidden="true" />
-  );
+  // only the loaded section should be a scroll target for React Router
+  const placeholder = <div ref={ref} data-deferred="" className="min-h-svh" aria-hidden="true" />;
   if (!visible) return placeholder;
   return <Suspense fallback={placeholder}>{children}</Suspense>;
 }

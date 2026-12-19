@@ -18,7 +18,7 @@ export function ManicureSection() {
             height={733}
             loading="lazy"
             decoding="async"
-            className="aspect-[3/2] size-full object-cover md:aspect-auto"
+            className="aspect-[3/2] size-full object-cover"
           />
           <div className="flex flex-col justify-center gap-4 p-8 sm:p-12">
             <p className="eyebrow">{t("manicure.eyebrow")}</p>

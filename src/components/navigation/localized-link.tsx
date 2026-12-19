@@ -9,7 +9,10 @@ import { useLocalePath } from "@/hooks/use-locale-path";
 
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ to, ...props }, ref) {
   const localize = useLocalePath();
-  return <RouterLink ref={ref} to={typeof to === "string" ? localize(to) : to} {...props} />;
+  const href = typeof to === "string" ? localize(to) : to;
+  // keep the current position while HashScroller waits for the destination
+  const sectionLink = typeof to === "string" && to.startsWith("/#");
+  return <RouterLink ref={ref} to={href} preventScrollReset={sectionLink} {...props} />;
 });
 
 export const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(function NavLink(

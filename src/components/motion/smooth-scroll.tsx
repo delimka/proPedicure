@@ -5,12 +5,12 @@ import { getActiveLenis, setActiveLenis } from "./page-scroll";
 import { onFirstInteraction } from "./on-first-interaction";
 
 export function SmoothScroll() {
-  const { pathname } = useLocation();
+  const { key } = useLocation();
 
   // a wheel glide still in flight would drag the new page away from the top
   useLayoutEffect(() => {
     getActiveLenis()?.reset();
-  }, [pathname]);
+  }, [key]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -22,8 +22,9 @@ export function SmoothScroll() {
         if (cancelled) return;
         const lenis = new LenisClass({
           autoRaf: true,
-          lerp: 0.12,
           allowNestedScroll: true,
+          // the browser can already be scrolling when the lazy import resolves
+          virtualScroll: ({ event }) => event.type !== "wheel" || event.cancelable,
           prevent: (node) => node.closest("[role='dialog'], [data-lenis-prevent]") !== null,
         });
 
@@ -37,6 +38,7 @@ export function SmoothScroll() {
           attributes: true,
           attributeFilter: ["data-scroll-locked"],
         });
+        sync();
 
         setActiveLenis(lenis);
         cleanup = () => {

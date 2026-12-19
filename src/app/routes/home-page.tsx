@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { DeferredSection } from "@/components/layout/deferred-section";
 import { useSeo } from "@/hooks/use-seo";
 import { HeroSection } from "@/features/home/hero-section";
+import { StepsScene } from "@/features/home/steps-scene";
 import { useFaqItems } from "@/features/services/service-content";
 import { faqJsonLd } from "@/lib/seo-head";
 
@@ -10,9 +11,6 @@ const ServicesSection = lazy(() =>
 );
 const AboutSection = lazy(() =>
   import("@/features/home/about-section").then((m) => ({ default: m.AboutSection })),
-);
-const StepsScene = lazy(() =>
-  import("@/features/home/steps-scene").then((m) => ({ default: m.StepsScene })),
 );
 const ProcessSection = lazy(() =>
   import("@/features/home/process-section").then((m) => ({ default: m.ProcessSection })),
@@ -38,31 +36,29 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <DeferredSection id="services" minHeight="56rem">
+      <DeferredSection>
         <ServicesSection />
       </DeferredSection>
-      <DeferredSection id="about" minHeight="44rem">
+      <DeferredSection>
         <AboutSection />
       </DeferredSection>
-      <DeferredSection minHeight="36rem">
-        <StepsScene />
-      </DeferredSection>
-      <DeferredSection minHeight="36rem">
+      <StepsScene />
+      <DeferredSection>
         <ProcessSection />
       </DeferredSection>
-      <DeferredSection minHeight="30rem">
+      <DeferredSection>
         <ManicureSection />
       </DeferredSection>
-      <DeferredSection id="prices" minHeight="64rem">
+      <DeferredSection>
         <PriceListSection />
       </DeferredSection>
-      <DeferredSection minHeight="40rem">
+      <DeferredSection>
         <GalleryPreview />
       </DeferredSection>
-      <DeferredSection id="faq" minHeight="40rem">
+      <DeferredSection>
         <FaqSection />
       </DeferredSection>
-      <DeferredSection id="contact" minHeight="60rem">
+      <DeferredSection>
         <ContactSection />
       </DeferredSection>
     </>

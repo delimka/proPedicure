@@ -1,11 +1,11 @@
 // motion libraries are only needed once the visitor starts moving the page,
 // so they stay off the network while the first screen loads
-const events = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"] as const;
+const events = ["scroll", "wheel", "touchstart", "pointermove", "pointerdown", "keydown"] as const;
 const queue: Array<() => void> = [];
 let fired = false;
 let listening = false;
 
-export function fireFirstInteraction() {
+function fireFirstInteraction() {
   if (fired) return;
   fired = true;
   for (const event of events) window.removeEventListener(event, fireFirstInteraction);

@@ -125,21 +125,18 @@ function useStepsTimeline(scope: React.RefObject<HTMLElement | null>) {
               { opacity: 0, y: 24 },
               { opacity: 1, y: 0, duration: 0.6 },
             ).to({}, { duration: 0.6 });
-          });
 
-          // lazy sections above change height after load; keep trigger positions honest
-          let frame = 0;
-          const resize = new ResizeObserver(() => {
-            cancelAnimationFrame(frame);
-            frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+            // sections below the scene can resize without moving its start
+            let top = root.offsetTop;
+            const resize = new ResizeObserver(() => {
+              if (root.offsetTop === top) return;
+              top = root.offsetTop;
+              tl.scrollTrigger?.refresh();
+            });
+            resize.observe(document.body);
+            return () => resize.disconnect();
           });
-          resize.observe(document.body);
-
-          revert = () => {
-            cancelAnimationFrame(frame);
-            resize.disconnect();
-            mm.revert();
-          };
+          revert = () => mm.revert();
         },
       );
     });
